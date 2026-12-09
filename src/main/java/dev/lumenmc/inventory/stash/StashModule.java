@@ -99,6 +99,8 @@ public final class StashModule {
 
     /** Validates, runs the job, answers with a packet (if the client has the mod) and an action bar line. */
     public static StashResult handle(ServerPlayer player, int mode, long lockedMask, String itemId) {
+        // items a quick stack takes out of the hotbar were not used up
+        dev.lumenmc.inventory.restock.AutoRestock.forget(player.getUUID());
         if (!player.isAlive() || player.isSpectator() || player.hasDisconnected() || (mode != StashService.STACK && mode != StashService.RESTOCK)) return null;
         StashConfig cfg = StashConfig.get();
         if (!cfg.enabled) {

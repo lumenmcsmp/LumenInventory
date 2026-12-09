@@ -3,8 +3,8 @@
   "id": "lumeninventory",
   "version": "${version}",
   "name": "LumenInventory",
-  "description": "Inventory tools in one mod: sort and item locks, quick stack and restock to nearby chests, overflow into shulker boxes, and chests into shulkers. Every part can be switched off; the client part is optional.\n\nReport issues to: https://github.com/lumenmcsmp/LumenInventory/issues",
-  "authors": ["LumenMC"],
+  "description": "Inventory tools in one mod: sort and item locks, quick stack to nearby chests, overflow into shulker boxes, chests into shulkers, auto restock, crafting from shulkers, one click crafting and a chest search. Every part can be switched off; the client part is optional.\n\nReport issues to: https://github.com/lumenmcsmp/LumenInventory/issues",
+  "authors": ["LumenMC", "BreadMoirai (one click crafting)"],
   "contact": {
     "homepage": "https://github.com/lumenmcsmp/LumenInventory",
     "sources": "https://github.com/lumenmcsmp/LumenInventory",

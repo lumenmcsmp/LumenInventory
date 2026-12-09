@@ -7,8 +7,8 @@
 Inventory tools in one Fabric mod for Minecraft **26.3** (Java 25). Install it on the server; the client part is optional and adds
 buttons, keys, slot locks and screens. Every part can be switched off.
 
-It replaces **LumenTidyUp, LumenStashRange, LumenAutoShulker and LumenChestToShulker** (and their older names). Remove those jars:
-the game refuses to start with both.
+It replaces **LumenTidyUp, LumenStashRange, LumenAutoShulker, LumenChestToShulker, LumenOneClickCrafting and LumenChestTracker** (and
+their older names). Remove those jars: the game refuses to start with both.
 
 ## What it does
 
@@ -19,7 +19,7 @@ the game refuses to start with both.
 - Loose items join shulkers that already hold them; shulkers are never emptied (opt-in exception: fill/restock from the container's
   shulkers). "Inventory to shulkers" button.
 - Slot locks (hold the lock key and click, or Alt+click in your inventory). Every module respects them.
-- LumenBackpacks: works on the whole backpack storage; the hotbar refills from backpacks and their shulkers.
+- LumenBackpacks: works on the whole backpack storage.
 - Traveler's Backpack: only its sortable storage slots.
 - `/tidyup sort|fill|restock|transfer` for players without the client mod; `/tidyup admin reload|show|enabled|cooldown|backpackrefill`.
 
@@ -38,6 +38,42 @@ the game refuses to start with both.
 - Moves the contents of nearby chests into your shulkers (inventory and backpack), one item per box, by category or mixed, in
   time-limited batches, with include/exclude filters.
 
+### AutoRestock (`/autorestock`)
+- When the last item of a hotbar slot is used (block placed, food eaten, potion drunk or thrown, tool broken) it is refilled from your
+  inventory, the shulker boxes in it, your backpack and the shulker boxes in the backpack, in the order you choose. **This is the one
+  place where the mod takes things out of shulker boxes on its own.**
+- Optional: the off hand, and topping up when a stack drops to a threshold. Switches for tools (same item only), food, blocks, potions
+  (stacked ones too) and everything else, plus items never restocked. The empty bottle or bowl is moved aside; with no room for it,
+  nothing happens. Locked slots are neither refilled nor taken from. Moving or dropping an item is not using it.
+- Without the client mod: the server's settings, changed per player with `/autorestock on|off`, `offhand true|false`,
+  `tools true|false`, `threshold <n>`. Operators: `/autorestock reload`.
+
+### Crafting from shulkers (`/lumencraft`)
+- Click a recipe in the recipe book (crafting table or the 2x2 grid) and missing ingredients come from the shulker boxes in your
+  inventory, your backpack and its shulkers. At a crafting table, if you turn it on, also from containers within quick stack range
+  (same container types, blacklist and permissions; unopened loot chests are never touched). The server moves them straight into the
+  grid, so no free slot is needed. Closing the window returns the grid as usual: to your inventory, or dropped at your feet.
+- Never used: locked slots, backpacks, mirrors, power items, filled containers or bundles, and any item with custom data of its own
+  (LumenOwnership's owner tag is fine). Also applies to the inventory: a Magic Mirror is not spent as a compass.
+- With the mod on the client those recipes show as craftable, and one click crafting uses them.
+- Without it the book cannot know about your shulkers: the recipe looks red but clicking it works. Vanilla ignores a second click on
+  the same red recipe, so click another recipe in between, or Shift-click the first time to bring a whole stack. With "show only
+  craftable" on, those recipes are hidden.
+- `/lumencraft on|off`, `containers true|false` (off by default). Operators: `/lumencraft reload`.
+
+### One click crafting (client)
+- Click a recipe in the recipe book or the stonecutter and the result goes to your inventory. Shift for a stack, the drop key to throw
+  it, hold the click to repeat, and the book keeps its layout while you click. By default only right click acts (left click can be
+  enabled). Optional keys: toggle (hold) and repeat last. On the stonecutter a plain click cuts one, Shift a whole stack, and clicking
+  the already selected recipe works. Ingredients are never taken from locked slots.
+
+### Chest search (client)
+- Remembers what is in the chests, barrels and placed shulker boxes you open and lets you search for an item, with an outline through
+  walls. Key (unbound) or the **Find** button. The search screen needs LumenUI. Data per world or server in
+  `config/lumeninventory/chesttracker/`.
+- Optional, off by default: also search the shared warehouse of a LumenMC panel with a personal `slc_...` token (read only; the
+  address must be https or local; the token is stored in plain text in `chesttracker.json`).
+
 Always: nothing is lost or duplicated; LumenBackpacks backpacks are never put inside anything and you never get a second one;
 LumenMirror and backpack upgrade items are never mistaken for the vanilla item they are made of; a tool lent by the backpack's
 AutoSwitch is returned before items move. All keys are unbound by default (Controls, "LumenInventory").
@@ -54,8 +90,12 @@ AutoSwitch is returned before items move. All keys are unbound by default (Contr
 | `stashrange.json` | server | `enabled`, `commands` |
 | `autoshulker-server.json` | server | `enabled`, `autoPickup`, `shiftClick`, `useBackpackShulkers`, `peelStacks` |
 | `chesttoshulker.json` | server | `enabled`, `useBackpackShulkers` |
+| `restock-server.json` | server | `enabled`, `sources`, `excludedItems`, and the defaults for players without the mod |
+| `craft-server.json` | server | `enabled`, `inventoryShulkers`, `backpack`, `backpackShulkers`, `containers`, `excludedItems` |
 | `tidyup-client.json`, `tidyup-locks.json` | client | |
 | `stashrange-client.json`, `autoshulker-client.json`, `chesttoshulker-client.json` | client | |
+| `restock-client.json`, `craft-client.json` | client | `enabled` |
+| `oneclick.json`, `chesttracker.json` | client | `enabled` |
 
 On the first start the files of the old mods are **copied** here (newest name first: `lumen*`, then the original one). The old files
 are never changed. Slot locks, filters, button positions and key bindings carry over. A broken file is never overwritten.
@@ -66,18 +106,20 @@ Channels are `lumeninventory:*_v1` and are only used with clients that have the 
 ## Code layout
 `core/` is shared: shulker helpers, special items, the single LumenBackpacks bridge, and `core/source/ItemSources` (inventory,
 inventory shulkers, backpacks, backpack shulkers, containers in range). Each module lives in its own package (`tidyup/`, `stash/`,
-`autoshulker/`, `chest/`) with its own `init()`.
+`autoshulker/`, `chest/`, `restock/`, `craft/`, `oneclick/`, `tracker/`) with its own `init()`.
 
 ## Build and test
-Put `lumenui-0.3.0+26.3.jar`, `lumenbackpacks-0.7.1+26.3.jar` and `lumenstackableshulkers-0.2.3+26.3.jar` in `libs/` (not committed).
+Put `lumenui-0.3.0+26.3.jar`, `lumenbackpacks-0.7.2+26.3.jar` and `lumenstackableshulkers-0.2.3+26.3.jar` in `libs/` (not committed).
 
 ```
 ./gradlew build            # jar in build/libs, runs the JUnit tests
-./gradlew runServerTest    # four headless dedicated servers, one per module (port 25870, -Pservertest.port=N)
+./gradlew runServerTest    # headless dedicated servers, one per suite (port 25870, -Pservertest.port=N)
 ```
 
 ## Credits
 Independent, from-scratch implementations inspired by ClientSort and ItemLocks (sorting), stack-to-nearby-chests (quick stack) and
-Auto Shulker Inventory Loader (MIT, Dennis_thegamer). No code is copied from them.
+Auto Shulker Inventory Loader (MIT, Dennis_thegamer). No code is copied from them. The chest search is inspired by ChestTracker by
+ponuing (MIT). The one click crafting module is derived from [OneClickCrafting](https://github.com/BreadMoirai/OneClickCrafting) by
+BreadMoirai (MIT, notice in `LICENSE`).
 
 MIT licensed.

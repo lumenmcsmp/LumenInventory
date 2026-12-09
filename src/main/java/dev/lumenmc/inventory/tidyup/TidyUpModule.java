@@ -56,6 +56,8 @@ public final class TidyUpModule {
         } else {
             COOLDOWN.put(player.getUUID(), now + cfg.cooldownTicks);
             r = SortService.run(player, req);
+            // items this moved out of the hotbar were not used up
+            dev.lumenmc.inventory.restock.AutoRestock.forget(player.getUUID());
         }
         if (!player.hasDisconnected() && ServerPlayNetworking.canSend(player, OpResult.TYPE)) {
             ServerPlayNetworking.send(player, new OpResult(req.op(), r.status(), r.moved()));

@@ -28,7 +28,6 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.ItemStackTemplate;
 
 /**
  * Refills a hotbar slot (and optionally the off hand) when what was in it is used up or runs low, from the inventory, the
@@ -145,9 +144,9 @@ public final class AutoRestock {
 
     private static boolean isRemainder(ItemStack old, ItemStack now) {
         if (now.isEmpty() || ItemStack.isSameItem(old, now)) return false;
+        // only what is eaten or drunk: an emptied water bucket stays in hand, to scoop the water back up
         var use = old.get(DataComponents.USE_REMAINDER);
-        ItemStackTemplate left = use != null ? use.convertInto() : old.getItem().getCraftingRemainder();
-        return left != null && now.is(left.item().value());
+        return use != null && now.is(use.convertInto().item().value());
     }
 
     private static boolean droppedJustNow(ServerPlayer p, ItemStack like) {

@@ -190,6 +190,15 @@ public class RestockServerTest implements ModInitializer {
         look();
         check(inv.getItem(4).is(Items.GLASS_BOTTLE) && inBox(inv.getItem(10), Items.POTION) == 1, "full inventory: bottle stays, potion stays");
 
+        // an emptied water bucket stays in hand
+        start();
+        inv.setItem(0, new ItemStack(Items.WATER_BUCKET));
+        inv.setItem(10, new ItemStack(Items.WATER_BUCKET));
+        look();
+        inv.setItem(0, new ItemStack(Items.BUCKET));
+        look();
+        check(inv.getItem(0).is(Items.BUCKET) && inv.getItem(10).is(Items.WATER_BUCKET), "water bucket was swapped away: " + inv.getItem(0));
+
         // broken tool: replaced by the same item, unless tools are off; categories and exclusions
         s = start();
         ItemStack spare = new ItemStack(Items.IRON_PICKAXE);

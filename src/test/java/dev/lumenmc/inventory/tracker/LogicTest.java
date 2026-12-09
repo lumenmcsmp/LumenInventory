@@ -74,7 +74,7 @@ class LogicTest {
         var nether = rec("minecraft:the_nether", 0, 64, 0, Map.of("minecraft:diamond", 1), 30);
         List<Hit> hits = Finder.flatten(List.of(near, far, nether), id -> id.substring(id.indexOf(':') + 1).replace('_', ' '));
         assertEquals(4, hits.size());
-        assertTrue(Finder.matches("dia", hits.get(0).searchText()));
+        assertTrue(Finder.matches("dia", hits.stream().filter(h -> h.itemId().equals("minecraft:diamond")).findFirst().orElseThrow().searchText())); // Map.of has no fixed order
         assertTrue(Finder.matches("gold ingot", "Gold Ingot minecraft:gold_ingot"));
         assertFalse(Finder.matches("emerald", hits.get(0).searchText()));
         List<Hit> diamonds = new ArrayList<>(hits.stream().filter(h -> h.itemId().equals("minecraft:diamond")).toList());
