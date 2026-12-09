@@ -62,6 +62,7 @@ public final class StashClient {
 
     public static void init(KeyMapping.Category category) {
         ClientConfig.load();
+        AssignClient.init();
         stackKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.lumenstashrange.stack",
                 InputConstants.Type.KEYBOARD, InputConstants.UNKNOWN.getValue(), category));
         restockKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.lumenstashrange.restock",

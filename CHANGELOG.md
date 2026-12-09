@@ -1,6 +1,10 @@
 # Changelog
 
 ## 0.3.0
+- New: **chest assignments** ("this item goes in this chest"), global or personal, with icon and name. Assigned items go only to
+  their chests, otherwise they stay with you with a message. Editor button on chest windows, `/stashrange assign|unassign|icon|
+  name|list|remove` for players without the mod, and a public API (`docs/API.md`). `/stashrange` is now open to every player for
+  these subcommands; reload, show, get and set stay for operators.
 - Quick stack also takes the loose items of your **backpack** and what the shulker boxes inside it hold (on by default; per player
   in the options or `/quickstack backpack false`, server switch `stackBackpack`). The shulker boxes in your inventory are still
   left alone unless you turn it on (`/quickstack shulkers true`).

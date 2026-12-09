@@ -15,4 +15,12 @@ final class LibGate {
     static void openPanel(Minecraft client, Screen from) {
         client.setScreenAndShow(new StashPanelScreen(from));
     }
+
+    static void openAssign(Minecraft client, dev.lumenmc.inventory.stash.net.AssignState state) {
+        client.setScreenAndShow(dev.lumenmc.inventory.stash.client.gui.AssignScreen.create(state));
+    }
+
+    static void assignState(Minecraft client, dev.lumenmc.inventory.stash.net.AssignState state) {
+        dev.lumenmc.inventory.stash.client.gui.AssignScreen.update(client, state);
+    }
 }

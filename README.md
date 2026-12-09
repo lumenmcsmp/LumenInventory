@@ -32,6 +32,16 @@ their older names). Remove those jars: the game refuses to start with both.
   already there (one is taken off a stack of empties only if a slot is free), then loose slots. Unstackable things never open a new
   box. A box of yours with a single item completes the matching one and goes in whole; emptied, you keep it. A mixed box is shared
   out and keeps what has no home. Your empty boxes are never given away.
+- **Chest assignments**, "this item goes in this chest": a chest, double chest, barrel or placed shulker box can have items, an
+  icon and a name, either **global** (shared, anyone who can open it may edit) or **personal** (yours; it replaces the global rule
+  for that item, for you). An assigned item goes **only** to its chests: if they are full, out of range or gone it stays with you
+  and you are told. Items without an assignment behave as before; restock, AutoRestock and the chest search are not restricted.
+  - With the mod on the client: a button on the chest window opens the editor (needs LumenUI) and the icon and name show above
+    the window; the chest search shows the name.
+  - Without it, looking at the chest: `/stashrange assign personal|global <item>|hand|contents`, `unassign ... <item>|all`,
+    `icon ... <item>|hand|clear`, `name ... <text>|clear`, `/stashrange list`, and `/stashrange remove personal|global <x y z>`.
+  - Assignments go by item id (not enchantments or potion type). Stored in the world, `lumeninventory/assignments.json`. A chest
+    that is destroyed keeps its rules, marked as gone, until removed. Server switch `assignments`. [API for other mods](docs/API.md).
 - **Unload button**: empties up to 2 full shulkers of your inventory into the open **placed** chest, double chest, barrel or shulker
   box (not ender chests, backpacks or minecarts). Hidden by default with LumenUI ("Screen buttons").
 
@@ -94,7 +104,7 @@ AutoSwitch is returned before items move. All keys are unbound by default (Contr
 | File | Side | Off switch |
 | --- | --- | --- |
 | `tidyup-server.json` | server | `enabled` (also `backpackRefill`, `blockedMenus`) |
-| `stashrange.json` | server | `enabled`, `commands`, `stackBackpack`, `stackInventoryShulkers`, `shulkerExtract`, `fillEmptyShulkers` |
+| `stashrange.json` | server | `enabled`, `commands`, `stackBackpack`, `stackInventoryShulkers`, `shulkerExtract`, `fillEmptyShulkers`, `assignments` |
 | `autoshulker-server.json` | server | `enabled`, `autoPickup`, `shiftClick`, `useBackpackShulkers`, `peelStacks` |
 | `chesttoshulker.json` | server | `enabled`, `useBackpackShulkers` |
 | `restock-server.json` | server | `enabled`, `sources`, `excludedItems`, and the defaults for players without the mod |

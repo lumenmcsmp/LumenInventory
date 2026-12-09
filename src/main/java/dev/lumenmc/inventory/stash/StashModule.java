@@ -36,6 +36,7 @@ public final class StashModule {
     public static void init() {
         StashConfig.load();
         StashPrefs.load();
+        dev.lumenmc.inventory.stash.assign.AssignSync.init();
         PayloadTypeRegistry.serverboundPlay().register(StashPrefsPayload.TYPE, StashPrefsPayload.CODEC);
         ServerPlayNetworking.registerGlobalReceiver(StashPrefsPayload.TYPE, (payload, context) -> context.server().execute(() ->
                 StashPrefs.setClient(context.player().getUUID(), new StashPrefs.Choice(payload.backpack(), payload.inventoryShulkers()))));
@@ -80,6 +81,7 @@ public final class StashModule {
         int id = p.containerMenu.containerId;
         Integer last = WINDOW.put(p.getUUID(), id);
         if (last != null && last == id) return;
+        if (StashConfig.get().enabled) dev.lumenmc.inventory.stash.assign.AssignSync.windowOpened(p);
         if (StashConfig.get().enabled && Unloadable.of(p.containerMenu) != null && ServerPlayNetworking.canSend(p, UnloadAllowed.TYPE)) {
             ServerPlayNetworking.send(p, new UnloadAllowed(id));
         }
@@ -125,6 +127,12 @@ public final class StashModule {
             tell(player, "lumenstashrange.cooldown"); // say so instead of silently doing nothing
             return null;
         }
+        // without the assignments we could put things in the wrong chest: refuse until the file is fixed
+        if (mode == StashService.STACK && cfg.assignments
+                && dev.lumenmc.inventory.stash.assign.Assignments.store(player.level().getServer()).broken()) {
+            player.sendSystemMessage(text(player, "lumenstashrange.assign.broken_stack"));
+            return null;
+        }
         COOLDOWN.put(player.getUUID(), now + cfg.cooldownTicks);
 
         StashService.Run run = StashService.run(player, mode, lockedMask, itemId == null ? "" : itemId);
@@ -132,6 +140,19 @@ public final class StashModule {
         if (ServerPlayNetworking.canSend(player, StashResult.TYPE)) ServerPlayNetworking.send(player, result);
         if (cfg.showMessages) {
             player.sendSystemMessage(text(player, result.messageKey(), result.messageArgs()), true);
+        }
+        if (!run.heldBack().isEmpty()) {
+            // said even with showMessages off: the player has to know these were not stored
+            net.minecraft.network.chat.MutableComponent list = Component.empty();
+            int n = 0;
+            for (var e : run.heldBack().entrySet()) {
+                if (n == 6) {
+                    list.append(" +" + (run.heldBack().size() - 6));
+                    break;
+                }
+                list.append(n++ == 0 ? "" : ", ").append(Component.translatable(e.getKey().getDescriptionId())).append(" x" + e.getValue());
+            }
+            player.sendSystemMessage(text(player, "lumenstashrange.assign.held", list));
         }
         return result;
     }

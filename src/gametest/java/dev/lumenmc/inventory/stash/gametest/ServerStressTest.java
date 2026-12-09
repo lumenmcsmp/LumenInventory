@@ -70,6 +70,7 @@ public class ServerStressTest implements ModInitializer {
                 unloadTargets();
                 autoSwitchLoan();
                 if (!new StackStorageCheck(level, player).run()) failed = true;
+                if (!new AssignCheck(level, player).run()) failed = true;
                 finish();
             }
         } catch (Throwable t) {

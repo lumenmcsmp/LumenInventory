@@ -45,6 +45,8 @@ public final class StashConfig {
     public boolean stackBackpack = true;
     /** Quick stack also empties the shulker boxes in your inventory. Default for players who did not choose. */
     public boolean stackInventoryShulkers = false;
+    /** "This item goes in this chest": quick stack sends assigned items only to their chests. */
+    public boolean assignments = true;
     /** What Restock does: TOP_UP, FILL or TAKE_ALL. */
     public RestockMode restockMode = RestockMode.FILL;
     /** Main-inventory slots Restock must leave empty when it brings new stacks (FILL / TAKE_ALL). */

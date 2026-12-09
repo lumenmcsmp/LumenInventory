@@ -148,7 +148,8 @@ public final class SearchScreen {
         String where = dimLabel(r.dim) + "  " + r.x + " " + r.y + " " + r.z + (r.dbl ? " +" : "");
         String far = Double.isInfinite(d) ? "" : "  -  " + Math.round(d) + " m";
         String kind = r.panel ? t("kind.panel").getString() + (r.label.isEmpty() ? "" : " " + r.label) : t("kind." + r.kind).getString();
-        return Component.literal(where + far + "  -  " + kind + "  -  " + age(r));
+        String assigned = r.panel ? "" : dev.lumenmc.inventory.stash.client.AssignClient.nameAt(r.dim, r.x, r.y, r.z);
+        return Component.literal((assigned.isEmpty() ? "" : "[" + assigned + "]  ") + where + far + "  -  " + kind + "  -  " + age(r));
     }
 
     private static String age(ContainerRecord r) {

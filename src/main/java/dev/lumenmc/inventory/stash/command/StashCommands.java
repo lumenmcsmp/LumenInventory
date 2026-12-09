@@ -10,24 +10,33 @@ import net.minecraft.commands.Commands;
 import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.network.chat.Component;
 
-/** /stashrange reload | show | get <option> | set <option> <value>, for operators (permission level 2). */
+/** /stashrange reload | show | get <option> | set <option> <value> for operators; the assignment commands for everyone. */
 public final class StashCommands {
     private StashCommands() {
     }
 
+    private static LiteralArgumentBuilder<CommandSourceStack> op(String name) {
+        return Commands.literal(name).requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS));
+    }
+
     public static LiteralArgumentBuilder<CommandSourceStack> build() {
-        return Commands.literal("stashrange")
-                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
-                .then(Commands.literal("reload").executes(ctx -> {
+        LiteralArgumentBuilder<CommandSourceStack> root = Commands.literal("stashrange");
+        dev.lumenmc.inventory.stash.assign.AssignCommands.add(root); // for every player
+        return root
+                .then(op("reload").executes(ctx -> {
                     if (!StashConfig.load()) {
                         ctx.getSource().sendFailure(Component.literal("config/lumeninventory/stashrange.json is broken (see the log); it was not touched."));
+                        return 0;
+                    }
+                    if (!dev.lumenmc.inventory.stash.assign.Assignments.reload(ctx.getSource().getServer())) {
+                        ctx.getSource().sendFailure(Component.literal("<world>/lumeninventory/assignments.json is broken (see the log); it was not touched."));
                         return 0;
                     }
                     StashModule.broadcastInfo(ctx.getSource().getServer());
                     ctx.getSource().sendSuccess(() -> Component.literal("LumenInventory config reloaded."), true);
                     return 1;
                 }))
-                .then(Commands.literal("show").executes(ctx -> {
+                .then(op("show").executes(ctx -> {
                     StashConfig cfg = StashConfig.get();
                     for (String name : ConfigEditor.options(StashConfig.class)) {
                         String line = name + " = " + ConfigEditor.get(cfg, name);
@@ -35,7 +44,7 @@ public final class StashCommands {
                     }
                     return 1;
                 }))
-                .then(Commands.literal("get")
+                .then(op("get")
                         .then(Commands.argument("option", StringArgumentType.word())
                                 .suggests((ctx, b) -> SharedSuggestionProvider.suggest(ConfigEditor.options(StashConfig.class), b))
                                 .executes(ctx -> {
@@ -48,7 +57,7 @@ public final class StashCommands {
                                     ctx.getSource().sendSuccess(() -> Component.literal(name + " = " + value), false);
                                     return 1;
                                 })))
-                .then(Commands.literal("set")
+                .then(op("set")
                         .then(Commands.argument("option", StringArgumentType.word())
                                 .suggests((ctx, b) -> SharedSuggestionProvider.suggest(ConfigEditor.options(StashConfig.class), b))
                                 .then(Commands.argument("value", StringArgumentType.greedyString())

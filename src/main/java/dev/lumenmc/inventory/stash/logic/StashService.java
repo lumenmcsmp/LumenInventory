@@ -5,6 +5,7 @@ import java.util.function.Function;
 import java.util.EnumSet;
 import net.minecraft.world.item.Item;
 import dev.lumenmc.inventory.stash.StashPrefs;
+import dev.lumenmc.inventory.stash.assign.Assignments;
 import dev.lumenmc.inventory.core.source.ItemSources;
 import dev.lumenmc.inventory.core.source.ItemSource;
 import dev.lumenmc.inventory.core.SpecialItems;
@@ -51,7 +52,6 @@ public final class StashService {
     public static Run run(ServerPlayer player, int mode, long lockedMask, String itemId) {
         StashConfig cfg = StashConfig.get();
         List<NearbyContainers.Found> sources = NearbyContainers.find(player, cfg.range, cfg.containerTypes);
-        Function<Item, Set<BlockPos>> assigned = item -> null;
         BackpackBridge.restoreHand(player); // a tool on loan from a backpack goes back before anything moves
         Inventory inv = player.getInventory();
 
@@ -72,6 +72,7 @@ public final class StashService {
             if (choice.backpack()) wanted.add(ItemSource.Type.BACKPACK);
             List<ItemSource> mine = new ArrayList<>(ItemSources.of(player, wanted, stackSlots, 0, List.of()));
             mine.removeIf(src -> locked(inv, src.owner(), lockedMask));
+            Function<Item, Set<BlockPos>> assigned = Assignments.routing(player, sources);
             QuickStack.Outcome out = QuickStack.run(mine, sources, allowed,
                     box -> !cfg.blacklist.contains(BuiltInRegistries.ITEM.getKey(box.getItem()).toString()),
                     new QuickStack.Options(cfg.shulkerExtract, cfg.fillEmptyShulkers, choice.inventoryShulkers(), assigned));
