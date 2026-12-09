@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.3.5
+- Tests and build target LumenBackpacks 0.14.0 (powers are switches, the power gems are gone): the test fixtures that used a gem now use a plain item or the AutoSwitch switch. No change in the mod itself.
+
 ## 0.3.4
 - Fixed the organize panel's **Start button staying grey**: it was switched off by (a) the last "moving" report of a run that never got a
   final one (disconnect, server restart, crash) and (b) a saved include/exclude filter naming an item of a mod not installed here. Now a

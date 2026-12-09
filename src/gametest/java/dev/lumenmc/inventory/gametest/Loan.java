@@ -23,8 +23,8 @@ public final class Loan {
         List<ItemStack> in = BackpackData.read(bag);
         in.set(0, storage);
         in.set(BackpackLayout.TOOL_SLOT, new ItemStack(Items.IRON_PICKAXE));
-        in.set(Upgrade.AUTOSWITCH.slot(), ModItems.power(ModItems.AUTOSWITCH));
         BackpackData.write(bag, in);
+        dev.lumenmc.backpacks.power.Powers.setOn(bag, Upgrade.AUTOSWITCH.id(), true); // 0.14: the power is a switch, no gem
         WornBackpack.set(p, bag);
         return bag;
     }

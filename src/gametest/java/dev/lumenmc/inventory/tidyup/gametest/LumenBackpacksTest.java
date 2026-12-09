@@ -62,12 +62,12 @@ final class LumenBackpacksTest {
         Item[] types = {Items.STONE, Items.DIRT, Items.SAND, Items.COAL, Items.BREAD, Items.APPLE, Items.GRAVEL, Items.OAK_LOG};
         java.util.Random rnd = new java.util.Random(5);
         for (int i = 0; i < 27; i += 2) c.setItem(i, new ItemStack(types[rnd.nextInt(types.length)], 1 + rnd.nextInt(40)));
-        ItemStack core = ModItems.power(ModItems.CORE), pick = new ItemStack(Items.IRON_PICKAXE);
+        ItemStack core = new ItemStack(Items.NETHER_STAR), pick = new ItemStack(Items.IRON_PICKAXE);
         c.setItem(BackpackLayout.POWER_SLOT, core);
         c.setItem(BackpackLayout.TOOL_SLOT, pick);
         for (int i = 9; i < 20; i++) inv.setItem(i, new ItemStack(types[rnd.nextInt(types.length)], 1 + rnd.nextInt(60)));
         inv.setItem(20, new ItemStack(Items.DIAMOND_PICKAXE));
-        inv.setItem(21, ModItems.power(ModItems.CORE));
+        inv.setItem(21, new ItemStack(Items.NETHER_STAR));
         Map<String, Long> before = total(inv, c);
         menu.refreshUi();
         int ctl = menu.controlStart();
@@ -141,7 +141,7 @@ final class LumenBackpacksTest {
             java.util.Random rnd = new java.util.Random(11 + scrollRow);
             // scattered over all 108 slots (hidden rows included), with gaps and split stacks of the same item
             for (int i = 0; i < 108; i++) if (rnd.nextInt(10) < 6) c.setItem(i, new ItemStack(types[rnd.nextInt(types.length)], 1 + rnd.nextInt(64)));
-            ItemStack core = ModItems.power(ModItems.CORE), pick = new ItemStack(Items.IRON_PICKAXE);
+            ItemStack core = new ItemStack(Items.NETHER_STAR), pick = new ItemStack(Items.IRON_PICKAXE);
             c.setItem(BackpackLayout.POWER_SLOT, core);
             c.setItem(BackpackLayout.TOOL_SLOT, pick);
             menu.scrollTo(scrollRow);

@@ -312,8 +312,8 @@ final class StackStorageCheck {
         List<ItemStack> in = BackpackData.read(bag);
         in.set(BackpackLayout.TOOL_SLOT, new ItemStack(Items.IRON_PICKAXE));
         in.set(BackpackLayout.ABILITY_SLOT, new ItemStack(Items.SPIDER_EYE));
-        in.set(Upgrade.AUTOSWITCH.slot(), ModItems.power(ModItems.AUTOSWITCH));
         BackpackData.write(bag, in);
+        dev.lumenmc.backpacks.power.Powers.setOn(bag, Upgrade.AUTOSWITCH.id(), true);
         player.getInventory().setItem(9, box()); // the player's empty box
         player.getInventory().setItem(10, stackedEmpty(3));
         stack(0);
@@ -321,7 +321,7 @@ final class StackStorageCheck {
         check(Shulkers.read(bagSlot(1)).get(0).is(Items.ECHO_SHARD), "a box with a mirror was moved or emptied");
         check(bagSlot(2).is(Items.SHULKER_BOX), "an empty backpack box was donated");
         check(bagSlot(BackpackLayout.TOOL_SLOT).is(Items.IRON_PICKAXE) && bagSlot(BackpackLayout.ABILITY_SLOT).is(Items.SPIDER_EYE)
-                && !bagSlot(Upgrade.AUTOSWITCH.slot()).isEmpty(), "a tool, ability or upgrade slot was touched");
+                && dev.lumenmc.backpacks.power.Powers.isOn(WornBackpack.get(player), Upgrade.AUTOSWITCH.id()), "a tool, ability slot or power switch was touched");
         check(player.getInventory().getItem(9).is(Items.SHULKER_BOX) && player.getInventory().getItem(10).getCount() == 3,
                 "the player's empty boxes were donated");
     }
