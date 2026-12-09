@@ -2,10 +2,10 @@
   "required": true,
   "package": "dev.lumenmc.inventory.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["InventoryMixin", "AbstractContainerMenuMixin", "ItemEntityAccessor"],
+  "mixins": ["InventoryMixin", "AbstractContainerMenuMixin", "ItemEntityAccessor", "craft.AbstractCraftingMenuPlaceMixin"],
   "client": ["AbstractContainerScreenAccessor", "AbstractContainerScreenMixin", "MultiPlayerGameModeMixin", "BackpackSortingButtonsMixin",
     "oneclick.AbstractRecipeBookScreenAccessor", "oneclick.ClientRecipeBookAccessor", "oneclick.KeyMappingAccessor",
     "oneclick.OverlayRecipeButtonMixin", "oneclick.OverlayRecipeComponentMixin", "oneclick.RecipeBookComponentAccessor",
-    "oneclick.RecipeBookComponentMixin", "oneclick.RecipeBookPageMixin", "oneclick.ResultSlotMixin", "oneclick.StonecutterScreenMixin"],
+    "oneclick.RecipeBookComponentMixin", "oneclick.RecipeBookPageMixin", "oneclick.ResultSlotMixin", "oneclick.StonecutterScreenMixin", "craft.RecipeBookExtrasMixin"],
   "injectors": { "defaultRequire": 1 }
 }

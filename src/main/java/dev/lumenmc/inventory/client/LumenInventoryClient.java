@@ -18,6 +18,7 @@ public class LumenInventoryClient implements ClientModInitializer {
         StashClient.init(category);
         AutoShulkerClient.init();
         dev.lumenmc.inventory.restock.client.RestockClient.init();
+        dev.lumenmc.inventory.craft.client.CraftClient.init();
         ChestClient.init(category);
         dev.lumenmc.inventory.tracker.client.TrackerClient.init(category);
         dev.lumenmc.inventory.oneclick.client.OneClickCraftingMod.init(category);

@@ -24,5 +24,6 @@ public class LumenInventory implements ModInitializer {
         AutoShulkerModule.init();
         ChestModule.init();
         dev.lumenmc.inventory.restock.RestockModule.init();
+        dev.lumenmc.inventory.craft.CraftModule.init();
     }
 }

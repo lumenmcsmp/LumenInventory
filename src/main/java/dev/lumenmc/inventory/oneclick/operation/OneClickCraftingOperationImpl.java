@@ -70,6 +70,8 @@ public class OneClickCraftingOperationImpl extends OneClickCraftingOperation {
       RecipeDisplayEntry entry = recipes.get(new RecipeDisplayId(getRecipeId()));
       StackedItemContents contents = new StackedItemContents();
       player.getInventory().fillStackedContents(contents);
+      // ingredients the server can bring from shulkers count too: then it will change the grid and we wait for it
+      dev.lumenmc.inventory.craft.client.CraftClient.account(player.containerMenu.containerId, contents);
       return !entry.canCraft(contents);
    }
 

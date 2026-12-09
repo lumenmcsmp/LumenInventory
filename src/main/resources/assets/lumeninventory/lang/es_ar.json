@@ -392,5 +392,18 @@
   "lumeninventory.restock.excluded": "Nunca reponer",
   "lumeninventory.restock.excluded_tip": "Ids de ítems o #tags, separados por comas.",
   "lumeninventory.restock.status": "AutoReposición: %s, mano secundaria %s, umbral %s, herramientas %s",
-  "lumeninventory.restock.status_client": "AutoReposición: %s, mano secundaria %s, umbral %s, herramientas %s (se cambia en las opciones del mod)"
+  "lumeninventory.restock.status_client": "AutoReposición: %s, mano secundaria %s, umbral %s, herramientas %s (se cambia en las opciones del mod)",
+  "lumeninventory.hub.craft": "Craftear desde shulkers",
+  "lumeninventory.craft.title": "Craftear desde shulkers",
+  "lumeninventory.craft.enabled": "Activado",
+  "lumeninventory.craft.enabled_tip": "Al clickear una receta también se usan ingredientes de tus cajas de shulker y tu mochila.",
+  "lumeninventory.craft.inventory_shulkers": "Shulkers del inventario",
+  "lumeninventory.craft.backpack": "Mochila",
+  "lumeninventory.craft.backpack_shulkers": "Shulkers de la mochila",
+  "lumeninventory.craft.containers": "Contenedores cercanos (mesa de crafteo)",
+  "lumeninventory.craft.containers_tip": "Contenedores al alcance del guardado rápido, si el servidor lo permite.",
+  "lumeninventory.craft.excluded": "Nunca usar",
+  "lumeninventory.craft.excluded_tip": "Ids de ítems o #tags, separados por comas.",
+  "lumeninventory.craft.status": "Craftear desde shulkers: %s, contenedores cercanos %s",
+  "lumeninventory.craft.status_client": "Craftear desde shulkers: %s, contenedores cercanos %s (se cambia en las opciones del mod)"
 }

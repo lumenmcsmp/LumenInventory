@@ -1,6 +1,10 @@
 # Changelog
 
 ## 0.2.0
+- New: **crafting from shulkers**. A recipe book click also takes ingredients from the shulker boxes in your inventory, your backpack
+  and its shulkers, and at a crafting table, if you turn it on, from containers within quick stack range. Locked slots, backpacks,
+  mirrors, power items and anything with data of its own are never used. With the mod on the client those recipes light up; without
+  it use `/lumencraft`. Server settings in `config/lumeninventory/craft-server.json`.
 - New: **AutoRestock** replaces the backpack hotbar refill. It also takes from the inventory and the shulker boxes in it, can watch
   the off hand, refill at a threshold, handles empty bottles and bowls, and has per player options, `/autorestock` and
   `config/lumeninventory/restock-server.json`. Taking out of shulker boxes is the one exception to "shulkers are never emptied".

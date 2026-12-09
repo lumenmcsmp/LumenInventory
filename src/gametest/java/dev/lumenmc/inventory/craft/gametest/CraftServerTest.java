@@ -53,5 +53,6 @@ public class CraftServerTest implements ModInitializer {
 
     private void run(ServerPlayer player, BlockPos center, BiConsumer<Boolean, String> ck) {
         StonecutterCheck.run(player, center.offset(2, 0, 0), ck);
+        ShulkerCraftCheck.run(player, center.offset(-2, 0, 0), ck);
     }
 }

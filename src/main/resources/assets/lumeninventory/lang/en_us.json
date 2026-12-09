@@ -392,5 +392,18 @@
   "lumeninventory.restock.excluded": "Never restock",
   "lumeninventory.restock.excluded_tip": "Item ids or #tags, comma separated.",
   "lumeninventory.restock.status": "AutoRestock: %s, off hand %s, threshold %s, tools %s",
-  "lumeninventory.restock.status_client": "AutoRestock: %s, off hand %s, threshold %s, tools %s (set in the mod's options)"
+  "lumeninventory.restock.status_client": "AutoRestock: %s, off hand %s, threshold %s, tools %s (set in the mod's options)",
+  "lumeninventory.hub.craft": "Crafting from shulkers",
+  "lumeninventory.craft.title": "Crafting from shulkers",
+  "lumeninventory.craft.enabled": "Enabled",
+  "lumeninventory.craft.enabled_tip": "Recipe book clicks also take ingredients from your shulker boxes and backpack.",
+  "lumeninventory.craft.inventory_shulkers": "Shulkers in the inventory",
+  "lumeninventory.craft.backpack": "Backpack",
+  "lumeninventory.craft.backpack_shulkers": "Shulkers in the backpack",
+  "lumeninventory.craft.containers": "Nearby containers (crafting table)",
+  "lumeninventory.craft.containers_tip": "Containers within quick stack range, if the server allows it.",
+  "lumeninventory.craft.excluded": "Never take",
+  "lumeninventory.craft.excluded_tip": "Item ids or #tags, comma separated.",
+  "lumeninventory.craft.status": "Crafting from shulkers: %s, nearby containers %s",
+  "lumeninventory.craft.status_client": "Crafting from shulkers: %s, nearby containers %s (set in the mod's options)"
 }
