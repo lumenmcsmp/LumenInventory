@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "package": "dev.lumenmc.inventory.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [],
+  "client": ["AbstractContainerScreenAccessor", "AbstractContainerScreenMixin", "MultiPlayerGameModeMixin", "BackpackSortingButtonsMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

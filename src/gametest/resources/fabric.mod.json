@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "lumeninventory-gametest",
+  "version": "1.0.0",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "dev.lumenmc.inventory.tidyup.gametest.ServerStressTest",
+      "dev.lumenmc.inventory.stash.gametest.ServerStressTest"
+    ]
+  },
+  "depends": {"lumeninventory": "*"}
+}

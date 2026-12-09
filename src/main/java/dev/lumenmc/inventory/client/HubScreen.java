@@ -1,0 +1,25 @@
+package dev.lumenmc.inventory.client;
+
+import dev.lumenmc.ui.config.ConfigBuilder;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.network.chat.Component;
+
+/** One entry per module, each opening that module's own options. Only used with LumenUI. */
+public final class HubScreen {
+    private HubScreen() {}
+
+    public static Screen create(Screen parent) {
+        ConfigBuilder b = ConfigBuilder.create(Component.literal("LumenInventory"));
+        add(b, "lumeninventory.hub.tidyup", dev.lumenmc.inventory.tidyup.client.gui.OptionsScreen::create);
+        add(b, "lumeninventory.hub.stash", dev.lumenmc.inventory.stash.client.gui.OptionsScreen::create);
+        return b.build(parent);
+    }
+
+    private static void add(ConfigBuilder b, String key, java.util.function.UnaryOperator<Screen> screen) {
+        b.action(Component.translatable(key), () -> {
+            Minecraft mc = Minecraft.getInstance();
+            mc.setScreenAndShow(screen.apply(mc.gui.screen()));
+        });
+    }
+}

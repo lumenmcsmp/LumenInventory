@@ -1,0 +1,18 @@
+package dev.lumenmc.inventory.client;
+
+import dev.lumenmc.inventory.LumenInventory;
+import dev.lumenmc.inventory.stash.client.StashClient;
+import dev.lumenmc.inventory.tidyup.client.TidyUpClient;
+import net.fabricmc.api.ClientModInitializer;
+import net.minecraft.client.KeyMapping;
+import net.minecraft.resources.Identifier;
+
+/** Client entrypoint. All keys share one category and are unbound; their names are those of the old mods, so bindings survive. */
+public class LumenInventoryClient implements ClientModInitializer {
+    @Override
+    public void onInitializeClient() {
+        KeyMapping.Category category = KeyMapping.Category.register(Identifier.fromNamespaceAndPath(LumenInventory.ID, "main"));
+        TidyUpClient.init(category);
+        StashClient.init(category);
+    }
+}

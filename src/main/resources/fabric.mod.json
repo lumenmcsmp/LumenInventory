@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "lumeninventory",
+  "version": "${version}",
+  "name": "LumenInventory",
+  "description": "Inventory tools in one mod: sort and item locks, quick stack and restock to nearby chests, overflow into shulker boxes, and chests into shulkers. Every part can be switched off; the client part is optional.\n\nReport issues to: https://github.com/lumenmcsmp/LumenInventory/issues",
+  "authors": ["LumenMC"],
+  "contact": {
+    "homepage": "https://github.com/lumenmcsmp/LumenInventory",
+    "sources": "https://github.com/lumenmcsmp/LumenInventory",
+    "issues": "https://github.com/lumenmcsmp/LumenInventory/issues"
+  },
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["dev.lumenmc.inventory.LumenInventory"],
+    "client": ["dev.lumenmc.inventory.client.LumenInventoryClient"],
+    "modmenu": ["dev.lumenmc.inventory.client.ModMenuIntegration"]
+  },
+  "mixins": ["lumeninventory.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.19.3",
+    "minecraft": "~26.3-",
+    "java": ">=25",
+    "fabric-api": "*"
+  },
+  "recommends": { "lumenui": ">=0.3.0" },
+  "suggests": { "modmenu": "*", "lumenbackpacks": ">=0.6.0", "easyshulkerboxes": "*", "lumenstackableshulkers": "*" },
+  "breaks": {
+    "lumentidyup": "*",
+    "lumenstashrange": "*",
+    "lumenautoshulker": "*",
+    "lumenchesttoshulker": "*",
+    "tidyup": "*",
+    "stashrange": "*",
+    "autoshulker": "*",
+    "chesttoshulker": "*",
+    "lumenbackpacks": "<0.6.0"
+  },
+  "icon": "assets/lumeninventory/icon.png"
+}
