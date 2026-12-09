@@ -75,7 +75,7 @@ tasks.processResources {
 }
 
 // Headless dedicated-server tests, one run per module; each exits non-zero on failure. `runServerTest` runs them all in order.
-val suites = listOf("tidyup", "stash", "autoshulker", "chest", "craft")
+val suites = listOf("tidyup", "stash", "autoshulker", "chest", "craft", "restock")
 val testPort = findProperty("servertest.port") ?: 25870
 
 loom {

@@ -1,6 +1,10 @@
 # Changelog
 
 ## 0.2.0
+- New: **AutoRestock** replaces the backpack hotbar refill. It also takes from the inventory and the shulker boxes in it, can watch
+  the off hand, refill at a threshold, handles empty bottles and bowls, and has per player options, `/autorestock` and
+  `config/lumeninventory/restock-server.json`. Taking out of shulker boxes is the one exception to "shulkers are never emptied".
+  It works without LumenBackpacks too.
 - New: **chest search**, ported from LumenChestTracker 0.1.1. Remove that jar. Its settings and the remembered chests of every world
   and server are copied to `config/lumeninventory/`. The optional panel source is now called the LumenMC panel.
 - New: **one click crafting** (recipe book and stonecutter), ported from Lumen One Click Crafting 2.5.1. Remove that jar. Its settings

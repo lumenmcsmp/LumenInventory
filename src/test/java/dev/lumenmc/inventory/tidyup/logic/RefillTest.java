@@ -79,11 +79,4 @@ class RefillTest {
             assertTrue(have + taken <= 64);
         }
     }
-
-    @Test
-    void usedUpOnlyWhenTheLastItemGoes() {
-        int[] before = {1, 5, 1, 0, 1, 64, 1, 0, 2};
-        int[] now    = {0, 0, 1, 0, 0, 0,  0, 0, 0};
-        assertEquals(List.of(0, 4, 6), Refill.usedUp(before, now));
-    }
 }

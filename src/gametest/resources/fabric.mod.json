@@ -9,7 +9,8 @@
       "dev.lumenmc.inventory.stash.gametest.ServerStressTest",
       "dev.lumenmc.inventory.autoshulker.gametest.ServerStressTest",
       "dev.lumenmc.inventory.chest.gametest.ServerStressTest",
-      "dev.lumenmc.inventory.craft.gametest.CraftServerTest"
+      "dev.lumenmc.inventory.craft.gametest.CraftServerTest",
+      "dev.lumenmc.inventory.restock.gametest.RestockServerTest"
     ]
   },
   "depends": {"lumeninventory": "*"}

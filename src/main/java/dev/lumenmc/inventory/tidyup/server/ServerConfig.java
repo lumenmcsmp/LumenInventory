@@ -16,7 +16,7 @@ public final class ServerConfig {
 
     public boolean enabled = true;
     public int cooldownTicks = 2;
-    /** LumenBackpacks installed: refill a hotbar slot whose last item was used up from the player's backpacks. */
+    /** LumenBackpacks installed: let AutoRestock and the actions below take from the player's backpacks. */
     public boolean backpackRefill = true;
     /** ...also from the shulker boxes inside those backpacks. */
     public boolean backpackRefillShulkers = true;

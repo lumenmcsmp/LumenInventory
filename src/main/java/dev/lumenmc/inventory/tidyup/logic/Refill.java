@@ -1,6 +1,5 @@
 package dev.lumenmc.inventory.tidyup.logic;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 import java.util.function.ToIntFunction;
@@ -35,15 +34,5 @@ public final class Refill {
             }
         }
         return taken;
-    }
-
-    /**
-     * Hotbar slots whose last item was just used up: they held exactly one item last tick and are empty now.
-     * (Bigger stacks vanishing in one tick are moves, drags or drops, not use, so they do not count.)
-     */
-    public static List<Integer> usedUp(int[] before, int[] now) {
-        List<Integer> out = new ArrayList<>();
-        for (int i = 0; i < Math.min(before.length, now.length); i++) if (before[i] == 1 && now[i] == 0) out.add(i);
-        return out;
     }
 }

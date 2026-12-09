@@ -2,7 +2,7 @@
   "required": true,
   "package": "dev.lumenmc.inventory.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["InventoryMixin", "AbstractContainerMenuMixin"],
+  "mixins": ["InventoryMixin", "AbstractContainerMenuMixin", "ItemEntityAccessor"],
   "client": ["AbstractContainerScreenAccessor", "AbstractContainerScreenMixin", "MultiPlayerGameModeMixin", "BackpackSortingButtonsMixin",
     "oneclick.AbstractRecipeBookScreenAccessor", "oneclick.ClientRecipeBookAccessor", "oneclick.KeyMappingAccessor",
     "oneclick.OverlayRecipeButtonMixin", "oneclick.OverlayRecipeComponentMixin", "oneclick.RecipeBookComponentAccessor",

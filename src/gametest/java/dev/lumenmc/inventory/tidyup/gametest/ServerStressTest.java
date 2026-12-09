@@ -810,15 +810,14 @@ public class ServerStressTest implements ModInitializer {
 
         // an empty hand borrows the pickaxe; giving it back must not look like a used up tool and pull the spare
         bag = dev.lumenmc.inventory.gametest.Loan.wear(player, new ItemStack(Items.IRON_PICKAXE));
-        var cfg = ServerConfig.get();
-        dev.lumenmc.inventory.tidyup.server.AutoRefill.forget(player.getUUID());
+        dev.lumenmc.inventory.restock.AutoRestock.forget(player.getUUID());
         check(dev.lumenmc.inventory.gametest.Loan.borrow(player), "autoswitch did not lend to an empty hand");
-        dev.lumenmc.inventory.tidyup.server.AutoRefill.tickPlayer(player, cfg);
+        dev.lumenmc.inventory.restock.AutoRestock.tickPlayer(player);
         dev.lumenmc.backpacks.power.AutoSwitch.finish(player);
-        dev.lumenmc.inventory.tidyup.server.AutoRefill.tickPlayer(player, cfg);
+        dev.lumenmc.inventory.restock.AutoRestock.tickPlayer(player);
         check(inv.countItem(Items.IRON_PICKAXE) == 0, "the hotbar refill pulled the spare pickaxe after a loan ended");
         check(dev.lumenmc.backpacks.BackpackData.read(bag).get(0).is(Items.IRON_PICKAXE), "the spare left the backpack");
-        dev.lumenmc.inventory.tidyup.server.AutoRefill.forget(player.getUUID());
+        dev.lumenmc.inventory.restock.AutoRestock.forget(player.getUUID());
         dev.lumenmc.inventory.gametest.Loan.end(player);
         log("autoswitch loan ok");
     }
