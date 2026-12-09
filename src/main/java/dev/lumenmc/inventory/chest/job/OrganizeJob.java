@@ -109,11 +109,11 @@ public final class OrganizeJob {
             if (phase == Phase.MOVE) moveStep();
         } catch (RuntimeException e) {
             // Every move is applied to chest and shulker inside one tick, so stopping here never leaves items half moved.
-            ChestModule.LOGGER.error("LumenChestToShulker job failed, stopping it", e);
+            ChestModule.LOGGER.error("LumenInventory job failed, stopping it", e);
             try {
                 finishMove(); // items already taken from chests must reach their shulkers (or the floor)
             } catch (RuntimeException e2) {
-                ChestModule.LOGGER.error("LumenChestToShulker could not flush after a failure", e2);
+                ChestModule.LOGGER.error("LumenInventory could not flush after a failure", e2);
             }
             phase = Phase.FINISHED;
             report(ProgressPayload.CANCELLED);

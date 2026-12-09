@@ -51,7 +51,7 @@ public final class BackpackCompat {
         } catch (ReflectiveOperationException | RuntimeException e) {
             if (!warned) {
                 warned = true;
-                dev.lumenmc.inventory.tidyup.TidyUpModule.LOGGER.warn("Traveler's Backpack changed internally; LumenTidyUp skips backpack menus", e);
+                dev.lumenmc.inventory.tidyup.TidyUpModule.LOGGER.warn("Traveler's Backpack changed internally; LumenInventory skips backpack menus", e);
             }
             return List.of();
         }

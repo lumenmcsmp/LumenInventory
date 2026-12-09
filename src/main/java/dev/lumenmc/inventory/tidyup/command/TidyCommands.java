@@ -28,7 +28,7 @@ public final class TidyCommands {
                 .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS));
         admin.then(Commands.literal("reload").executes(ctx -> {
             ServerConfig.load();
-            ctx.getSource().sendSuccess(() -> Component.literal("LumenTidyUp config reloaded."), true);
+            ctx.getSource().sendSuccess(() -> Component.literal("LumenInventory config reloaded."), true);
             return 1;
         }));
         admin.then(Commands.literal("show").executes(ctx -> {

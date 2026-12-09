@@ -21,7 +21,7 @@ public final class OptionsScreen {
         Minecraft mc = Minecraft.getInstance();
         Screen[] self = new Screen[1];
         List<SortOrder> orders = List.of(SortOrder.values());
-        ConfigBuilder b = ConfigBuilder.create("LumenTidyUp").onSave(ClientConfig::save)
+        ConfigBuilder b = ConfigBuilder.create("LumenInventory").onSave(ClientConfig::save)
                 .section(I18n.get("lumentidyup.ui.sorting"))
                 .choice(I18n.get("lumentidyup.ui.sort_order"), orders, () -> c.sortOrder, v -> c.sortOrder = v, SortOrder.CREATIVE, OptionsScreen::name)
                 .choice(I18n.get("lumentidyup.ui.shift_sort_order"), orders, () -> c.shiftSortOrder, v -> c.shiftSortOrder = v, SortOrder.QUANTITY, OptionsScreen::name)

@@ -35,10 +35,10 @@ public final class LumenAutoShulkerCommands {
                 .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                 .then(Commands.literal("reload").executes(ctx -> {
                     if (!ServerConfig.load()) {
-                        ctx.getSource().sendFailure(Component.literal("LumenAutoShulker config is broken, kept the current settings and left the file untouched. See the log."));
+                        ctx.getSource().sendFailure(Component.literal("LumenInventory config is broken, kept the current settings and left the file untouched. See the log."));
                         return 0;
                     }
-                    ctx.getSource().sendSuccess(() -> Component.literal("LumenAutoShulker config reloaded."), true);
+                    ctx.getSource().sendSuccess(() -> Component.literal("LumenInventory config reloaded."), true);
                     return 1;
                 }))
                 .then(Commands.literal("show").executes(ctx -> {

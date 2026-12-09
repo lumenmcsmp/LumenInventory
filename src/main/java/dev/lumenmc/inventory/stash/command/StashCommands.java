@@ -24,7 +24,7 @@ public final class StashCommands {
                         return 0;
                     }
                     StashModule.broadcastInfo(ctx.getSource().getServer());
-                    ctx.getSource().sendSuccess(() -> Component.literal("LumenStashRange config reloaded."), true);
+                    ctx.getSource().sendSuccess(() -> Component.literal("LumenInventory config reloaded."), true);
                     return 1;
                 }))
                 .then(Commands.literal("show").executes(ctx -> {

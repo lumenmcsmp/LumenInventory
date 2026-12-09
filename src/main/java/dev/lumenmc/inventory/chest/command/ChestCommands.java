@@ -20,7 +20,7 @@ public final class ChestCommands {
                 .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                 .then(Commands.literal("reload").executes(ctx -> {
                     ChestModule.reloadConfig();
-                    ctx.getSource().sendSuccess(() -> Component.literal("LumenChestToShulker config reloaded."), true);
+                    ctx.getSource().sendSuccess(() -> Component.literal("LumenInventory config reloaded."), true);
                     return 1;
                 }))
                 .then(Commands.literal("show").executes(ctx -> {

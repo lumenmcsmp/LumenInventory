@@ -18,7 +18,7 @@ final class UiCalls {
     }
 
     static void toast(Component message, boolean bad) {
-        Component title = Component.literal("LumenTidyUp");
+        Component title = Component.literal("LumenInventory");
         if (bad) Toasts.warn(title, message); else Toasts.info(title, message);
     }
 }

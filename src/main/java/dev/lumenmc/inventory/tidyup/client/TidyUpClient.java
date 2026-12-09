@@ -116,7 +116,7 @@ public final class TidyUpClient {
             Slot hovered = ((AbstractContainerScreenAccessor) acs).lumeninventory$hoveredSlot();
             if (hovered == null) return true;
             if (hovered.container != mc.player.getInventory()) {
-                // container slot: toggle "ignored by LumenTidyUp" in this menu's policy
+                // container slot: toggle "ignored by LumenInventory" in this menu's policy
                 MenuPolicy pol = ClientConfig.get().policies.computeIfAbsent(acs.getMenu().getClass().getName(), k -> new MenuPolicy());
                 if (!pol.ignoredSlots.remove(hovered.index)) pol.ignoredSlots.add(hovered.index);
                 ClientConfig.save();
