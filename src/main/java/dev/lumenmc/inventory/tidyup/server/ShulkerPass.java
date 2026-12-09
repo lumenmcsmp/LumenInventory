@@ -109,7 +109,7 @@ final class ShulkerPass {
     static void sortInside(ServerPlayer player, List<Slot> slots, SortOrder order, List<String> start, List<String> end, List<String> rules) {
         for (Slot sh : slots) {
             ItemStack box = sh.getItem();
-            if (!Shulkers.isShulker(box) || !sh.mayPickup(player)) continue;
+            if (!Shulkers.usable(box) || !sh.mayPickup(player)) continue;
             NonNullList<ItemStack> inner = Shulkers.read(box);
             List<ItemStack> pool = new ArrayList<>();
             for (ItemStack s : inner) if (!s.isEmpty()) pool.add(s.copy());
@@ -149,7 +149,7 @@ final class ShulkerPass {
         List<Slot> out = new ArrayList<>();
         for (Slot s : slots) {
             ItemStack st = s.getItem();
-            if (!Shulkers.isShulker(st) || !s.mayPickup(player)) continue;
+            if (!Shulkers.usable(st) || !s.mayPickup(player)) continue;
             if (excludeUniform && Shulkers.isUniformFull(st)) continue;
             out.add(s);
         }

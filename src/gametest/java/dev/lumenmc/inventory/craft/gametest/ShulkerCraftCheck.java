@@ -114,6 +114,7 @@ final class ShulkerCraftCheck {
         locksAndExclusions();
         ownItemsAreNeverSpent();
         containers();
+        gridReturnsToLockedSlot();
         off();
         start();
         player.level().setBlock(table, Blocks.AIR.defaultBlockState(), 2);
@@ -182,6 +183,18 @@ final class ShulkerCraftCheck {
         ck.accept(after.get(0).isEmpty() && inBox(after.get(1), Items.OAK_PLANKS) == 6, "backpack updated: " + after.get(0) + " / " + inBox(after.get(1), Items.OAK_PLANKS));
         ck.accept(m.getResultSlot().getItem().is(Items.CRAFTING_TABLE), "2x2 result: " + m.getResultSlot().getItem());
         ck.accept(CraftModule.extras(player, m).getOrDefault(Items.OAK_PLANKS, 0) == 6, "extras for the recipe book: " + CraftModule.extras(player, m));
+    }
+
+    /** The only ingredients are in the grid and, handed back, land in a locked slot: a ghost recipe, never an exception. */
+    private void gridReturnsToLockedSlot() {
+        start();
+        for (int i = 0; i < 36; i++) if (i != 9) inv.setItem(i, new ItemStack(Items.DIRT, 64));
+        LockMasks.set(player.getUUID(), 1L << 9);
+        CraftingMenu m = openTable();
+        m.getInputGridSlots().get(0).set(new ItemStack(Items.OAK_PLANKS, 8));
+        RecipeBookMenu.PostPlaceAction action = place(m, "chest", true);
+        int total = inv.countItem(Items.OAK_PLANKS) + grid(m, Items.OAK_PLANKS) + dropped(Items.OAK_PLANKS);
+        ck.accept(action == RecipeBookMenu.PostPlaceAction.PLACE_GHOST_RECIPE && total == 8, "grid into a locked slot: " + action + ", planks " + total);
     }
 
     private void locksAndExclusions() {

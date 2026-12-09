@@ -45,9 +45,22 @@ public final class StackPeeler {
         Shulkers.Peeled p = Shulkers.peel(inv, i -> true, i -> true);
         if (p == null) return null;
         ItemStack stack = inv.getItem(p.from());
-        if (stack.getCount() == 1) bins.add(new ShulkerBin(p.from(), stack, mode)); // last one: usable where it is
-        ShulkerBin bin = new ShulkerBin(p.to(), inv.getItem(p.to()), mode);
-        bins.add(bin);
-        return bin;
+        if (stack.getCount() == 1) binAt(p.from()); // last one: usable where it is
+        return binAt(p.to());
+    }
+
+    /**
+     * The bin of an inventory slot, re-read now. One per slot, always: the player may have moved a box out of a slot that this
+     * run already knows, and two working copies of the box that lands there would overwrite each other's contents.
+     */
+    private ShulkerBin binAt(int slot) {
+        for (ShulkerBin b : bins) {
+            if (b.inventorySlot != slot) continue;
+            if (!b.isDirty()) b.refresh(inv);
+            return b;
+        }
+        ShulkerBin b = new ShulkerBin(slot, inv.getItem(slot), mode);
+        bins.add(b);
+        return b;
     }
 }

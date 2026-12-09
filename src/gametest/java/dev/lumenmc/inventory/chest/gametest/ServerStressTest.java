@@ -75,6 +75,8 @@ public class ServerStressTest implements ModInitializer {
                     log("special items checked");
                     new BackpackCapCheck(player, this::fail).run();
                     log("backpack size cap checked");
+                    PeelSameSlotCheck.run(player, this::fail);
+                    log("peel into a freed slot checked");
                     player.setPos(center.getX() + 0.5, center.getY(), center.getZ() + 0.5);
                     chests = StressSupport.buildChests(level, center, 12, 3, 42L);
                     log("chests built: " + chests.size());

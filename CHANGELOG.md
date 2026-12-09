@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.1
+- Fixed **item loss** in Organize (chest to shulker): moving one of your shulker boxes while a run was going, and a box from a stack
+  of empty ones landing in that slot, could erase what had just been stored in it.
+- Fixed a server error (and a lost recipe click) when shift-clicking a recipe whose ingredients were in the grid and, handed back,
+  landed in a locked slot.
+- Unload, sort and organize leave alone boxes that cannot be rewritten safely (more than 27 slots, or unopened loot).
+
 ## 0.3.0
 - New: **chest assignments** ("this item goes in this chest"), global or personal, with icon and name. Assigned items go only to
   their chests, otherwise they stay with you with a message. Editor button on chest windows, `/stashrange assign|unassign|icon|

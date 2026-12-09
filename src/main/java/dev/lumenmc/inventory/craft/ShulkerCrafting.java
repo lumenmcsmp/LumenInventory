@@ -81,6 +81,8 @@ public final class ShulkerCrafting {
             sources = open(player, menu, settings, locks);
             available = contents(menu, sources, settings);
             biggest = available.getBiggestCraftableStack(recipe.value(), null);
+            // handed back into a locked slot, the ingredients may not count any more (asking for 0 crafts would "succeed")
+            if (biggest < 1) return RecipeBookMenu.PostPlaceAction.PLACE_GHOST_RECIPE;
         }
         int amount = useMaxItems ? biggest : matches && smallest != Integer.MAX_VALUE ? smallest + 1 : 1;
         List<Holder<Item>> used = new ArrayList<>();

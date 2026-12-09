@@ -56,7 +56,7 @@ public final class ShulkerBin {
 
     private void load(ItemStack stack) {
         this.shulker = stack;
-        this.usable = isShulker(stack);
+        this.usable = Shulkers.usable(stack);
         for (int i = 0; i < SIZE; i++) items.set(i, ItemStack.EMPTY);
         keys.clear();
         if (!usable) return;

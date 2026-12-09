@@ -28,7 +28,7 @@ public final class ShulkerUnloader {
         for (int slot = 0; slot < inv.getContainerSize() && used < MAX_SHULKERS; slot++) {
             if (!invSlots.test(slot)) continue;
             ItemStack shulker = inv.getItem(slot);
-            if (!ShulkerOps.isShulker(shulker)) continue;
+            if (!dev.lumenmc.inventory.core.Shulkers.usable(shulker)) continue;
             NonNullList<ItemStack> items = ShulkerOps.read(shulker);
             if (!isFull(items)) continue;
             used++;
