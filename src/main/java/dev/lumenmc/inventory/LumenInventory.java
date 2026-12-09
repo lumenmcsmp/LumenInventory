@@ -1,5 +1,6 @@
 package dev.lumenmc.inventory;
 
+import dev.lumenmc.inventory.autoshulker.AutoShulkerModule;
 import dev.lumenmc.inventory.core.LegacyMigration;
 import dev.lumenmc.inventory.stash.StashModule;
 import dev.lumenmc.inventory.tidyup.TidyUpModule;
@@ -19,5 +20,6 @@ public class LumenInventory implements ModInitializer {
         if (!copied.isEmpty()) LOGGER.info("Copied the settings of the old mods into config/lumeninventory/: {}", copied);
         TidyUpModule.init();
         StashModule.init();
+        AutoShulkerModule.init();
     }
 }

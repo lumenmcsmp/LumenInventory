@@ -1,6 +1,7 @@
 package dev.lumenmc.inventory.client;
 
 import dev.lumenmc.inventory.LumenInventory;
+import dev.lumenmc.inventory.autoshulker.client.AutoShulkerClient;
 import dev.lumenmc.inventory.stash.client.StashClient;
 import dev.lumenmc.inventory.tidyup.client.TidyUpClient;
 import net.fabricmc.api.ClientModInitializer;
@@ -14,5 +15,6 @@ public class LumenInventoryClient implements ClientModInitializer {
         KeyMapping.Category category = KeyMapping.Category.register(Identifier.fromNamespaceAndPath(LumenInventory.ID, "main"));
         TidyUpClient.init(category);
         StashClient.init(category);
+        AutoShulkerClient.init();
     }
 }
