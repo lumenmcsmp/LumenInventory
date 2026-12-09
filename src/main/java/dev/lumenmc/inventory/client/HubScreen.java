@@ -16,6 +16,7 @@ public final class HubScreen {
         add(b, "lumeninventory.hub.autoshulker", dev.lumenmc.inventory.autoshulker.client.gui.OptionsScreen::create);
         add(b, "lumeninventory.hub.chest", dev.lumenmc.inventory.chest.gui.OptionsScreen::create);
         add(b, "lumeninventory.hub.oneclick", dev.lumenmc.inventory.oneclick.config.OneClickCraftingLumenScreen::create);
+        add(b, "lumeninventory.hub.tracker", dev.lumenmc.inventory.tracker.client.gui.OptionsScreen::create);
         return b.build(parent);
     }
 

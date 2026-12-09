@@ -1,6 +1,8 @@
 # Changelog
 
 ## 0.2.0
+- New: **chest search**, ported from LumenChestTracker 0.1.1. Remove that jar. Its settings and the remembered chests of every world
+  and server are copied to `config/lumeninventory/`. The optional panel source is now called the LumenMC panel.
 - New: **one click crafting** (recipe book and stonecutter), ported from Lumen One Click Crafting 2.5.1. Remove that jar. Its settings
   are copied to `config/lumeninventory/oneclick.json`; keys keep their bindings.
 - Fix: on the stonecutter, clicking or Shift-clicking the recipe that was already selected did nothing; an update that never came

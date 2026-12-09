@@ -24,10 +24,12 @@ class LegacyMigrationTest {
     void everyFileIsCopiedFromEitherGenerationAndTheOldOneStays(@TempDir Path root) throws IOException {
         for (int generation = 1; generation <= 2; generation++) {
             Path dir = Files.createDirectories(root.resolve("gen" + generation));
-            for (String[] row : LegacyMigration.FILES) put(dir, row[generation], "{\"from\":\"" + row[generation] + "\"}");
+            int generationIndex = generation;
+            var rows = java.util.Arrays.stream(LegacyMigration.FILES).filter(r -> r.length > generationIndex).toList();
+            for (String[] row : rows) put(dir, row[generationIndex], "{\"from\":\"" + row[generationIndex] + "\"}");
             List<String> done = LegacyMigration.run(dir);
-            assertEquals(LegacyMigration.FILES.length, done.size(), done.toString());
-            for (String[] row : LegacyMigration.FILES) {
+            assertEquals(rows.size(), done.size(), done.toString());
+            for (String[] row : rows) {
                 assertEquals("{\"from\":\"" + row[generation] + "\"}", read(dir, row[0]));
                 assertTrue(Files.exists(dir.resolve(row[generation])), "old file removed: " + row[generation]);
             }
@@ -67,6 +69,17 @@ class LegacyMigrationTest {
         put(tidyNoLocks, "lumentidyup-client.json", "{}");
         LegacyMigration.run(tidyNoLocks);
         assertFalse(Files.exists(tidyNoLocks.resolve("lumeninventory/tidyup-locks.json")));
+    }
+
+    @Test
+    void rememberedChestsAreCopiedPerWorldAndOnlyOnce(@TempDir Path root) throws IOException {
+        put(root, "lumenchesttracker/server-example.json", "{\"version\":1}");
+        put(root, "lumenchesttracker/world-test.json", "{\"version\":2}");
+        assertEquals(2, LegacyMigration.run(root).size());
+        assertEquals("{\"version\":1}", read(root, "chesttracker/server-example.json"));
+        assertTrue(Files.exists(root.resolve("lumenchesttracker/world-test.json")), "the old data stays");
+        Files.delete(root.resolve("lumeninventory/chesttracker/world-test.json"));
+        assertTrue(LegacyMigration.run(root).isEmpty(), "a file deleted to start over does not come back");
     }
 
     @Test

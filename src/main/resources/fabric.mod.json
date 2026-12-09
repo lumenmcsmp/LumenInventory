@@ -37,6 +37,7 @@
     "chesttoshulker": "*",
     "lumenoneclickcrafting": "*",
     "one-click-crafting": "*",
+    "lumenchesttracker": "*",
     "lumenbackpacks": "<0.6.0"
   },
   "icon": "assets/lumeninventory/icon.png"

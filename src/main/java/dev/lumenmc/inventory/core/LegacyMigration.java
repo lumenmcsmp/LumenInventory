@@ -29,6 +29,7 @@ public final class LegacyMigration {
             {"chesttoshulker.json", "lumenchesttoshulker/config.json", "chesttoshulker/config.json"},
             {"chesttoshulker-client.json", "lumenchesttoshulker/client.json", "chesttoshulker/client.json"},
             {"oneclick.json", "lumenoneclickcrafting.json", "oneclickcrafting.json"},
+            {"chesttracker.json", "lumenchesttracker.json"},
     };
 
     /** Returns the targets that were created. */
@@ -48,11 +49,30 @@ public final class LegacyMigration {
                     break;
                 }
             }
+            copyTrackerData(configRoot, dir, done);
             seedLocks(configRoot, dir, done);
         } catch (IOException e) {
             org.slf4j.LoggerFactory.getLogger("lumeninventory").error("Could not copy the old configs; the old files are untouched", e);
         }
         return done;
+    }
+
+    /**
+     * The chests LumenChestTracker remembered, one file per world or server. Copied only while the new folder does not exist,
+     * so deleting a file there to start over does not bring the old one back.
+     */
+    private static void copyTrackerData(Path configRoot, Path dir, List<String> done) throws IOException {
+        Path old = configRoot.resolve("lumenchesttracker");
+        Path to = dir.resolve("chesttracker");
+        if (!Files.isDirectory(old) || Files.exists(to)) return;
+        Files.createDirectories(to);
+        try (var files = Files.newDirectoryStream(old, "*.json")) {
+            for (Path file : files) {
+                if (!Files.isRegularFile(file)) continue;
+                Files.copy(file, to.resolve(file.getFileName()));
+                done.add("chesttracker/" + file.getFileName());
+            }
+        }
     }
 
     /**
