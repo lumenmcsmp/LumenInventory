@@ -35,10 +35,16 @@ public final class StashConfig {
     public int cooldownTicks = 10;
     /** Stack items from the hotbar too (vanilla "quick stack" keeps it by default). */
     public boolean stackHotbar = false;
-    /** Quick stack puts items into container shulkers that already hold them (before loose stacks). Shulkers are never emptied. */
+    /** Quick stack keeps items in shulker boxes: it first completes the ones in the container that already hold them. */
     public boolean shulkerExtract = true;
     /** ...leaving shulkers completely filled with one single item alone. */
     public boolean shulkerSkipUniformFull = true;
+    /** ...and then fills the empty shulker boxes that are already in that container (stackable items only). */
+    public boolean fillEmptyShulkers = true;
+    /** Quick stack also takes the loose items of your backpacks and what the shulker boxes inside them hold. */
+    public boolean stackBackpack = true;
+    /** Quick stack also empties the shulker boxes in your inventory. Default for players who did not choose. */
+    public boolean stackInventoryShulkers = false;
     /** What Restock does: TOP_UP, FILL or TAKE_ALL. */
     public RestockMode restockMode = RestockMode.FILL;
     /** Main-inventory slots Restock must leave empty when it brings new stacks (FILL / TAKE_ALL). */

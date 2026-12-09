@@ -29,6 +29,14 @@ public interface ItemSource {
         return null;
     }
 
+    /** After a live stack of this source was edited in place (the contents of a shulker box): saves it. */
+    default void save() {}
+
+    /** The backpack a backpack source belongs to, EMPTY for every other source. */
+    default ItemStack owner() {
+        return ItemStack.EMPTY;
+    }
+
     /** Takes up to {@code max} items matching the filter. */
     default List<ItemStack> take(Predicate<ItemStack> match, int max) {
         List<ItemStack> out = new ArrayList<>();

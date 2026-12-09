@@ -33,6 +33,7 @@ dependencies {
     localRuntime(lib("lumenbackpacks", "deps.lumenbackpacks"))
     // Test companions so the server runs mirror the real setup (stacked empty shulkers, Easy Shulker Boxes).
     localRuntime(lib("lumenstackableshulkers", "deps.stackableshulkers"))
+    localRuntime(lib("lumenstackablepotions", "deps.stackablepotions"))
     localRuntime("maven.modrinth:easy-shulker-boxes:${property("deps.esb")}")
     localRuntime("maven.modrinth:puzzles-lib:${property("deps.puzzleslib")}")
     localRuntime("maven.modrinth:forge-config-api-port:${property("deps.fcap")}")

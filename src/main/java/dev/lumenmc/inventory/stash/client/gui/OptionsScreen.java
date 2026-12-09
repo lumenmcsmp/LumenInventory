@@ -21,7 +21,15 @@ public final class OptionsScreen {
                 .append(Component.translatable("lumenstashrange.options.help_lock")).append("\n\n")
                 .append(Component.translatable("lumenstashrange.options.help_server"));
         return ConfigBuilder.create(Component.translatable("lumenstashrange.options.title"))
-                .onSave(ClientConfig::save)
+                .onSave(() -> {
+                    ClientConfig.save();
+                    dev.lumenmc.inventory.stash.client.StashClient.sendPrefs();
+                })
+                .toggle(Component.translatable("lumenstashrange.options.backpack"), () -> c.stackBackpack, v -> c.stackBackpack = v, true)
+                .tooltip(Component.translatable("lumenstashrange.options.backpack_tip"))
+                .toggle(Component.translatable("lumenstashrange.options.inventory_shulkers"), () -> c.stackInventoryShulkers,
+                        v -> c.stackInventoryShulkers = v, false)
+                .tooltip(Component.translatable("lumenstashrange.options.inventory_shulkers_tip"))
                 .toggle(Component.translatable("lumenstashrange.options.animation"), () -> c.animation, v -> c.animation = v, true)
                 .tooltip(Component.translatable("lumenstashrange.options.animation_tip"))
                 .toggle(Component.translatable("lumenstashrange.options.sound"), () -> c.sound, v -> c.sound = v, true)

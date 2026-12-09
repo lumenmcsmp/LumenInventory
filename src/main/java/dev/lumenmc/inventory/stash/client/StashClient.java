@@ -8,6 +8,7 @@ import dev.lumenmc.inventory.stash.net.UnloadAllowed;
 import dev.lumenmc.inventory.stash.logic.StashService;
 import dev.lumenmc.inventory.mixin.AbstractContainerScreenAccessor;
 import dev.lumenmc.inventory.stash.net.StashInfo;
+import dev.lumenmc.inventory.stash.net.StashPrefsPayload;
 import dev.lumenmc.inventory.stash.net.StashRequest;
 import dev.lumenmc.inventory.stash.net.StashResult;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -71,6 +72,7 @@ public final class StashClient {
 
         ClientPlayNetworking.registerGlobalReceiver(StashInfo.TYPE, (payload, context) ->
                 context.client().execute(() -> ClientState.setInfo(payload)));
+        ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> sendPrefs());
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> ClientState.reset());
         ClientPlayNetworking.registerGlobalReceiver(StashResult.TYPE, (payload, context) ->
                 context.client().execute(() -> onResult(context.client(), payload)));
@@ -152,6 +154,12 @@ public final class StashClient {
             AbstractContainerScreenAccessor win = (AbstractContainerScreenAccessor) screen;
             return new int[]{Math.max(2, win.lumeninventory$leftPos() - BUTTON_SIZE - 2), win.lumeninventory$topPos()};
         });
+    }
+
+    /** Tells a server with the mod where this player's quick stack takes from. */
+    public static void sendPrefs() {
+        if (ClientPlayNetworking.canSend(StashPrefsPayload.TYPE))
+            ClientPlayNetworking.send(new StashPrefsPayload(ClientConfig.get().stackBackpack, ClientConfig.get().stackInventoryShulkers));
     }
 
     public static void sendUnload() {

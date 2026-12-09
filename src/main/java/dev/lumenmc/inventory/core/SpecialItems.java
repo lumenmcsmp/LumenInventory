@@ -39,6 +39,21 @@ public final class SpecialItems {
         return bundle != null && bundle.itemCopies().anyMatch(in -> carriesBackpack(in, depth + 1));
     }
 
+    /** A backpack, mirror, marker or power item, or a container item or bundle with one inside: a quick stack never moves it. */
+    public static boolean isProtected(ItemStack s) {
+        return isProtected(s, 0);
+    }
+
+    private static boolean isProtected(ItemStack s, int depth) {
+        if (s.isEmpty()) return false;
+        if (isBackpack(s) || isOwnType(s)) return true;
+        if (depth > 4) return true; // absurdly deep: refuse
+        ItemContainerContents box = s.get(DataComponents.CONTAINER);
+        if (box != null && box.nonEmptyItemCopyStream().anyMatch(in -> isProtected(in, depth + 1))) return true;
+        BundleContents bundle = s.get(DataComponents.BUNDLE_CONTENTS);
+        return bundle != null && bundle.itemCopies().anyMatch(in -> isProtected(in, depth + 1));
+    }
+
     /** The mark that makes a stack a type of its own ({@code lumenbackpacks=...} or {@code lumenmirror=...}), or "". */
     public static String mark(ItemStack s) {
         CompoundTag t = data(s);

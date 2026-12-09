@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.0
+- Quick stack also takes the loose items of your **backpack** and what the shulker boxes inside it hold (on by default; per player
+  in the options or `/quickstack backpack false`, server switch `stackBackpack`). The shulker boxes in your inventory are still
+  left alone unless you turn it on (`/quickstack shulkers true`).
+- Quick stack keeps things **in shulker boxes**: it completes the boxes in the container, then fills the empty boxes already there
+  (also one taken off a stack, with a free slot), and only then uses loose slots. A box of yours holding a single item tops up the
+  matching box and goes in whole; if it ends up empty you keep it. A mixed box is shared out and keeps what has no home.
+- Changed: quick stack no longer moves your own empty shulker boxes, nor (with the option off) your filled ones because a
+  container holds a box of the same colour. Backpacks, mirrors and power items are never moved, nor anything holding one.
+
 ## 0.2.0
 - New: **crafting from shulkers**. A recipe book click also takes ingredients from the shulker boxes in your inventory, your backpack
   and its shulkers, and at a crafting table, if you turn it on, from containers within quick stack range. Locked slots, backpacks,

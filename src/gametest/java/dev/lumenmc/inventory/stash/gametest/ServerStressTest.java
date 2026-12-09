@@ -69,6 +69,7 @@ public class ServerStressTest implements ModInitializer {
             else if (stage == 6 && ticks == 100) {
                 unloadTargets();
                 autoSwitchLoan();
+                if (!new StackStorageCheck(level, player).run()) failed = true;
                 finish();
             }
         } catch (Throwable t) {
@@ -532,11 +533,11 @@ public class ServerStressTest implements ModInitializer {
         check(ItemStack.matches(inv.getItem(9), backpack), "a backpack was stacked with plain chests");
         check(ItemStack.matches(inv.getItem(10), power), "a power item was stacked with plain compasses");
         check(inv.getItem(11).getCount() == 5, "plain echo shards were stacked with a magic mirror");
-        // same mark still matches; a backpack never moves, even next to another backpack
+        // mirrors, power items and backpacks never move, even next to another one
         inv.setItem(12, mirror.copy());
         chest.setItem(3, backpack.copy());
         StashModule.handle(player, StashService.STACK, 0L, "");
-        check(inv.getItem(12).isEmpty(), "a mirror did not stack with a mirror");
+        check(ItemStack.matches(inv.getItem(12), mirror), "a quick stack moved a mirror");
         check(ItemStack.matches(inv.getItem(9), backpack), "a backpack was stacked with another backpack");
 
         // restock FILL: carrying marked items does not bring their base items

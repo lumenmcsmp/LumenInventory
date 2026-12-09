@@ -126,6 +126,16 @@ final class BackpackImpl {
         }
 
         @Override
+        public void save() {
+            view.commit();
+        }
+
+        @Override
+        public ItemStack owner() {
+            return view.owner();
+        }
+
+        @Override
         public ItemStack extract(int slot, int count) {
             ItemStack in = view.get(slot);
             if (in.isEmpty() || count <= 0) return ItemStack.EMPTY;

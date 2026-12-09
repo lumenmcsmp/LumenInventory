@@ -18,6 +18,10 @@ public final class ClientConfig {
     public boolean animation = true;
     /** Play the pickup sound after a quick stack or restock. */
     public boolean sound = true;
+    /** Quick stack also takes from your backpack and the shulker boxes in it. */
+    public boolean stackBackpack = true;
+    /** Quick stack also empties the shulker boxes in your inventory. */
+    public boolean stackInventoryShulkers = false;
     /** The unload button was already set to hidden once (first run), so the player's later choice is respected. */
     public boolean unloadButtonSeeded = false;
 

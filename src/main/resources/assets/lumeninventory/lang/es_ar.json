@@ -405,5 +405,10 @@
   "lumeninventory.craft.excluded": "Nunca usar",
   "lumeninventory.craft.excluded_tip": "Ids de ítems o #tags, separados por comas.",
   "lumeninventory.craft.status": "Craftear desde shulkers: %s, contenedores cercanos %s",
-  "lumeninventory.craft.status_client": "Craftear desde shulkers: %s, contenedores cercanos %s (se cambia en las opciones del mod)"
+  "lumeninventory.craft.status_client": "Craftear desde shulkers: %s, contenedores cercanos %s (se cambia en las opciones del mod)",
+  "lumenstashrange.prefs": "Guardado rápido: desde la mochila %s, vaciar shulkers del inventario %s",
+  "lumenstashrange.options.backpack": "Guardar también desde la mochila",
+  "lumenstashrange.options.backpack_tip": "Guarda también los ítems sueltos de tu mochila y lo que tienen las shulkers de adentro.",
+  "lumenstashrange.options.inventory_shulkers": "Vaciar también shulkers del inventario",
+  "lumenstashrange.options.inventory_shulkers_tip": "Guarda también lo que tienen las shulkers de tu inventario. Apagado: no se tocan."
 }

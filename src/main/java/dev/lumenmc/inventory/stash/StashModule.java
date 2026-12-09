@@ -5,6 +5,7 @@ import dev.lumenmc.inventory.stash.command.StashCommands;
 import dev.lumenmc.inventory.stash.data.StashConfig;
 import dev.lumenmc.inventory.stash.logic.StashService;
 import dev.lumenmc.inventory.stash.net.StashInfo;
+import dev.lumenmc.inventory.stash.net.StashPrefsPayload;
 import dev.lumenmc.inventory.stash.net.StashRequest;
 import dev.lumenmc.inventory.stash.net.StashResult;
 import dev.lumenmc.inventory.stash.net.UnloadRequest;
@@ -34,6 +35,10 @@ public final class StashModule {
 
     public static void init() {
         StashConfig.load();
+        StashPrefs.load();
+        PayloadTypeRegistry.serverboundPlay().register(StashPrefsPayload.TYPE, StashPrefsPayload.CODEC);
+        ServerPlayNetworking.registerGlobalReceiver(StashPrefsPayload.TYPE, (payload, context) -> context.server().execute(() ->
+                StashPrefs.setClient(context.player().getUUID(), new StashPrefs.Choice(payload.backpack(), payload.inventoryShulkers()))));
         PayloadTypeRegistry.clientboundPlay().register(UnloadAllowed.TYPE, UnloadAllowed.CODEC);
         net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_SERVER_TICK.register(server -> {
             for (ServerPlayer p : server.getPlayerList().getPlayers()) announceWindow(p);
@@ -50,6 +55,7 @@ public final class StashModule {
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> sendInfo(handler.getPlayer()));
         ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> {
             COOLDOWN.remove(handler.getPlayer().getUUID());
+            StashPrefs.setClient(handler.getPlayer().getUUID(), null);
             StashService.forget(handler.getPlayer().getUUID());
             WINDOW.remove(handler.getPlayer().getUUID());
         });
@@ -60,7 +66,9 @@ public final class StashModule {
             dispatcher.register(Commands.literal("quickstack").requires(src -> StashConfig.get().commands).executes(ctx -> {
                 handle(ctx.getSource().getPlayerOrException(), StashService.STACK, 0L, "");
                 return Command.SINGLE_SUCCESS;
-            }));
+            })
+                    .then(StashPrefs.command("backpack", (c, v) -> c.backpack = v))
+                    .then(StashPrefs.command("shulkers", (c, v) -> c.shulkers = v)));
             dispatcher.register(Commands.literal("restock").requires(src -> StashConfig.get().commands).executes(ctx -> {
                 handle(ctx.getSource().getPlayerOrException(), StashService.RESTOCK, 0L, "");
                 return Command.SINGLE_SUCCESS;
@@ -119,7 +127,8 @@ public final class StashModule {
         }
         COOLDOWN.put(player.getUUID(), now + cfg.cooldownTicks);
 
-        StashResult result = StashService.run(player, mode, lockedMask, itemId == null ? "" : itemId);
+        StashService.Run run = StashService.run(player, mode, lockedMask, itemId == null ? "" : itemId);
+        StashResult result = run.result();
         if (ServerPlayNetworking.canSend(player, StashResult.TYPE)) ServerPlayNetworking.send(player, result);
         if (cfg.showMessages) {
             player.sendSystemMessage(text(player, result.messageKey(), result.messageArgs()), true);

@@ -1,6 +1,12 @@
 package dev.lumenmc.inventory.stash.logic;
 
 import dev.lumenmc.inventory.core.Kind;
+import java.util.function.Function;
+import java.util.EnumSet;
+import net.minecraft.world.item.Item;
+import dev.lumenmc.inventory.stash.StashPrefs;
+import dev.lumenmc.inventory.core.source.ItemSources;
+import dev.lumenmc.inventory.core.source.ItemSource;
 import dev.lumenmc.inventory.core.SpecialItems;
 import dev.lumenmc.inventory.core.backpack.BackpackBridge;
 import dev.lumenmc.inventory.core.source.NearbyContainers;
@@ -39,9 +45,13 @@ public final class StashService {
         STASHED.remove(player);
     }
 
-    public static StashResult run(ServerPlayer player, int mode, long lockedMask, String itemId) {
+    /** @param heldBack assigned items that stayed with the player */
+    public record Run(StashResult result, Map<Item, Integer> heldBack) {}
+
+    public static Run run(ServerPlayer player, int mode, long lockedMask, String itemId) {
         StashConfig cfg = StashConfig.get();
         List<NearbyContainers.Found> sources = NearbyContainers.find(player, cfg.range, cfg.containerTypes);
+        Function<Item, Set<BlockPos>> assigned = item -> null;
         BackpackBridge.restoreHand(player); // a tool on loan from a backpack goes back before anything moves
         Inventory inv = player.getInventory();
 
@@ -51,30 +61,41 @@ public final class StashService {
         };
         int moved = 0;
         Set<BlockPos> touchedSet = new LinkedHashSet<>();
+        Map<Item, Integer> heldBack = Map.of();
         if (mode == STACK) {
             IntPredicate stackSlots = i -> i < 36
                     && (cfg.stackHotbar || !Inventory.isHotbarSlot(i))
                     && (lockedMask & (1L << i)) == 0;
-            Set<Kind> movedTypes = new HashSet<>();
-            for (NearbyContainers.Found src : sources) {
-                // shulkers first: items that a container shulker already holds stay inside shulkers
-                int n = 0;
-                if (cfg.shulkerExtract)
-                    n += ShulkerOps.pass(inv, stackSlots, src.container(), allowed, cfg.shulkerSkipUniformFull, movedTypes);
-                n += StashOps.stack(inv, stackSlots, src.container(), allowed, movedTypes);
-                if (n > 0) {
-                    moved += n;
-                    touchedSet.add(src.pos());
-                }
-            }
-            if (!movedTypes.isEmpty()) STASHED.computeIfAbsent(player.getUUID(), k -> new HashSet<>()).addAll(movedTypes);
+            StashPrefs.Choice choice = StashPrefs.effective(player.getUUID());
+            // one call: two views of the same backpack would lose changes
+            EnumSet<ItemSource.Type> wanted = EnumSet.of(ItemSource.Type.INVENTORY);
+            if (choice.backpack()) wanted.add(ItemSource.Type.BACKPACK);
+            List<ItemSource> mine = new ArrayList<>(ItemSources.of(player, wanted, stackSlots, 0, List.of()));
+            mine.removeIf(src -> locked(inv, src.owner(), lockedMask));
+            QuickStack.Outcome out = QuickStack.run(mine, sources, allowed,
+                    box -> !cfg.blacklist.contains(BuiltInRegistries.ITEM.getKey(box.getItem()).toString()),
+                    new QuickStack.Options(cfg.shulkerExtract, cfg.fillEmptyShulkers, choice.inventoryShulkers(), assigned));
+            moved = out.moved();
+            touchedSet.addAll(out.touched());
+            heldBack = out.heldBack();
+            if (!out.movedTypes().isEmpty()) STASHED.computeIfAbsent(player.getUUID(), k -> new HashSet<>()).addAll(out.movedTypes());
         } else {
             moved = restock(player, inv, sources, cfg, allowed, touchedSet, lockedMask);
         }
-        if (moved > 0) player.containerMenu.broadcastChanges();
+        if (moved > 0) {
+            player.containerMenu.broadcastChanges();
+            BackpackBridge.resync(player.containerMenu);
+        }
         List<BlockPos> touched = new ArrayList<>(touchedSet);
         if (touched.size() > 64) touched = touched.subList(0, 64);
-        return new StashResult(mode, moved, touchedSet.size(), touched, sources.size(), cfg.range);
+        return new Run(new StashResult(mode, moved, touchedSet.size(), touched, sources.size(), cfg.range), heldBack);
+    }
+
+    /** A backpack sitting in a locked inventory slot is left alone, contents included. */
+    private static boolean locked(Inventory inv, ItemStack backpack, long lockedMask) {
+        if (backpack.isEmpty()) return false;
+        for (int i = 0; i <= OFFHAND; i++) if ((lockedMask & (1L << i)) != 0 && inv.getItem(i) == backpack) return true;
+        return false;
     }
 
     /**

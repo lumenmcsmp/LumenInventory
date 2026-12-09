@@ -45,6 +45,7 @@ public final class ItemSources {
             @Override public Type type() { return Type.INVENTORY; }
             @Override public int size() { return 36; }
             @Override public ItemStack get(int slot) { return slots.test(slot) ? inv.getItem(slot) : ItemStack.EMPTY; }
+            @Override public void save() { inv.setChanged(); }
             @Override public ItemStack extract(int slot, int count) {
                 ItemStack out = get(slot).split(count);
                 if (!out.isEmpty()) inv.setChanged();

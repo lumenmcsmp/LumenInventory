@@ -25,6 +25,13 @@ their older names). Remove those jars: the game refuses to start with both.
 
 ### Quick stack and restock (`/quickstack`, `/restock`, `/stashrange`)
 - One key moves your items into the nearby containers that already hold them, or brings items back (`TOP_UP`, `FILL`, `TAKE_ALL`).
+- It also stores what your **backpack** holds: loose items and the contents of the shulker boxes in it (on by default; options
+  screen or `/quickstack backpack true|false`). Backpack tool, upgrade and ability slots are never touched, nor a backpack in a
+  locked slot. The shulker boxes in your **inventory** are not emptied unless you ask (`/quickstack shulkers true`).
+- Items stay **in shulker boxes** when they can: first the boxes in the container that already hold the item, then the empty boxes
+  already there (one is taken off a stack of empties only if a slot is free), then loose slots. Unstackable things never open a new
+  box. A box of yours with a single item completes the matching one and goes in whole; emptied, you keep it. A mixed box is shared
+  out and keeps what has no home. Your empty boxes are never given away.
 - **Unload button**: empties up to 2 full shulkers of your inventory into the open **placed** chest, double chest, barrel or shulker
   box (not ender chests, backpacks or minecarts). Hidden by default with LumenUI ("Screen buttons").
 
@@ -87,7 +94,7 @@ AutoSwitch is returned before items move. All keys are unbound by default (Contr
 | File | Side | Off switch |
 | --- | --- | --- |
 | `tidyup-server.json` | server | `enabled` (also `backpackRefill`, `blockedMenus`) |
-| `stashrange.json` | server | `enabled`, `commands` |
+| `stashrange.json` | server | `enabled`, `commands`, `stackBackpack`, `stackInventoryShulkers`, `shulkerExtract`, `fillEmptyShulkers` |
 | `autoshulker-server.json` | server | `enabled`, `autoPickup`, `shiftClick`, `useBackpackShulkers`, `peelStacks` |
 | `chesttoshulker.json` | server | `enabled`, `useBackpackShulkers` |
 | `restock-server.json` | server | `enabled`, `sources`, `excludedItems`, and the defaults for players without the mod |
@@ -109,7 +116,7 @@ inventory shulkers, backpacks, backpack shulkers, containers in range). Each mod
 `autoshulker/`, `chest/`, `restock/`, `craft/`, `oneclick/`, `tracker/`) with its own `init()`.
 
 ## Build and test
-Put `lumenui-0.3.0+26.3.jar`, `lumenbackpacks-0.7.2+26.3.jar` and `lumenstackableshulkers-0.2.3+26.3.jar` in `libs/` (not committed).
+Put `lumenui-0.3.0+26.3.jar`, `lumenbackpacks-0.7.2+26.3.jar`, `lumenstackableshulkers-0.2.3+26.3.jar` and `lumenstackablepotions-0.1.0+26.3.jar` in `libs/` (not committed).
 
 ```
 ./gradlew build            # jar in build/libs, runs the JUnit tests
