@@ -33,7 +33,7 @@ import java.util.concurrent.atomic.AtomicReference;
 public class ServerStressTest implements ModInitializer {
     private static final long MAX_TICK_NANOS = 50_000_000L;
 
-    private enum Stage { WAIT, RUN_1, RUN_2, RUN_3, RUN_4, RUN_5, RUN_6, RUN_7, RUN_8, RUN_9, RUN_10, DONE }
+    private enum Stage { WAIT, RUN_1, RUN_2, RUN_3, RUN_4, RUN_5, RUN_6, RUN_7, RUN_8, RUN_9, RUN_10, RUN_11, RUN_12, RUN_13, RUN_14, DONE }
 
     private final List<String> log = new ArrayList<>();
     private Stage stage = Stage.WAIT;
@@ -76,6 +76,8 @@ public class ServerStressTest implements ModInitializer {
                     new BackpackCapCheck(player, this::fail).run();
                     log("backpack size cap checked");
                     PeelSameSlotCheck.run(player, this::fail);
+                    new EmptyBoxesPerfCheck(player, this::fail).run();
+                    log("empty boxes in a near-cap backpack checked");
                     log("peel into a freed slot checked");
                     player.setPos(center.getX() + 0.5, center.getY(), center.getZ() + 0.5);
                     chests = StressSupport.buildChests(level, center, 12, 3, 42L);
@@ -101,7 +103,11 @@ public class ServerStressTest implements ModInitializer {
                 case RUN_7 -> checkRun(server, dt, 7, Stage.RUN_8);
                 case RUN_8 -> checkRun(server, dt, 8, Stage.RUN_9);
                 case RUN_9 -> checkRun(server, dt, 9, Stage.RUN_10);
-                case RUN_10 -> checkRun(server, dt, 10, Stage.DONE);
+                case RUN_10 -> checkRun(server, dt, 10, Stage.RUN_11);
+                case RUN_11 -> checkRun(server, dt, 11, Stage.RUN_12);
+                case RUN_12 -> checkRun(server, dt, 12, Stage.RUN_13);
+                case RUN_13 -> checkRun(server, dt, 13, Stage.RUN_14);
+                case RUN_14 -> checkRun(server, dt, 14, Stage.DONE);
                 case DONE -> {}
             }
         } catch (Throwable t) {
@@ -136,6 +142,8 @@ public class ServerStressTest implements ModInitializer {
             BackpackStress.setup(player, 0, false);
             dev.lumenmc.backpacks.WornBackpack.set(player, ItemStack.EMPTY);
             StressSupport.giveShulkers(player, 30);
+        } else if (run >= 11) {
+            stackedBag(run);
         } else {
             BackpackStress.setup(player, 0, false);
             dev.lumenmc.backpacks.WornBackpack.set(player, ItemStack.EMPTY);
@@ -147,7 +155,7 @@ public class ServerStressTest implements ModInitializer {
         last.set(null);
         maxJobTick = 0;
         jobTicks = 0;
-        GroupMode mode = run == 3 || run == 6 || run == 8 ? GroupMode.MIXED : GroupMode.PER_ITEM;
+        GroupMode mode = run == 3 || run == 6 || run == 8 || run == 13 ? GroupMode.MIXED : GroupMode.PER_ITEM;
         external.clear();
         positions = StressSupport.positions(chests);
         if (run == 4) before = StressSupport.countLive((ServerLevel) player.level(), positions, player, external);
@@ -256,6 +264,14 @@ public class ServerStressTest implements ModInitializer {
             }
         }
         if (run == 9) checkHardCases(p);
+        if (run >= 11) {
+            if (maxJobTick > 25_000_000L) fail("run " + run + ": a tick took " + maxJobTick / 1e6 + " ms with empty shulkers in the backpack");
+            if (run == 13) {
+                String mm = BackpackStress.menuMismatch(player), cm = BackpackStress.serverContainerMismatch(player);
+                if (mm != null || cm != null) fail("run 13: open backpack out of sync: " + mm + " / " + cm);
+                player.closeContainer();
+            }
+        }
         if (run == 10) {
             if (p.state() != ProgressPayload.CANCELLED) fail("run 10: walking away should cancel the job, state=" + p.state());
         }
@@ -270,6 +286,44 @@ public class ServerStressTest implements ModInitializer {
         }
         stage = next;
         prepareRun(run + 1, run == 1 ? 2 : 30);
+    }
+
+    private static ItemStack emptyStack(int count, int max) {
+        ItemStack s = new ItemStack(net.minecraft.world.item.Items.SHULKER_BOX, count);
+        s.set(net.minecraft.core.component.DataComponents.MAX_STACK_SIZE, max);
+        return s;
+    }
+
+    /**
+     * Runs 11-14, empty shulker boxes in the worn backpack as LumenStackableShulkers makes them (stacks of 16 and 64):
+     * 11 closed, bag mixed stacks + singles; 12 closed, bag completely full (no free slot); 13 open; 14 inventory full of stacks too.
+     */
+    private void stackedBag(int run) {
+        if (run == 13) player = BackpackStress.menuPlayer(server(), player);
+        BackpackStress.setup(player, 0, false);
+        var items = net.minecraft.core.NonNullList.<ItemStack>withSize(dev.lumenmc.backpacks.BackpackLayout.TOTAL, ItemStack.EMPTY);
+        int storage = dev.lumenmc.backpacks.BackpackLayout.STORAGE_MAX - 1;
+        for (int i = 0; i < storage; i++) {
+            if (run == 12 || run == 14) {
+                items.set(i, i % 9 == 0 ? new ItemStack(net.minecraft.world.item.Items.SHULKER_BOX)
+                        : i % 9 == 1 ? new ItemStack(net.minecraft.world.item.Items.COBBLESTONE, 64) : emptyStack(i % 2 == 0 ? 16 : 7, 16));
+            } else if (i < 30) {
+                items.set(i, i % 5 == 0 ? new ItemStack(net.minecraft.world.item.Items.SHULKER_BOX)
+                        : emptyStack(i % 2 == 0 ? 64 : 9, i % 2 == 0 ? 64 : 16));
+            }
+        }
+        items.set(storage, new ItemStack(net.minecraft.world.item.Items.IRON_INGOT, 5));
+        ItemStack bag = dev.lumenmc.backpacks.ModItems.backpack();
+        dev.lumenmc.backpacks.BackpackData.write(bag, items);
+        dev.lumenmc.backpacks.WornBackpack.set(player, bag);
+        if (run == 13 && !dev.lumenmc.backpacks.BackpackAccess.openWorn(player)) throw new IllegalStateException("could not open the worn backpack");
+        var inv = player.getInventory();
+        if (run == 14) {
+            for (int i = 9; i < 36; i++) inv.setItem(i, i % 3 == 0 ? new ItemStack(net.minecraft.world.item.Items.SHULKER_BOX) : emptyStack(16, 16));
+        } else if (run == 11 || run == 13) {
+            inv.setItem(9, new ItemStack(net.minecraft.world.item.Items.SHULKER_BOX));
+            inv.setItem(10, emptyStack(5, 16));
+        }
     }
 
     private static ItemStack named(ItemStack s, String name) {

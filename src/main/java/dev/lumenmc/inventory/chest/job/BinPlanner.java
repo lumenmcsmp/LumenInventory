@@ -36,9 +36,16 @@ public final class BinPlanner {
             if (!b.isEmptyBin() && b.accepts(key) && b.hasRoomFor(rest)) rest = b.insert(rest);
         }
         // 2) empty bins
+        boolean backedRefused = false;
         for (ShulkerBin b : bins) {
             if (rest.isEmpty()) return rest;
-            if (b.isEmptyBin()) rest = b.insert(rest);
+            if (!b.isEmptyBin()) continue;
+            // Empty boxes inside a backpack are all alike: if the backpack refused this stack for one (size cap), it refuses it for
+            // the rest too, and asking each costs a measurement of the whole backpack.
+            if (b.isBacked() && backedRefused) continue;
+            int before = rest.getCount();
+            rest = b.insert(rest);
+            if (b.isBacked() && rest.getCount() == before) backedRefused = true;
         }
         // 2b) peel fresh shulkers off stacked ones while the inventory has room for them
         while (!rest.isEmpty() && expander != null) {

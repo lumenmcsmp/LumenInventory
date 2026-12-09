@@ -129,7 +129,7 @@ inventory shulkers, backpacks, backpack shulkers, containers in range). Each mod
 `autoshulker/`, `chest/`, `restock/`, `craft/`, `oneclick/`, `tracker/`) with its own `init()`.
 
 ## Build and test
-Put `lumenui-0.4.0+26.3.jar`, `lumenbackpacks-0.7.2+26.3.jar`, `lumenstackableshulkers-0.2.3+26.3.jar` and `lumenstackablepotions-0.1.0+26.3.jar` in `libs/` (not committed).
+Put `lumenui-0.4.0+26.3.jar`, `lumenbackpacks-0.13.0+26.3.jar`, `lumenstackableshulkers-0.2.4+26.3.jar` and `lumenstackablepotions-0.1.0+26.3.jar` in `libs/` (not committed).
 
 ```
 ./gradlew build            # jar in build/libs, runs the JUnit tests

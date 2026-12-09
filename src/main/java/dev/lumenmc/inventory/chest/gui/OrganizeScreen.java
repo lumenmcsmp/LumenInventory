@@ -154,8 +154,7 @@ public class OrganizeScreen extends LumenScreen {
     }
 
     private boolean running() {
-        ProgressPayload p = ChestClient.lastProgress;
-        return p != null && p.state() < ProgressPayload.DONE;
+        return ChestClient.running();
     }
 
     /** Text and color of the status line, by priority: no server, bad filter, run in progress, ready. */
@@ -177,7 +176,7 @@ public class OrganizeScreen extends LumenScreen {
 
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        boolean ok = serverHasMod() && includeProblems.isEmpty() && excludeProblems.isEmpty();
+        boolean ok = serverHasMod() && !FilterCheck.anyBlocking(includeProblems) && !FilterCheck.anyBlocking(excludeProblems);
         startButton.active = ok && !running();
         stopButton.active = serverHasMod() && running();
         super.extractRenderState(graphics, mouseX, mouseY, partialTick);

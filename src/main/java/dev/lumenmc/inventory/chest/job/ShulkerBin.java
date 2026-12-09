@@ -79,6 +79,11 @@ public final class ShulkerBin {
         added.clear();
     }
 
+    /** True when the box lives inside a backpack (or another {@link ShulkerHandle}), not in an inventory slot. */
+    public boolean isBacked() {
+        return backing != null;
+    }
+
     public boolean isUsable() {
         return usable;
     }

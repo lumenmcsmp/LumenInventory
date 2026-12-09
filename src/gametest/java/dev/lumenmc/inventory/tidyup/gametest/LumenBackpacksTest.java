@@ -56,7 +56,7 @@ final class LumenBackpacksTest {
         ItemStack bag = ModItems.backpack();
         WornBackpack.set(player, bag);
         StackContainer c = new StackContainer(bag, BackpackLayout.TOTAL, BackpackData::read, BackpackData::write, () -> {});
-        OpenData data = new OpenData(27, true, true, -1, true, LumenBackpacks.id("forest"), "");
+        OpenData data = new OpenData(27, true, true, -1, true, LumenBackpacks.id("forest"), "", false);
         BackpackMenu menu = new BackpackMenu(900, inv, data, c, new BackpackRef.Worn());
         player.containerMenu = menu;
         Item[] types = {Items.STONE, Items.DIRT, Items.SAND, Items.COAL, Items.BREAD, Items.APPLE, Items.GRAVEL, Items.OAK_LOG};
@@ -133,7 +133,7 @@ final class LumenBackpacksTest {
             ItemStack bag = ModItems.backpack();
             WornBackpack.set(player, bag);
             StackContainer c = new StackContainer(bag, BackpackLayout.TOTAL, BackpackData::read, BackpackData::write, () -> {});
-            OpenData data = new OpenData(108, true, true, -1, true, LumenBackpacks.id("forest"), "");
+            OpenData data = new OpenData(108, true, true, -1, true, LumenBackpacks.id("forest"), "", false);
             BackpackMenu menu = new BackpackMenu(901, inv, data, c, new BackpackRef.Worn());
             player.containerMenu = menu;
             String tag = "[108 slots, scroll row " + scrollRow + "] ";
@@ -346,7 +346,7 @@ final class LumenBackpacksTest {
         ItemStack bag = ModItems.backpack();
         WornBackpack.set(player, bag);
         StackContainer c = new StackContainer(bag, BackpackLayout.TOTAL, BackpackData::read, BackpackData::write, () -> {});
-        OpenData data = new OpenData(27, true, true, -1, true, LumenBackpacks.id("forest"), "");
+        OpenData data = new OpenData(27, true, true, -1, true, LumenBackpacks.id("forest"), "", false);
         BackpackMenu menu = new BackpackMenu(id, player.getInventory(), data, c, new BackpackRef.Worn());
         player.containerMenu = menu;
         return menu;

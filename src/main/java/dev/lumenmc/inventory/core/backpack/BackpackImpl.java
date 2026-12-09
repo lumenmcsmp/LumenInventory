@@ -160,6 +160,8 @@ final class BackpackImpl {
         private List<ItemContainerView> bags = List.of();
         /** Per bag, shulkers as they will be after this tick's accepted inserts (by slot): they count before being written back. */
         private final Map<Integer, Map<Integer, ItemStack>> pending = new HashMap<>();
+        /** Per bag, the measured size of its contents as they will be after this tick's accepted inserts. */
+        private final Map<Integer, long[]> totals = new HashMap<>();
 
         Boxes(ServerPlayer player) {
             this.player = player;
@@ -169,6 +171,7 @@ final class BackpackImpl {
         public void begin() {
             bags = ItemContainers.backpacksOf(player);
             pending.clear();
+            totals.clear();
         }
 
         @Override
@@ -203,14 +206,24 @@ final class BackpackImpl {
                 bags.get(bag).commit();
             }
 
-            /** The size cap counts the WHOLE backpack: storage plus tool, upgrade and ability slots. */
+            /**
+             * The size cap counts the WHOLE backpack: storage plus tool, upgrade and ability slots. The backpack is measured once per
+             * tick and the running total follows each accepted insert, so one answer costs one measurement of the shulker itself (it used to
+             * re-read and re-measure the whole backpack every time, for every empty box, twice).
+             */
             @Override
             public boolean fits(ItemStack after) {
                 ItemContainerView view = bags.get(bag);
                 Map<Integer, ItemStack> planned = pending.computeIfAbsent(bag, k -> new HashMap<>());
-                List<ItemStack> all = BackpackData.read(view.owner());
-                for (int i = 0; i < view.size(); i++) all.set(i, planned.getOrDefault(i, view.get(i)));
-                if (!BackpackSize.fits(all, slot, after)) return false;
+                long[] total = totals.computeIfAbsent(bag, k -> new long[] {BackpackSize.total(BackpackData.read(view.owner()))});
+                ItemStack old = planned.getOrDefault(slot, view.get(slot));
+                if (!old.isEmpty() && ItemStack.isSameItemSameComponents(old, after)) {
+                    planned.put(slot, after);
+                    return true;
+                }
+                int in = BackpackSize.of(after), out = BackpackSize.of(old);
+                if (in > out && total[0] - out + in > BackpackSize.MAX_BYTES) return false;
+                total[0] += in - out;
                 planned.put(slot, after);
                 return true;
             }

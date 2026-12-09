@@ -40,6 +40,7 @@ final class BackpackTests {
         Item[] fill = {Items.COBBLESTONE, Items.STONE, Items.OAK_LOG, Items.SAND, Items.GRAVEL};
         for (int i = 0; i < 36; i++) inv.setItem(i, new ItemStack(fill[i % fill.length], 64));
         for (int s : invBoxes) inv.setItem(s, new ItemStack(Items.SHULKER_BOX));
+        Config.INSTANCE.overflow.enabled = false; // LumenBackpacks 0.11+ would keep what does not fit; these tests are about the shulkers
         ServerConfig c = ServerConfig.get();
         c.enabled = true; c.autoPickup = true; c.shiftClick = true; c.useBackpackShulkers = true; c.backpackFirst = false;
         c.disabledDimensions.clear();

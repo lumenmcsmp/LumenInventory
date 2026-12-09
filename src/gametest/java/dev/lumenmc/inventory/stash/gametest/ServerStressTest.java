@@ -763,7 +763,7 @@ public class ServerStressTest implements ModInitializer {
         dev.lumenmc.backpacks.WornBackpack.set(player, bag);
         var c = new dev.lumenmc.backpacks.StackContainer(bag, dev.lumenmc.backpacks.BackpackLayout.TOTAL,
                 dev.lumenmc.backpacks.BackpackData::read, dev.lumenmc.backpacks.BackpackData::write, () -> {});
-        var data = new dev.lumenmc.backpacks.OpenData(27, true, true, -1, true, dev.lumenmc.backpacks.LumenBackpacks.id("forest"), "");
+        var data = new dev.lumenmc.backpacks.OpenData(27, true, true, -1, true, dev.lumenmc.backpacks.LumenBackpacks.id("forest"), "", false);
         check(!unloads(new dev.lumenmc.backpacks.BackpackMenu(705, inv, data, c, new dev.lumenmc.backpacks.BackpackRef.Worn())),
                 "unload must not work on a backpack");
         dev.lumenmc.backpacks.WornBackpack.set(player, ItemStack.EMPTY);

@@ -70,6 +70,9 @@ public final class OrganizeJob {
     private int leftover;
     private final Set<Container> usedChests = new HashSet<>();
     private int lastReport;
+    private int ticks;
+    /** A run that has not ended after this many ticks (10 minutes) is stopped, whatever the cause: it must never hold the player forever. */
+    static final int MAX_TICKS = 20 * 60 * 10;
 
     public OrganizeJob(ServerPlayer player, Options o, Consumer<ProgressPayload> reporter) {
         this.player = player;
@@ -104,19 +107,29 @@ public final class OrganizeJob {
             cancel();
             return;
         }
+        if (++ticks > MAX_TICKS) {
+            ChestModule.LOGGER.warn("LumenInventory organize run took more than {} ticks, stopping it", MAX_TICKS);
+            cancel();
+            return;
+        }
         try {
             if (phase == Phase.SCAN) scanStep();
             if (phase == Phase.MOVE) moveStep();
-        } catch (RuntimeException e) {
+        } catch (RuntimeException | LinkageError e) {
+            // (a LumenBackpacks that does not match is a LinkageError: it must not escape into the server tick)
             // Every move is applied to chest and shulker inside one tick, so stopping here never leaves items half moved.
             ChestModule.LOGGER.error("LumenInventory job failed, stopping it", e);
             try {
                 finishMove(); // items already taken from chests must reach their shulkers (or the floor)
-            } catch (RuntimeException e2) {
+            } catch (RuntimeException | LinkageError e2) {
                 ChestModule.LOGGER.error("LumenInventory could not flush after a failure", e2);
             }
             phase = Phase.FINISHED;
-            report(ProgressPayload.CANCELLED);
+            try {
+                report(ProgressPayload.CANCELLED);
+            } catch (RuntimeException | LinkageError e3) {
+                ChestModule.LOGGER.error("LumenInventory could not report the failure", e3);
+            }
         }
     }
 

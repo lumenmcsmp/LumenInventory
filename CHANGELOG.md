@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.3.4
+- Fixed the organize panel's **Start button staying grey**: it was switched off by (a) the last "moving" report of a run that never got a
+  final one (disconnect, server restart, crash) and (b) a saved include/exclude filter naming an item of a mod not installed here. Now a
+  "moving" report counts only while fresh (10 s), it is forgotten on joining or leaving a server, and an unknown id of another mod is
+  only a warning (typos in `minecraft:` ids and bad syntax still block).
+- Organize runs are safer next to LumenBackpacks 0.13: a mismatching backpack (LinkageError) now stops the run cleanly instead of escaping
+  into the server tick, a failing final report cannot leave a run half closed, and a run that has not ended after 10 minutes is stopped.
+- Empty shulker boxes inside a backpack no longer make runs slow: the backpack size cap is measured once per tick instead of once per box
+  and per try, and after a backpack refuses a stack for one empty box the other (identical) empty boxes are not asked again (a near-cap
+  backpack with 40 empty boxes: 28 ms -> 5 ms per run in the test).
+- Tests: runs with stacks of 16/64 empty boxes in the backpack (closed, open, completely full, inventory full of stacks) prove nothing is
+  lost or duplicated; unit tests for the button rules; the test setup now uses LumenBackpacks 0.13.0 and LumenStackableShulkers 0.2.4.
+
 ## 0.3.3
 - New client option: **hide the panel button** (next to quick stack and restock). Visible by default.
 - Quick stack can **ignore the backpack**: the choice is per player and kept on the server (options screen, or `/quickstack backpack false`).

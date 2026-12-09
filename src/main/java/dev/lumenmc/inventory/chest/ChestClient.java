@@ -30,6 +30,27 @@ public final class ChestClient {
 
     /** Last progress received from the server, for tests and the HUD message. */
     public static volatile ProgressPayload lastProgress;
+    private static volatile long lastProgressAt;
+
+    /**
+     * A run is on only while the server keeps reporting (every half second or so). A last report of "moving" that is old, or from
+     * another world, means the run ended without a final report (disconnect, server restart, crash): it must never keep the panel's
+     * start button off for good.
+     */
+    public static boolean running() {
+        return running(lastProgress, lastProgressAt, System.nanoTime());
+    }
+
+    static final long STALE_NANOS = 10_000_000_000L;
+
+    /** Pure rule behind {@link #running()}. */
+    public static boolean running(ProgressPayload last, long receivedAt, long now) {
+        return last != null && last.state() < ProgressPayload.DONE && now - receivedAt < STALE_NANOS;
+    }
+
+    private static void forgetProgress() {
+        lastProgress = null;
+    }
 
     public static void init(KeyMapping.Category category) {
         ClientConfig.load();
@@ -40,6 +61,9 @@ public final class ChestClient {
 
         ClientPlayNetworking.registerGlobalReceiver(ProgressPayload.TYPE, (payload, context) ->
                 context.client().execute(() -> showProgress(context.client(), payload)));
+
+        net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> forgetProgress());
+        net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> forgetProgress());
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (panelKey.consumeClick()) {
@@ -91,6 +115,7 @@ public final class ChestClient {
 
     private static void showProgress(Minecraft client, ProgressPayload p) {
         lastProgress = p;
+        lastProgressAt = System.nanoTime();
         boolean finished = p.state() >= ProgressPayload.DONE;
         if (finished) {
             if (net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("lumenui")) {
