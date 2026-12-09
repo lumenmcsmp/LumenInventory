@@ -1,6 +1,7 @@
 package dev.lumenmc.inventory.client;
 
 import dev.lumenmc.inventory.LumenInventory;
+import dev.lumenmc.inventory.chest.ChestClient;
 import dev.lumenmc.inventory.autoshulker.client.AutoShulkerClient;
 import dev.lumenmc.inventory.stash.client.StashClient;
 import dev.lumenmc.inventory.tidyup.client.TidyUpClient;
@@ -16,5 +17,6 @@ public class LumenInventoryClient implements ClientModInitializer {
         TidyUpClient.init(category);
         StashClient.init(category);
         AutoShulkerClient.init();
+        ChestClient.init(category);
     }
 }

@@ -1,6 +1,7 @@
 package dev.lumenmc.inventory;
 
 import dev.lumenmc.inventory.autoshulker.AutoShulkerModule;
+import dev.lumenmc.inventory.chest.ChestModule;
 import dev.lumenmc.inventory.core.LegacyMigration;
 import dev.lumenmc.inventory.stash.StashModule;
 import dev.lumenmc.inventory.tidyup.TidyUpModule;
@@ -21,5 +22,6 @@ public class LumenInventory implements ModInitializer {
         TidyUpModule.init();
         StashModule.init();
         AutoShulkerModule.init();
+        ChestModule.init();
     }
 }

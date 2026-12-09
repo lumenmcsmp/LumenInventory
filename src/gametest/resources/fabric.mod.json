@@ -7,7 +7,8 @@
     "main": [
       "dev.lumenmc.inventory.tidyup.gametest.ServerStressTest",
       "dev.lumenmc.inventory.stash.gametest.ServerStressTest",
-      "dev.lumenmc.inventory.autoshulker.gametest.ServerStressTest"
+      "dev.lumenmc.inventory.autoshulker.gametest.ServerStressTest",
+      "dev.lumenmc.inventory.chest.gametest.ServerStressTest"
     ]
   },
   "depends": {"lumeninventory": "*"}
