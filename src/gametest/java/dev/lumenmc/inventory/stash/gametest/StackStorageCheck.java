@@ -161,6 +161,20 @@ final class StackStorageCheck {
             StashPrefs.setClient(player.getUUID(), null);
         }
 
+        // the server default "ignore the backpack" applies to a player who never chose, with exact conservation both ways
+        for (boolean ignore : new boolean[]{true, false}) {
+            reset();
+            StashConfig.get().ignoreBackpackByDefault = ignore;
+            chest.setItem(0, new ItemStack(Items.COBBLESTONE, 1));
+            wear(new ItemStack(Items.COBBLESTONE, 30), new ItemStack(Items.EMERALD, 3));
+            stack(0);
+            StashConfig.get().ignoreBackpackByDefault = false;
+            int inBag = bagSlot(0).getCount(), inChest = loose(chest, Items.COBBLESTONE);
+            check(inBag + inChest == 31, "cobblestone not conserved, ignore=" + ignore);
+            check(ignore ? inBag == 30 && inChest == 1 : inBag == 0 && inChest == 31, "default ignoreBackpackByDefault=" + ignore + " was not honoured");
+            check(bagSlot(1).is(Items.EMERALD) && bagSlot(1).getCount() == 3, "emeralds lost, ignore=" + ignore);
+        }
+
         // a carried backpack in a locked slot is left alone
         reset();
         chest.setItem(0, new ItemStack(Items.COBBLESTONE, 1));

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.3
+- New client option: **hide the panel button** (next to quick stack and restock). Visible by default.
+- Quick stack can **ignore the backpack**: the choice is per player and kept on the server (options screen, or `/quickstack backpack false`).
+  New server option `ignoreBackpackByDefault` (default false = same behaviour as before) sets it for players who never chose.
+  A client only sends its choice once its options were saved or differ from the stock values; the server `stackBackpack` switch still vetoes.
+
 ## 0.3.2
 - The organize, unload and assign buttons join LumenUI 0.4.0's button column, so they no longer sit on top of other buttons.
 - The icon and name of an assigned chest are at the top left (they covered the "Find" button) and long names are cut.

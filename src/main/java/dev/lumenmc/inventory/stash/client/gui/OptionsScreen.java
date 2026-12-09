@@ -22,6 +22,7 @@ public final class OptionsScreen {
                 .append(Component.translatable("lumenstashrange.options.help_server"));
         return ConfigBuilder.create(Component.translatable("lumenstashrange.options.title"))
                 .onSave(() -> {
+                    c.prefsChosen = true;
                     ClientConfig.save();
                     dev.lumenmc.inventory.stash.client.StashClient.sendPrefs();
                 })
@@ -30,6 +31,8 @@ public final class OptionsScreen {
                 .toggle(Component.translatable("lumenstashrange.options.inventory_shulkers"), () -> c.stackInventoryShulkers,
                         v -> c.stackInventoryShulkers = v, false)
                 .tooltip(Component.translatable("lumenstashrange.options.inventory_shulkers_tip"))
+                .toggle(Component.translatable("lumenstashrange.options.panel_button"), () -> c.showPanelButton, v -> c.showPanelButton = v, true)
+                .tooltip(Component.translatable("lumenstashrange.options.panel_button_tip"))
                 .toggle(Component.translatable("lumenstashrange.options.animation"), () -> c.animation, v -> c.animation = v, true)
                 .tooltip(Component.translatable("lumenstashrange.options.animation_tip"))
                 .toggle(Component.translatable("lumenstashrange.options.sound"), () -> c.sound, v -> c.sound = v, true)

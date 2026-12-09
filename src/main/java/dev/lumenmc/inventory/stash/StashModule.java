@@ -39,7 +39,7 @@ public final class StashModule {
         dev.lumenmc.inventory.stash.assign.AssignSync.init();
         PayloadTypeRegistry.serverboundPlay().register(StashPrefsPayload.TYPE, StashPrefsPayload.CODEC);
         ServerPlayNetworking.registerGlobalReceiver(StashPrefsPayload.TYPE, (payload, context) -> context.server().execute(() ->
-                StashPrefs.setClient(context.player().getUUID(), new StashPrefs.Choice(payload.backpack(), payload.inventoryShulkers()))));
+                StashPrefs.saveFromClient(context.player().getUUID(), new StashPrefs.Choice(payload.backpack(), payload.inventoryShulkers()))));
         PayloadTypeRegistry.clientboundPlay().register(UnloadAllowed.TYPE, UnloadAllowed.CODEC);
         net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_SERVER_TICK.register(server -> {
             for (ServerPlayer p : server.getPlayerList().getPlayers()) announceWindow(p);

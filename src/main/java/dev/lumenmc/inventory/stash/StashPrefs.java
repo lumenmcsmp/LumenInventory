@@ -48,15 +48,36 @@ public final class StashPrefs {
         Choice own = CLIENT.get(player);
         if (own == null) {
             Saved s = SAVED.get().get(player.toString());
-            own = new Choice(s == null || s.backpack == null || s.backpack,
-                    s == null || s.shulkers == null ? cfg.stackInventoryShulkers : s.shulkers);
+            own = resolve(s, cfg);
         }
         return new Choice(own.backpack() && cfg.stackBackpack, own.inventoryShulkers());
+    }
+
+    /** What a player's saved choices (null = never chose) mean under these server defaults, before the server veto. */
+    public static Choice resolve(Saved s, StashConfig cfg) {
+        return new Choice(s == null || s.backpack == null ? !cfg.ignoreBackpackByDefault : s.backpack,
+                s == null || s.shulkers == null ? cfg.stackInventoryShulkers : s.shulkers);
+    }
+
+    /** A client with the mod chose these in its options: kept on the server, so the choice survives without the mod too. */
+    public static void saveFromClient(UUID player, Choice choice) {
+        CLIENT.remove(player);
+        Saved s = SAVED.get().computeIfAbsent(player.toString(), k -> new Saved());
+        s.backpack = choice.backpack();
+        s.shulkers = choice.inventoryShulkers();
+        SAVED.save();
+    }
+
+    /** What the player saved for the backpack, or null when they never chose. Used by tests. */
+    public static Boolean savedBackpack(UUID player) {
+        Saved s = SAVED.get().get(player.toString());
+        return s == null ? null : s.backpack;
     }
 
     static LiteralArgumentBuilder<CommandSourceStack> command(String name, BiConsumer<Saved, Boolean> set) {
         return Commands.literal(name).then(Commands.argument("value", BoolArgumentType.bool()).executes(ctx -> {
             ServerPlayer p = ctx.getSource().getPlayerOrException();
+            CLIENT.remove(p.getUUID()); // the command is the latest word
             set.accept(SAVED.get().computeIfAbsent(p.getUUID().toString(), k -> new Saved()), BoolArgumentType.getBool(ctx, "value"));
             SAVED.save();
             Choice c = effective(p.getUUID());

@@ -138,7 +138,7 @@ public final class StashClient {
         // The player can hide or drag each one (Mod Menu, LumenUI, "Screen buttons").
         addButton(screen, "stack", stack, 0);
         addButton(screen, "restock", restock, 1);
-        addButton(screen, "panel", panel, 2);
+        if (ClientConfig.get().showPanelButton) addButton(screen, "panel", panel, 2);
     }
 
     /** Placed chest, barrel or shulker box: a button left of the window, level with its top. Hidden by default with LumenUI. */
@@ -160,7 +160,7 @@ public final class StashClient {
 
     /** Tells a server with the mod where this player's quick stack takes from. */
     public static void sendPrefs() {
-        if (ClientPlayNetworking.canSend(StashPrefsPayload.TYPE))
+        if (ClientConfig.get().sendsPrefs() && ClientPlayNetworking.canSend(StashPrefsPayload.TYPE))
             ClientPlayNetworking.send(new StashPrefsPayload(ClientConfig.get().stackBackpack, ClientConfig.get().stackInventoryShulkers));
     }
 

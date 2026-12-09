@@ -409,6 +409,8 @@
   "lumenstashrange.prefs": "Quick stack: from the backpack %s, empty inventory shulkers %s",
   "lumenstashrange.options.backpack": "Quick stack from the backpack",
   "lumenstashrange.options.backpack_tip": "Also stores the loose items of your backpack and what the shulker boxes in it hold.",
+  "lumenstashrange.options.panel_button": "Show the panel button",
+  "lumenstashrange.options.panel_button_tip": "Shows the panel button next to quick stack and restock in the inventory. Takes effect when you reopen the inventory.",
   "lumenstashrange.options.inventory_shulkers": "Empty inventory shulkers too",
   "lumenstashrange.options.inventory_shulkers_tip": "Also stores what the shulker boxes in your inventory hold. Off: they are left alone.",
   "lumenstashrange.assign.ok": "Saved.",

@@ -43,6 +43,8 @@ public final class StashConfig {
     public boolean fillEmptyShulkers = true;
     /** Quick stack also takes the loose items of your backpacks and what the shulker boxes inside them hold. */
     public boolean stackBackpack = true;
+    /** Default for players who never chose: true = quick stack ignores what is inside the backpack (false keeps the old behaviour). */
+    public boolean ignoreBackpackByDefault = false;
     /** Quick stack also empties the shulker boxes in your inventory. Default for players who did not choose. */
     public boolean stackInventoryShulkers = false;
     /** "This item goes in this chest": quick stack sends assigned items only to their chests. */

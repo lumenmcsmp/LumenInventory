@@ -22,8 +22,17 @@ public final class ClientConfig {
     public boolean stackBackpack = true;
     /** Quick stack also empties the shulker boxes in your inventory. */
     public boolean stackInventoryShulkers = false;
+    /** Show the panel button next to the quick stack and restock ones in the inventory. */
+    public boolean showPanelButton = true;
+    /** The player saved the options once, so the backpack and shulker choices are sent to the server (else its defaults apply). */
+    public boolean prefsChosen = false;
     /** The unload button was already set to hidden once (first run), so the player's later choice is respected. */
     public boolean unloadButtonSeeded = false;
+
+    /** True when the server should hear these choices: saved from the options, or already different from the stock values. */
+    public boolean sendsPrefs() {
+        return prefsChosen || !stackBackpack || stackInventoryShulkers;
+    }
 
     public static ClientConfig get() {
         return instance;

@@ -25,9 +25,10 @@ their older names). Remove those jars: the game refuses to start with both.
 
 ### Quick stack and restock (`/quickstack`, `/restock`, `/stashrange`)
 - One key moves your items into the nearby containers that already hold them, or brings items back (`TOP_UP`, `FILL`, `TAKE_ALL`).
-- It also stores what your **backpack** holds: loose items and the contents of the shulker boxes in it (on by default; options
+- It also stores what your **backpack** holds: loose items and the contents of the shulker boxes in it (on by default, `ignoreBackpackByDefault` in `stashrange.json` flips the default; per player in the options
   screen or `/quickstack backpack true|false`). Backpack tool, upgrade and ability slots are never touched, nor a backpack in a
   locked slot. The shulker boxes in your **inventory** are not emptied unless you ask (`/quickstack shulkers true`).
+- The inventory panel button can be hidden in the client options ("Show the panel button").
 - Items stay **in shulker boxes** when they can: first the boxes in the container that already hold the item, then the empty boxes
   already there (one is taken off a stack of empties only if a slot is free), then loose slots. Unstackable things never open a new
   box. A box of yours with a single item completes the matching one and goes in whole; emptied, you keep it. A mixed box is shared
