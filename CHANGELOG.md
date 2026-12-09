@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0
+- New: **one click crafting** (recipe book and stonecutter), ported from Lumen One Click Crafting 2.5.1. Remove that jar. Its settings
+  are copied to `config/lumeninventory/oneclick.json`; keys keep their bindings.
+- Fix: on the stonecutter, clicking or Shift-clicking the recipe that was already selected did nothing; an update that never came
+  could leave the stonecutter ignoring clicks; a plain click with a full inventory cuts nothing instead of risking the whole stack.
+  Ingredients are never taken from locked slots.
+
 ## 0.1.0
 First release. Merges LumenTidyUp 0.5.4, LumenStashRange 0.7.4, LumenAutoShulker 0.4.4 and LumenChestToShulker 0.7.5.
 

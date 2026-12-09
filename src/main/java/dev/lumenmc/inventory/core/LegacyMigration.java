@@ -10,7 +10,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * One-time COPY of the configs of the four mods this one replaces into config/lumeninventory/. For each file the newest
+ * One-time COPY of the configs of the mods this one replaces into config/lumeninventory/. For each file the newest
  * generation wins (the {@code lumen*} name, then the original one); a file that already exists is never touched and the old
  * files are never changed or deleted. A broken old file is copied as it is, so the usual "never overwrite it" rules apply.
  */
@@ -28,6 +28,7 @@ public final class LegacyMigration {
             {"autoshulker-client.json", "lumenautoshulker-client.json", "autoshulker-client.json"},
             {"chesttoshulker.json", "lumenchesttoshulker/config.json", "chesttoshulker/config.json"},
             {"chesttoshulker-client.json", "lumenchesttoshulker/client.json", "chesttoshulker/client.json"},
+            {"oneclick.json", "lumenoneclickcrafting.json", "oneclickcrafting.json"},
     };
 
     /** Returns the targets that were created. */

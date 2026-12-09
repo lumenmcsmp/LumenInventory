@@ -35,6 +35,8 @@
     "stashrange": "*",
     "autoshulker": "*",
     "chesttoshulker": "*",
+    "lumenoneclickcrafting": "*",
+    "one-click-crafting": "*",
     "lumenbackpacks": "<0.6.0"
   },
   "icon": "assets/lumeninventory/icon.png"

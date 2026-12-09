@@ -19,3 +19,13 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+---
+
+The one click crafting module (dev.lumenmc.inventory.oneclick and dev.lumenmc.inventory.mixin.oneclick) is derived from
+OneClickCrafting (https://github.com/BreadMoirai/OneClickCrafting), which is also under the MIT License:
+
+Copyright (c) 2021 BreadMoirai
+
+The permission notice above applies to that code as well, and this copyright notice must be kept in all copies or
+substantial portions of it.
