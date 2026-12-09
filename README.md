@@ -69,7 +69,7 @@ inventory shulkers, backpacks, backpack shulkers, containers in range). Each mod
 `autoshulker/`, `chest/`) with its own `init()`.
 
 ## Build and test
-Put `lumenui-0.3.0+26.3.jar`, `lumenbackpacks-0.6.0+26.3.jar` and `lumenstackableshulkers-0.2.2+26.3.jar` in `libs/` (not committed).
+Put `lumenui-0.3.0+26.3.jar`, `lumenbackpacks-0.7.1+26.3.jar` and `lumenstackableshulkers-0.2.3+26.3.jar` in `libs/` (not committed).
 
 ```
 ./gradlew build            # jar in build/libs, runs the JUnit tests
