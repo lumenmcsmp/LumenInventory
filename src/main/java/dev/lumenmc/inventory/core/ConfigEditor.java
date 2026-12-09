@@ -15,7 +15,8 @@ import java.util.stream.Collectors;
  * is unit-tested. The caller clamps and saves afterwards.
  */
 public final class ConfigEditor {
-    public record Result(boolean ok, String message) {
+    /** {@code key} is a message of {@code lumeninventory.cmd.*}; on success it is "saved" with "name = value". */
+    public record Result(boolean ok, String key, Object... args) {
     }
 
     private ConfigEditor() {
@@ -47,7 +48,7 @@ public final class ConfigEditor {
         if (f == null) return null;
         try {
             Object v = f.get(cfg);
-            if (v instanceof List<?> list) return list.isEmpty() ? "(empty)" : list.stream().map(String::valueOf).collect(Collectors.joining(", "));
+            if (v instanceof List<?> list) return list.isEmpty() ? "[]" : list.stream().map(String::valueOf).collect(Collectors.joining(", "));
             return String.valueOf(v);
         } catch (IllegalAccessException e) {
             return null;
@@ -57,7 +58,7 @@ public final class ConfigEditor {
     @SuppressWarnings({"unchecked", "rawtypes"})
     public static Result set(Object cfg, String name, String raw) {
         Field f = find(cfg, name);
-        if (f == null) return new Result(false, "Unknown option '" + name + "'. Options: " + String.join(", ", options(cfg.getClass())));
+        if (f == null) return new Result(false, "unknown_option_list", name, String.join(", ", options(cfg.getClass())));
         String value = raw == null ? "" : raw.trim();
         try {
             Class<?> t = f.getType();
@@ -65,10 +66,10 @@ public final class ConfigEditor {
                 try {
                     f.setInt(cfg, Integer.parseInt(value));
                 } catch (NumberFormatException e) {
-                    return new Result(false, "'" + value + "' is not a whole number");
+                    return new Result(false, "not_number", value);
                 }
             } else if (t == boolean.class) {
-                if (!value.equalsIgnoreCase("true") && !value.equalsIgnoreCase("false")) return new Result(false, "'" + value + "' must be true or false");
+                if (!value.equalsIgnoreCase("true") && !value.equalsIgnoreCase("false")) return new Result(false, "not_boolean", value);
                 f.setBoolean(cfg, Boolean.parseBoolean(value));
             } else if (t == String.class) {
                 f.set(cfg, value);
@@ -76,10 +77,10 @@ public final class ConfigEditor {
                 for (Object c : t.getEnumConstants()) {
                     if (((Enum) c).name().equalsIgnoreCase(value)) {
                         f.set(cfg, c);
-                        return new Result(true, name + " = " + c);
+                        return new Result(true, "saved", name + " = " + c);
                     }
                 }
-                return new Result(false, "'" + value + "' must be one of " + Arrays.stream(t.getEnumConstants()).map(c -> ((Enum<?>) c).name().toLowerCase(Locale.ROOT)).collect(Collectors.joining(", ")));
+                return new Result(false, "not_one_of", value, Arrays.stream(t.getEnumConstants()).map(c -> ((Enum<?>) c).name().toLowerCase(Locale.ROOT)).collect(Collectors.joining(", ")));
             } else {
                 List<String> list = new ArrayList<>();
                 if (!value.isEmpty() && !value.equalsIgnoreCase("none")) {
@@ -87,9 +88,9 @@ public final class ConfigEditor {
                 }
                 f.set(cfg, list);
             }
-            return new Result(true, name + " = " + get(cfg, name));
+            return new Result(true, "saved", name + " = " + get(cfg, name));
         } catch (IllegalAccessException e) {
-            return new Result(false, "Cannot set '" + name + "'");
+            return new Result(false, "cannot_set", name);
         }
     }
 }

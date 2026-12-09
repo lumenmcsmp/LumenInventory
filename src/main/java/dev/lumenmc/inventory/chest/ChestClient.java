@@ -59,8 +59,8 @@ public final class ChestClient {
             button.setTooltip(Tooltip.create(Lang.t("button.tooltip")));
             // The window slides sideways when the recipe book opens, so the default spot is asked every frame.
             // The player can hide or drag it (Mod Menu, LumenUI, "Screen buttons").
-            UiButtons.add(screen, ChestModule.MOD_ID + ":organize", "lumenchesttoshulker.screen_button.organize",
-                    button, () -> defaultPos(screen));
+            UiButtons.addStacked(screen, ChestModule.MOD_ID + ":organize", "lumenchesttoshulker.screen_button.organize",
+                    button, () -> defaultPos(screen), () -> defaultPos(screen), 100);
         });
     }
 

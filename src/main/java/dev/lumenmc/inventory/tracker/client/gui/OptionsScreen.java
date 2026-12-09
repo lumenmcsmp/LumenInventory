@@ -22,7 +22,7 @@ public final class OptionsScreen {
                 .tooltip(Component.translatable("lumenchesttracker.options.enabled_tip"))
                 .toggle(Component.translatable("lumenchesttracker.options.button"), () -> c.showButton, v -> c.showButton = v, true)
                 .tooltip(Component.translatable("lumenchesttracker.options.button_tip"))
-                .integer(Component.translatable("lumenchesttracker.options.highlight"), () -> c.highlightSeconds, v -> c.highlightSeconds = v, 120, 10, 900)
+                .integer(Component.translatable("lumenchesttracker.options.highlight"), () -> c.highlightSeconds, v -> c.highlightSeconds = v, ClientConfig.DEFAULT_HIGHLIGHT, 10, 900)
                 .tooltip(Component.translatable("lumenchesttracker.options.highlight_tip"))
                 .toggle(Component.translatable("lumenchesttracker.options.forget"), () -> c.forgetBroken, v -> c.forgetBroken = v, true)
                 .tooltip(Component.translatable("lumenchesttracker.options.forget_tip"))

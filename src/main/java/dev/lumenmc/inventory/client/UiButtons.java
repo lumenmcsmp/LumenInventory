@@ -32,6 +32,20 @@ public final class UiButtons {
         ScreenEvents.beforeExtract(screen).register((s, g, mx, my, dt) -> place.run());
     }
 
+    /** Joins LumenUI's self-stacking column (0.4.0+); otherwise the button sits at {@code defaultPos}. */
+    public static void addStacked(Screen screen, String id, String nameKey, AbstractWidget button, Supplier<int[]> columnTop,
+                                  Supplier<int[]> defaultPos, int priority) {
+        if (FabricLoader.getInstance().isModLoaded("lumenui")) {
+            try {
+                Lib.stacked(screen, id, nameKey, button, columnTop, defaultPos, priority);
+                return;
+            } catch (NoSuchMethodError olderLumenUi) {
+                // thrown before anything was added: fall back to the fixed spot
+            }
+        }
+        add(screen, id, nameKey, button, defaultPos);
+    }
+
     /** Saves "hidden" for a button id, unless the player already has a saved choice. No-op without LumenUI. */
     public static void hideUnlessChosen(String id) {
         if (FabricLoader.getInstance().isModLoaded("lumenui")) Lib.hide(id);
@@ -40,6 +54,12 @@ public final class UiButtons {
     private static final class Lib {
         static void add(Screen screen, String id, String nameKey, AbstractWidget button, Supplier<int[]> defaultPos) {
             dev.lumenmc.ui.overlay.ScreenButtons.add(screen, id, Component.translatable(nameKey), button, defaultPos);
+        }
+
+        static void stacked(Screen screen, String id, String nameKey, AbstractWidget button, Supplier<int[]> columnTop,
+                            Supplier<int[]> defaultPos, int priority) {
+            dev.lumenmc.ui.overlay.ScreenButtons.addStacked(screen, id, Component.translatable(nameKey), button, columnTop,
+                    defaultPos, priority);
         }
 
         static void hide(String id) {

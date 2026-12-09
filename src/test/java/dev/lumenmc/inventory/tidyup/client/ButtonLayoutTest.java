@@ -15,8 +15,9 @@ class ButtonLayoutTest {
     @Test
     void rowsGrowDownwards() {
         int step = ButtonLayout.HEIGHT + ButtonLayout.GAP;
-        assertEquals(100 + step, ButtonLayout.cell(200, 100, 1, 0)[1]);
-        assertEquals(100 + 2 * step, ButtonLayout.cell(200, 100, 2, 0)[1]);
+        assertEquals(100 + step + ButtonLayout.GROUP_GAP, ButtonLayout.cell(200, 100, 1, 0)[1]);
+        assertEquals(100 + 2 * step + 2 * ButtonLayout.GROUP_GAP, ButtonLayout.cell(200, 100, 2, 0)[1]);
+        assertEquals(100 + 3 * step + 3 * ButtonLayout.GROUP_GAP + ButtonLayout.EXTRA_GAP, ButtonLayout.cell(200, 100, 3, 0)[1]);
     }
 
     @Test
@@ -31,6 +32,15 @@ class ButtonLayoutTest {
             int a = ButtonLayout.cell(200, 100, 0, c)[0], b = ButtonLayout.cell(200, 100, 0, c + 1)[0];
             assertTrue(a + ButtonLayout.WIDTH < b, "columns overlap");
         }
+    }
+
+    @Test
+    void stripSeparatesTheGroupsAndShulkersFurther() {
+        // sort + settings, three to the inventory, three to the container, to shulkers
+        int[] s = ButtonLayout.strip(new int[]{2, 3, 3, 1}, 16);
+        assertArrayEquals(new int[]{0, 16, 36, 52, 68, 88, 104, 120, 148, 162}, s);
+        // no settings, no sort, no shulkers: no leading or trailing gap
+        assertArrayEquals(new int[]{0, 20, 34}, ButtonLayout.strip(new int[]{0, 1, 1, 0}, 16));
     }
 
     @Test

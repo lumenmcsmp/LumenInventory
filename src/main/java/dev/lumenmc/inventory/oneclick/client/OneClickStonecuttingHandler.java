@@ -70,6 +70,11 @@ public class OneClickStonecuttingHandler extends OneClickHandler implements OneC
     */
    private void pending() {
       if (!hasOp()) return;
+      if (op.isAwaitingRefill()) {
+         if (op.craft()) onCraftComplete();
+         else if (++waiting > TIMEOUT_TICKS) clearOp();
+         return;
+      }
       OneClickItemStack result = mod.inventory.getSlot(StonecutterSequence.RESULT);
       if (result != null && !result.isEmpty() && op.checkOutput(result)) advance();
       else if (++waiting > TIMEOUT_TICKS) clearOp();
@@ -93,6 +98,7 @@ public class OneClickStonecuttingHandler extends OneClickHandler implements OneC
          });
          return;
       }
+      if (op.isAwaitingRefill()) return; // the tick handles it
       if (!op.checkOutput(stack)) {
          debug(
             "onResultSlotUpdate(stonecutter): output mismatch (expected=" + op.getResult() + " got=" + stack + "), ignoring");
@@ -104,6 +110,7 @@ public class OneClickStonecuttingHandler extends OneClickHandler implements OneC
 
    @Override
    public void onStonecutterClick(int selectedRecipe, int button) {
+      if (hasOp() && op.isAwaitingRefill()) clearOp(); // a new click does not wait for the old refill
       if (hasOp()) {
          debug("onStonecutterClick: operation in progress, ignoring re-entrant selectRecipe call");
          return;

@@ -8,6 +8,7 @@ import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import dev.lumenmc.inventory.core.ConfigFiles;
 import dev.lumenmc.inventory.core.JsonFile;
+import dev.lumenmc.inventory.core.Msg;
 import dev.lumenmc.inventory.restock.net.RestockPrefsPayload;
 import java.util.HashMap;
 import java.util.Map;
@@ -21,7 +22,6 @@ import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 
 /**
@@ -105,7 +105,7 @@ public final class RestockModule {
                         .executes(ctx -> choose(ctx, c -> c.threshold = IntegerArgumentType.getInteger(ctx, "count")))))
                 .then(Commands.literal("reload").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).executes(ctx -> {
                     boolean ok = SERVER.load();
-                    ctx.getSource().sendSuccess(() -> Component.literal(ok ? "restock-server.json reloaded." : "restock-server.json is broken; keeping the previous settings."), true);
+                    ctx.getSource().sendSuccess(() -> Msg.cmd(ctx.getSource(), ok ? "file_reloaded" : "broken_file", "restock-server.json"), true);
                     return ok ? 1 : 0;
                 }));
     }
@@ -121,10 +121,9 @@ public final class RestockModule {
         ServerPlayer p = ctx.getSource().getPlayerOrException();
         RestockSettings s = effective(p);
         String key = CLIENT.containsKey(p.getUUID()) ? "lumeninventory.restock.status_client" : "lumeninventory.restock.status";
-        String fallback = CLIENT.containsKey(p.getUUID())
-                ? "AutoRestock: %s, off hand %s, threshold %s, tools %s (set in the mod's options)"
-                : "AutoRestock: %s, off hand %s, threshold %s, tools %s";
-        ctx.getSource().sendSuccess(() -> Component.translatableWithFallback(key, fallback, s.enabled, s.offhand, s.threshold, s.tools), false);
+        CommandSourceStack source = ctx.getSource();
+        source.sendSuccess(() -> Msg.of(source, key, Msg.yesNo(source, s.enabled), Msg.yesNo(source, s.offhand), s.threshold,
+                Msg.yesNo(source, s.tools)), false);
         return 1;
     }
 }

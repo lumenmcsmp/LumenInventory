@@ -5,6 +5,7 @@ import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import dev.lumenmc.inventory.chest.ChestModule;
 import dev.lumenmc.inventory.core.ConfigEditor;
 import dev.lumenmc.inventory.chest.data.ModConfig;
+import dev.lumenmc.inventory.core.Msg;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.SharedSuggestionProvider;
@@ -20,7 +21,7 @@ public final class ChestCommands {
                 .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                 .then(Commands.literal("reload").executes(ctx -> {
                     ChestModule.reloadConfig();
-                    ctx.getSource().sendSuccess(() -> Component.literal("LumenInventory config reloaded."), true);
+                    ctx.getSource().sendSuccess(() -> Msg.cmd(ctx.getSource(), "reloaded"), true);
                     return 1;
                 }))
                 .then(Commands.literal("show").executes(ctx -> {
@@ -38,7 +39,7 @@ public final class ChestCommands {
                                     String name = StringArgumentType.getString(ctx, "option");
                                     String value = ConfigEditor.get(ModConfig.get(), name);
                                     if (value == null) {
-                                        ctx.getSource().sendFailure(Component.literal("Unknown option '" + name + "'."));
+                                        ctx.getSource().sendFailure(Msg.cmd(ctx.getSource(), "unknown_option", name));
                                         return 0;
                                     }
                                     ctx.getSource().sendSuccess(() -> Component.literal(name + " = " + value), false);
@@ -53,13 +54,13 @@ public final class ChestCommands {
                                             ConfigEditor.Result r = ConfigEditor.set(cfg, StringArgumentType.getString(ctx, "option"),
                                                     StringArgumentType.getString(ctx, "value"));
                                             if (!r.ok()) {
-                                                ctx.getSource().sendFailure(Component.literal(r.message()));
+                                                ctx.getSource().sendFailure(Msg.cmd(ctx.getSource(), r.key(), r.args()));
                                                 return 0;
                                             }
                                             cfg.clamp();
                                             ModConfig.save();
                                             ChestModule.reloadConfigRules();
-                                            ctx.getSource().sendSuccess(() -> Component.literal("Saved: " + r.message()), true);
+                                            ctx.getSource().sendSuccess(() -> Msg.cmd(ctx.getSource(), r.key(), r.args()), true);
                                             return 1;
                                         }))));
     }

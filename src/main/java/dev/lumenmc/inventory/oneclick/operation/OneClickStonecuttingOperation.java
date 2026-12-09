@@ -21,6 +21,11 @@ public class OneClickStonecuttingOperation extends OneClickOperation {
    }
 
    @Override
+   public boolean isAwaitingRefill() {
+      return sequence.awaitingRefill();
+   }
+
+   @Override
    public boolean craft() {
       return sequence.onResult();
    }

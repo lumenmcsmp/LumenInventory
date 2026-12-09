@@ -94,12 +94,15 @@ public final class AssignClient {
             RuleData own = state.personal(), global = state.global();
             ItemStack icon = stack(!own.icon().isEmpty() ? own.icon() : global.icon());
             String name = !own.name().isEmpty() ? own.name() : global.name();
-            int right = win.lumeninventory$leftPos() + win.lumeninventory$imageWidth();
+            int left = win.lumeninventory$leftPos();
             int top = win.lumeninventory$topPos() - 18;
-            if (!icon.isEmpty()) g.fakeItem(icon, right - 18, top);
+            // top left: the top right corner above the window belongs to the "Find" button
+            if (!icon.isEmpty()) g.fakeItem(icon, left, top);
             if (!name.isEmpty()) {
                 var font = Minecraft.getInstance().font;
-                g.text(font, Component.literal(name), right - font.width(name) - (icon.isEmpty() ? 2 : 22), top + 5, 0xFFFFFFFF, true);
+                int x = left + (icon.isEmpty() ? 2 : 20);
+                String shown = AssignLabel.fit(name, AssignLabel.room(left, win.lumeninventory$imageWidth(), x), font::width);
+                g.text(font, Component.literal(shown), x, top + 5, 0xFFFFFFFF, true);
             }
         });
         if (decorated == screen || !lumenUi()) return;
@@ -113,7 +116,8 @@ public final class AssignClient {
             LibGate.openAssign(mc, state);
         }, true).size(20, 20).sprite(Identifier.fromNamespaceAndPath(LumenInventory.ID, "assign"), 16, 16).build();
         button.setTooltip(Tooltip.create(tip));
-        UiButtons.add(screen, StashModule.MOD_ID + ":assign", "lumenstashrange.screen_button.assign", button,
-                () -> new int[]{Math.max(2, win.lumeninventory$leftPos() - 22), win.lumeninventory$topPos() + 22});
+        UiButtons.addStacked(screen, StashModule.MOD_ID + ":assign", "lumenstashrange.screen_button.assign", button,
+                () -> new int[]{Math.max(2, win.lumeninventory$leftPos() - 22), win.lumeninventory$topPos()},
+                () -> new int[]{Math.max(2, win.lumeninventory$leftPos() - 22), win.lumeninventory$topPos() + 22}, 110);
     }
 }

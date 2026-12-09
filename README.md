@@ -65,6 +65,8 @@ their older names). Remove those jars: the game refuses to start with both.
 - Without the client mod: the server's settings, changed per player with `/autorestock on|off`, `offhand true|false`,
   `tools true|false`, `threshold <n>`. Operators: `/autorestock reload`.
 
+Totems are never restocked (the backpack's totem power already fills the off hand).
+
 ### Crafting from shulkers (`/lumencraft`)
 - Click a recipe in the recipe book (crafting table or the 2x2 grid) and missing ingredients come from the shulker boxes in your
   inventory, your backpack and its shulkers. At a crafting table, if you turn it on, also from containers within quick stack range
@@ -82,11 +84,11 @@ their older names). Remove those jars: the game refuses to start with both.
 - Click a recipe in the recipe book or the stonecutter and the result goes to your inventory. Shift for a stack, the drop key to throw
   it, hold the click to repeat, and the book keeps its layout while you click. By default only right click acts (left click can be
   enabled). Optional keys: toggle (hold) and repeat last. On the stonecutter a plain click cuts one, Shift a whole stack, and clicking
-  the already selected recipe works. Ingredients are never taken from locked slots.
+  the already selected recipe works. After cutting, the input is refilled with a full stack of the same item. Ingredients are never taken from locked slots.
 
 ### Chest search (client)
 - Remembers what is in the chests, barrels and placed shulker boxes you open and lets you search for an item, with an outline through
-  walls. Key (unbound) or the **Find** button. The search screen needs LumenUI. Data per world or server in
+  walls that blinks slowly (15 s by default, configurable). Key (unbound) or the **Find** button. The search screen needs LumenUI. Data per world or server in
   `config/lumeninventory/chesttracker/`.
 - Optional, off by default: also search the shared warehouse of a LumenMC panel with a personal `slc_...` token (read only; the
   address must be https or local; the token is stored in plain text in `chesttracker.json`).
@@ -126,7 +128,7 @@ inventory shulkers, backpacks, backpack shulkers, containers in range). Each mod
 `autoshulker/`, `chest/`, `restock/`, `craft/`, `oneclick/`, `tracker/`) with its own `init()`.
 
 ## Build and test
-Put `lumenui-0.3.0+26.3.jar`, `lumenbackpacks-0.7.2+26.3.jar`, `lumenstackableshulkers-0.2.3+26.3.jar` and `lumenstackablepotions-0.1.0+26.3.jar` in `libs/` (not committed).
+Put `lumenui-0.4.0+26.3.jar`, `lumenbackpacks-0.7.2+26.3.jar`, `lumenstackableshulkers-0.2.3+26.3.jar` and `lumenstackablepotions-0.1.0+26.3.jar` in `libs/` (not committed).
 
 ```
 ./gradlew build            # jar in build/libs, runs the JUnit tests

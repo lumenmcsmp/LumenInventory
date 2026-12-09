@@ -7,6 +7,7 @@ import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import dev.lumenmc.inventory.core.ConfigFiles;
 import dev.lumenmc.inventory.core.JsonFile;
+import dev.lumenmc.inventory.core.Msg;
 import dev.lumenmc.inventory.craft.net.CraftExtrasPayload;
 import dev.lumenmc.inventory.craft.net.CraftPeekPayload;
 import dev.lumenmc.inventory.craft.net.CraftPrefsPayload;
@@ -22,7 +23,6 @@ import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.inventory.AbstractCraftingMenu;
 
@@ -98,7 +98,7 @@ public final class CraftModule {
                         .executes(ctx -> choose(ctx, s -> s.containers = BoolArgumentType.getBool(ctx, "value")))))
                 .then(Commands.literal("reload").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).executes(ctx -> {
                     boolean ok = SERVER.load();
-                    ctx.getSource().sendSuccess(() -> Component.literal(ok ? "craft-server.json reloaded." : "craft-server.json is broken; keeping the previous settings."), true);
+                    ctx.getSource().sendSuccess(() -> Msg.cmd(ctx.getSource(), ok ? "file_reloaded" : "broken_file", "craft-server.json"), true);
                     return ok ? 1 : 0;
                 }));
     }
@@ -114,10 +114,9 @@ public final class CraftModule {
         ServerPlayer p = ctx.getSource().getPlayerOrException();
         CraftSettings s = effective(p);
         boolean mod = CLIENT.containsKey(p.getUUID());
-        ctx.getSource().sendSuccess(() -> Component.translatableWithFallback(
-                mod ? "lumeninventory.craft.status_client" : "lumeninventory.craft.status",
-                mod ? "Crafting from shulkers: %s, nearby containers %s (set in the mod's options)" : "Crafting from shulkers: %s, nearby containers %s",
-                s.enabled, s.containers), false);
+        CommandSourceStack source = ctx.getSource();
+        source.sendSuccess(() -> Msg.of(source, mod ? "lumeninventory.craft.status_client" : "lumeninventory.craft.status",
+                Msg.yesNo(source, s.enabled), Msg.yesNo(source, s.containers)), false);
         return 1;
     }
 }

@@ -80,4 +80,9 @@ public abstract class OneClickOperation {
    }
 
    public abstract boolean craft();
+
+   /** Waiting for something after the craft itself (the stonecutter's input to empty). */
+   public boolean isAwaitingRefill() {
+      return false;
+   }
 }

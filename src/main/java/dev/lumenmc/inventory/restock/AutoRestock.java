@@ -28,6 +28,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 
 /**
  * Refills a hotbar slot (and optionally the off hand) when what was in it is used up or runs low, from the inventory, the
@@ -118,8 +119,12 @@ public final class AutoRestock {
         return out;
     }
 
-    /** Whether the settings let this item be restocked at all. Backpacks, mirrors and power items never are. */
+    /**
+     * Whether the settings let this item be restocked at all. Backpacks, mirrors and power items never are, and neither are
+     * totems: the backpack's totem power already fills the off hand, so a refill would leave the player with two out.
+     */
     static boolean wanted(RestockSettings s, ItemStack stack) {
+        if (stack.is(Items.TOTEM_OF_UNDYING) || stack.has(DataComponents.DEATH_PROTECTION)) return false;
         if (SpecialItems.isOwnType(stack) || SpecialItems.carriesBackpack(stack)) return false;
         if (excluded(s.excludedItems, stack)) return false;
         if (stack.isDamageableItem()) return s.tools;

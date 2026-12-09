@@ -5,6 +5,7 @@ import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import dev.lumenmc.inventory.autoshulker.server.ServerConfig;
 import java.util.List;
+import dev.lumenmc.inventory.core.Msg;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.SharedSuggestionProvider;
@@ -35,10 +36,10 @@ public final class LumenAutoShulkerCommands {
                 .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                 .then(Commands.literal("reload").executes(ctx -> {
                     if (!ServerConfig.load()) {
-                        ctx.getSource().sendFailure(Component.literal("LumenInventory config is broken, kept the current settings and left the file untouched. See the log."));
+                        ctx.getSource().sendFailure(Msg.cmd(ctx.getSource(), "broken_file", "config/lumeninventory/autoshulker-server.json"));
                         return 0;
                     }
-                    ctx.getSource().sendSuccess(() -> Component.literal("LumenInventory config reloaded."), true);
+                    ctx.getSource().sendSuccess(() -> Msg.cmd(ctx.getSource(), "reloaded"), true);
                     return 1;
                 }))
                 .then(Commands.literal("show").executes(ctx -> {
@@ -57,16 +58,16 @@ public final class LumenAutoShulkerCommands {
                                 .then(Commands.argument("value", BoolArgumentType.bool()).executes(ctx -> {
                                     String o = StringArgumentType.getString(ctx, "option");
                                     if (!OPTIONS.contains(o)) {
-                                        ctx.getSource().sendFailure(Component.literal("Unknown option '" + o + "'."));
+                                        ctx.getSource().sendFailure(Msg.cmd(ctx.getSource(), "unknown_option", o));
                                         return 0;
                                     }
                                     boolean v = BoolArgumentType.getBool(ctx, "value");
                                     put(ServerConfig.get(), o, v);
                                     if (!ServerConfig.save()) {
-                                        ctx.getSource().sendFailure(Component.literal("Applied until restart, but the config file is broken so it was NOT saved. Fix it and run /autoshulker reload."));
+                                        ctx.getSource().sendFailure(Msg.cmd(ctx.getSource(), "not_saved"));
                                         return 0;
                                     }
-                                    ctx.getSource().sendSuccess(() -> Component.literal("Saved: " + o + " = " + v), true);
+                                    ctx.getSource().sendSuccess(() -> Msg.cmd(ctx.getSource(), "saved", o + " = " + v), true);
                                     return 1;
                                 }))))
                 .then(Commands.literal("dimension")
@@ -74,20 +75,20 @@ public final class LumenAutoShulkerCommands {
                             String id = StringArgumentType.getString(ctx, "id");
                             if (!ServerConfig.get().disabledDimensions.contains(id)) ServerConfig.get().disabledDimensions.add(id);
                             if (!ServerConfig.save()) {
-                                ctx.getSource().sendFailure(Component.literal("Applied until restart, but the config file is broken so it was NOT saved."));
+                                ctx.getSource().sendFailure(Msg.cmd(ctx.getSource(), "not_saved"));
                                 return 0;
                             }
-                            ctx.getSource().sendSuccess(() -> Component.literal("Disabled in " + id), true);
+                            ctx.getSource().sendSuccess(() -> Msg.cmd(ctx.getSource(), "dimension_off", id), true);
                             return 1;
                         })))
                         .then(Commands.literal("remove").then(Commands.argument("id", StringArgumentType.word()).executes(ctx -> {
                             String id = StringArgumentType.getString(ctx, "id");
                             ServerConfig.get().disabledDimensions.remove(id);
                             if (!ServerConfig.save()) {
-                                ctx.getSource().sendFailure(Component.literal("Applied until restart, but the config file is broken so it was NOT saved."));
+                                ctx.getSource().sendFailure(Msg.cmd(ctx.getSource(), "not_saved"));
                                 return 0;
                             }
-                            ctx.getSource().sendSuccess(() -> Component.literal("Enabled again in " + id), true);
+                            ctx.getSource().sendSuccess(() -> Msg.cmd(ctx.getSource(), "dimension_on", id), true);
                             return 1;
                         }))));
     }

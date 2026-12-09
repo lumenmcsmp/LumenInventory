@@ -19,6 +19,9 @@ public final class StonecutterSequence {
    private final boolean drop;
    private final boolean shift;
    private boolean prepared;
+   private boolean awaiting;
+   /** What was in the input when the craft started: only the same item with the same components goes back in. */
+   private ItemStack template = ItemStack.EMPTY;
 
    public StonecutterSequence(StonecutterPort port, int recipe, Predicate<ItemStack> ingredient, boolean drop, boolean shift) {
       this.port = port;
@@ -28,11 +31,18 @@ public final class StonecutterSequence {
       this.shift = shift;
    }
 
-   /** @return true when done; false when it changed the input and now waits for the new result. */
+   /** The result was taken and the input has not emptied yet: call {@link #onResult()} again every tick. */
+   public boolean awaitingRefill() {
+      return awaiting;
+   }
+
+   /** @return true when done; false when it waits for the new result or for the input to empty. */
    public boolean onResult() {
+      if (awaiting) return restock();
       if (!prepared) {
          prepared = true;
-         int count = port.slot(INPUT).getCount();
+         template = port.slot(INPUT).copy();
+         int count = template.getCount();
          if (shift && count == 1) {
             // gather a full stack into the input first
             port.click(INPUT, 0, ContainerInput.PICKUP);
@@ -45,27 +55,56 @@ public final class StonecutterSequence {
             port.click(INPUT, 0, ContainerInput.QUICK_MOVE);
             // no room to move the stack out: cutting now would cut all of it, so do nothing
             if (!port.slot(INPUT).isEmpty()) return true;
-            refill();
+            putOne();
             port.select(recipe);
             return false;
          }
          if (!shift && drop && count > 1) {
             port.click(RESULT, 0, ContainerInput.THROW);
             port.click(INPUT, 0, ContainerInput.QUICK_MOVE);
-            refill();
-            return true;
+            return await();
          }
       }
       if (drop) port.click(RESULT, shift ? 1 : 0, ContainerInput.THROW);
       else port.click(RESULT, 0, ContainerInput.QUICK_MOVE);
-      refill();
+      return await();
+   }
+
+   private boolean await() {
+      awaiting = true;
+      return restock();
+   }
+
+   private int findSame() {
+      return port.find(s -> !s.isEmpty() && ItemStack.isSameItemSameComponents(s, template) && ingredient.test(s));
+   }
+
+   /**
+    * The client only predicts one cut of a shift take; the server's update empties the input later. Until then wait (the
+    * caller gives up after a timeout). Once empty, move a full stack in and select the recipe again.
+    */
+   private boolean restock() {
+      if (!port.slot(INPUT).isEmpty()) return false;
+      boolean moved = false;
+      // bounded: every pass empties its source slot or fills the input
+      for (int pass = 0; pass < 36; pass++) {
+         ItemStack in = port.slot(INPUT);
+         if (!in.isEmpty() && in.getCount() >= in.getMaxStackSize()) break;
+         int slot = findSame();
+         if (slot == -1) break;
+         port.click(slot, 0, ContainerInput.PICKUP);
+         port.click(INPUT, 0, ContainerInput.PICKUP);
+         port.click(slot, 0, ContainerInput.PICKUP); // what did not fit goes back
+         moved = true;
+         if (port.slot(INPUT).isEmpty()) break; // the click was refused
+      }
+      if (moved) port.select(recipe);
       return true;
    }
 
-   /** Leaves exactly one ingredient in the input for the next click. */
-   private void refill() {
-      if (!port.slot(INPUT).isEmpty()) return;
-      int slot = port.find(ingredient);
+   /** Exactly one ingredient into the emptied input, so a plain click cuts one. */
+   private void putOne() {
+      int slot = findSame();
       if (slot == -1) return;
       if (port.slot(slot).getCount() > 1) {
          port.click(slot, 0, ContainerInput.PICKUP);

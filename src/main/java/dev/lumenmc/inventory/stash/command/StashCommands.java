@@ -5,6 +5,7 @@ import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import dev.lumenmc.inventory.stash.StashModule;
 import dev.lumenmc.inventory.core.ConfigEditor;
 import dev.lumenmc.inventory.stash.data.StashConfig;
+import dev.lumenmc.inventory.core.Msg;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.SharedSuggestionProvider;
@@ -25,15 +26,15 @@ public final class StashCommands {
         return root
                 .then(op("reload").executes(ctx -> {
                     if (!StashConfig.load()) {
-                        ctx.getSource().sendFailure(Component.literal("config/lumeninventory/stashrange.json is broken (see the log); it was not touched."));
+                        ctx.getSource().sendFailure(Msg.cmd(ctx.getSource(), "broken_file", "config/lumeninventory/stashrange.json"));
                         return 0;
                     }
                     if (!dev.lumenmc.inventory.stash.assign.Assignments.reload(ctx.getSource().getServer())) {
-                        ctx.getSource().sendFailure(Component.literal("<world>/lumeninventory/assignments.json is broken (see the log); it was not touched."));
+                        ctx.getSource().sendFailure(Msg.cmd(ctx.getSource(), "broken_file", "<world>/lumeninventory/assignments.json"));
                         return 0;
                     }
                     StashModule.broadcastInfo(ctx.getSource().getServer());
-                    ctx.getSource().sendSuccess(() -> Component.literal("LumenInventory config reloaded."), true);
+                    ctx.getSource().sendSuccess(() -> Msg.cmd(ctx.getSource(), "reloaded"), true);
                     return 1;
                 }))
                 .then(op("show").executes(ctx -> {
@@ -51,7 +52,7 @@ public final class StashCommands {
                                     String name = StringArgumentType.getString(ctx, "option");
                                     String value = ConfigEditor.get(StashConfig.get(), name);
                                     if (value == null) {
-                                        ctx.getSource().sendFailure(Component.literal("Unknown option '" + name + "'."));
+                                        ctx.getSource().sendFailure(Msg.cmd(ctx.getSource(), "unknown_option", name));
                                         return 0;
                                     }
                                     ctx.getSource().sendSuccess(() -> Component.literal(name + " = " + value), false);
@@ -63,21 +64,20 @@ public final class StashCommands {
                                 .then(Commands.argument("value", StringArgumentType.greedyString())
                                         .executes(ctx -> {
                                             if (StashConfig.fileBroken()) {
-                                                ctx.getSource().sendFailure(Component.literal(
-                                                        "config/lumeninventory/stashrange.json is broken: fix it and run /stashrange reload first."));
+                                                ctx.getSource().sendFailure(Msg.cmd(ctx.getSource(), "fix_first", "config/lumeninventory/stashrange.json", "/stashrange reload"));
                                                 return 0;
                                             }
                                             StashConfig cfg = StashConfig.get();
                                             ConfigEditor.Result r = ConfigEditor.set(cfg, StringArgumentType.getString(ctx, "option"),
                                                     StringArgumentType.getString(ctx, "value"));
                                             if (!r.ok()) {
-                                                ctx.getSource().sendFailure(Component.literal(r.message()));
+                                                ctx.getSource().sendFailure(Msg.cmd(ctx.getSource(), r.key(), r.args()));
                                                 return 0;
                                             }
                                             cfg.clamp();
                                             StashConfig.save();
                                             StashModule.broadcastInfo(ctx.getSource().getServer());
-                                            ctx.getSource().sendSuccess(() -> Component.literal("Saved: " + r.message()), true);
+                                            ctx.getSource().sendSuccess(() -> Msg.cmd(ctx.getSource(), r.key(), r.args()), true);
                                             return 1;
                                         }))));
     }

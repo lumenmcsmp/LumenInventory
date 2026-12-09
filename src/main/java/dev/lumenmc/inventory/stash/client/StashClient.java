@@ -151,10 +151,11 @@ public final class StashClient {
             ClientConfig.save();
             UiButtons.hideUnlessChosen(id);
         }
-        UiButtons.add(screen, id, "lumenstashrange.screen_button.unload", unload, () -> {
+        java.util.function.Supplier<int[]> top = () -> {
             AbstractContainerScreenAccessor win = (AbstractContainerScreenAccessor) screen;
             return new int[]{Math.max(2, win.lumeninventory$leftPos() - BUTTON_SIZE - 2), win.lumeninventory$topPos()};
-        });
+        };
+        UiButtons.addStacked(screen, id, "lumenstashrange.screen_button.unload", unload, top, top, 100);
     }
 
     /** Tells a server with the mod where this player's quick stack takes from. */

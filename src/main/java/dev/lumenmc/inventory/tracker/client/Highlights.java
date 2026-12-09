@@ -14,6 +14,13 @@ public final class Highlights {
     private static final int PANEL_COLOR = 0xFF4DD0FF;
     private static final int MAX = 60;
 
+    /** Slow blink: outline on for this long, then off for the rest of the period. */
+    static final long BLINK_ON_MS = 800, BLINK_PERIOD_MS = 1300;
+
+    static boolean lit(long now) {
+        return Math.floorMod(now, BLINK_PERIOD_MS) < BLINK_ON_MS;
+    }
+
     private record Target(ContainerRecord rec, String label, long until) {}
 
     private static final List<Target> TARGETS = new ArrayList<>();
@@ -47,8 +54,10 @@ public final class Highlights {
             if (!r.dim.equals(dim)) continue;
             int color = r.panel ? PANEL_COLOR : COLOR;
             BlockPos a = new BlockPos(r.x, r.y, r.z);
-            Gizmos.cuboid(a, GizmoStyle.stroke(color, 3f)).setAlwaysOnTop();
-            if (r.dbl) Gizmos.cuboid(new BlockPos(r.x2, r.y2, r.z2), GizmoStyle.stroke(color, 3f)).setAlwaysOnTop();
+            if (lit(now)) {
+                Gizmos.cuboid(a, GizmoStyle.stroke(color, 3f)).setAlwaysOnTop();
+                if (r.dbl) Gizmos.cuboid(new BlockPos(r.x2, r.y2, r.z2), GizmoStyle.stroke(color, 3f)).setAlwaysOnTop();
+            }
             Gizmos.billboardTextOverBlock(t.label, a, 0, color, 0.6f).setAlwaysOnTop();
         }
     }

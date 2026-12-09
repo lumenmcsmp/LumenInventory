@@ -45,6 +45,7 @@ public final class OptionsScreen {
                         StringListScreen.create(self[0], Component.translatable("lumentidyup.end.title"), c.endOverrideItems, ClientConfig::save, false)))
                 .section(I18n.get("lumentidyup.ui.buttons"))
                 .toggle(I18n.get("lumentidyup.ui.show_buttons"), () -> c.showButtons, v -> c.showButtons = v, true)
+                .toggle(I18n.get("lumentidyup.ui.show_settings_button"), () -> c.showSettingsButton, v -> c.showSettingsButton = v, true)
                 .toggle(I18n.get("lumentidyup.ui.horizontal_buttons"), () -> c.buttonsHorizontal, v -> c.buttonsHorizontal = v, false)
                 .choice(I18n.get("lumentidyup.ui.button_corner"), java.util.List.of(ClientConfig.ButtonCorner.values()), () -> c.buttonCorner,
                         v -> c.buttonCorner = v, ClientConfig.ButtonCorner.GRID,

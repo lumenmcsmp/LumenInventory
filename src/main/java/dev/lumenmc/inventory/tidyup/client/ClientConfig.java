@@ -39,6 +39,8 @@ public final class ClientConfig {
     public boolean lockTintSlot = false;
     public boolean showButtons = true;
     public boolean buttonsHorizontal = false;
+    /** The settings (gear) button on the inventory and container screens. */
+    public boolean showSettingsButton = true;
     /** Which corner of the window the button strip hugs (outside the window edge). */
     public ButtonCorner buttonCorner = ButtonCorner.GRID;
     /** Colour (#RRGGBB) and opacity (0-100 %) of the lock mark, a filled circle in the slot's top-right corner. */

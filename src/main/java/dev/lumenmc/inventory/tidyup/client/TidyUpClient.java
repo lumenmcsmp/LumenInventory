@@ -267,58 +267,67 @@ public final class TidyUpClient {
             }
             return;
         }
-        List<Op> ops = new ArrayList<>();
-        if (pol.buttonShown(Op.SORT)) ops.add(Op.SORT);
-        int count = ops.size();
-        int[] index = {0};
-        for (Op op : ops) {
-            Button b = Button.builder(Component.literal("S"), btn -> perform(mc, screen, op, playerScope(), currentOrder(mc)))
-                    .size(BTN, BTN).tooltip(UiBridge.tooltip("lumentidyup.button.sort", op)).build();
-            UiBridge.addButton(screen, "lumentidyup:" + op.name().toLowerCase(), "lumentidyup.screen_button." + op.name().toLowerCase(),
-                    b, slotPos(screen, index[0]++, count + 1));
+        boolean sort = pol.buttonShown(Op.SORT), gear = ClientConfig.get().showSettingsButton;
+        int count = (sort ? 1 : 0) + (gear ? 1 : 0);
+        int length = count * (BTN + ButtonLayout.GAP) - ButtonLayout.GAP;
+        if (sort) {
+            Button b = Button.builder(Component.literal("S"), btn -> perform(mc, screen, Op.SORT, playerScope(), currentOrder(mc)))
+                    .size(BTN, BTN).tooltip(UiBridge.tooltip("lumentidyup.button.sort", Op.SORT)).build();
+            UiBridge.addButton(screen, "lumentidyup:sort", "lumentidyup.screen_button.sort", b, slotPos(screen, 0, length, BTN, BTN));
         }
-        addGear(screen, slotPos(screen, index[0], count + 1));
+        if (gear) addGear(screen, slotPos(screen, (count - 1) * (BTN + ButtonLayout.GAP), length, BTN, BTN));
     }
 
+    private record Spot(Button button, String name, int row, int col) {}
+
     /**
-     * With a container open the buttons sit at the container's top-left corner, in rows:
-     * S + gear, then container -> inventory (down arrow) F/R/T, then inventory -> container (up arrow) F/R/T.
+     * With a container open: sort and settings, then what brings items to the inventory (down arrow F/R/T), then what sends
+     * them to the container (up arrow F/R/T), then, further apart, inventory into shulkers. GRID shows one row per group at
+     * the container's top-left; any other corner shows one strip with the same gaps.
      */
     private static void addContainerGrid(Minecraft mc, AbstractContainerScreen<?> screen, MenuPolicy pol) {
-        // GRID: cells at the container's top-left. Any other corner: one strip along that corner, like the plain inventory.
         boolean grid = ClientConfig.get().buttonCorner == ClientConfig.ButtonCorner.GRID;
-        boolean toShulkers = pol.buttonShown(Op.TO_SHULKERS) && hasShulkers(screen.getMenu());
-        int total = (pol.buttonShown(Op.SORT) ? 1 : 0) + 1 + (toShulkers ? 1 : 0);
-        for (Op o : new Op[]{Op.STACK_FILL, Op.RESTOCK, Op.TRANSFER}) if (pol.buttonShown(o)) total += 2;
-        int[] seq = {0};
-        final int count = total;
-        java.util.function.BiFunction<Integer, Integer, java.util.function.Supplier<int[]>> at = (row, col) ->
-                grid ? cell(screen, row, col) : slotPos(screen, seq[0]++, count, ButtonLayout.WIDTH, ButtonLayout.HEIGHT);
+        List<Spot> spots = new ArrayList<>();
         if (pol.buttonShown(Op.SORT)) {
             Button b = Button.builder(Component.literal("S"), btn -> perform(mc, screen, Op.SORT, containerScope(), currentOrder(mc)))
                     .size(ButtonLayout.WIDTH, ButtonLayout.HEIGHT).tooltip(UiBridge.tooltip("lumentidyup.button.sort", Op.SORT)).build();
-            UiBridge.addButton(screen, "lumentidyup:sort", "lumentidyup.screen_button.sort", b, at.apply(0, 0));
+            spots.add(new Spot(b, "sort", 0, 0));
         }
+        if (ClientConfig.get().showSettingsButton) spots.add(new Spot(null, "policy", 0, 1));
         Op[] moves = {Op.STACK_FILL, Op.RESTOCK, Op.TRANSFER};
         String[] letters = {"F", "R", "T"};
-        for (int i = 0; i < moves.length; i++) {
-            Op op = moves[i];
-            if (!pol.buttonShown(op)) continue;
-            String name = op.name().toLowerCase();
-            String tip = "lumentidyup.button." + (op == Op.STACK_FILL ? "fill" : name);
-            Button down = Button.builder(Component.literal("\u2193" + letters[i]), btn -> perform(mc, screen, op, containerScope(), currentOrder(mc)))
-                    .size(ButtonLayout.WIDTH, ButtonLayout.HEIGHT).tooltip(UiBridge.tooltip(tip + "_down", op)).build();
-            UiBridge.addButton(screen, "lumentidyup:" + name + "_down", "lumentidyup.screen_button." + name + "_down", down, at.apply(1, i));
-            Button up = Button.builder(Component.literal("\u2191" + letters[i]), btn -> perform(mc, screen, op, playerScope(), currentOrder(mc)))
-                    .size(ButtonLayout.WIDTH, ButtonLayout.HEIGHT).tooltip(UiBridge.tooltip(tip, op)).build();
-            UiBridge.addButton(screen, "lumentidyup:" + name, "lumentidyup.screen_button." + name, up, at.apply(2, i));
+        for (int row = 1; row <= 2; row++) {
+            boolean down = row == 1;
+            for (int i = 0; i < moves.length; i++) {
+                Op op = moves[i];
+                if (!pol.buttonShown(op)) continue;
+                String name = op.name().toLowerCase();
+                String tip = "lumentidyup.button." + (op == Op.STACK_FILL ? "fill" : name);
+                Button b = Button.builder(Component.literal((down ? "\u2193" : "\u2191") + letters[i]),
+                                btn -> perform(mc, screen, op, down ? containerScope() : playerScope(), currentOrder(mc)))
+                        .size(ButtonLayout.WIDTH, ButtonLayout.HEIGHT).tooltip(UiBridge.tooltip(down ? tip + "_down" : tip, op)).build();
+                spots.add(new Spot(b, down ? name + "_down" : name, row, i));
+            }
         }
-        if (toShulkers) {
+        if (pol.buttonShown(Op.TO_SHULKERS) && hasShulkers(screen.getMenu())) {
             Button b = Button.builder(Component.literal("\u2191\u25A3"), btn -> perform(mc, screen, Op.TO_SHULKERS, playerScope(), currentOrder(mc)))
                     .size(ButtonLayout.WIDTH, ButtonLayout.HEIGHT).tooltip(UiBridge.tooltip("lumentidyup.button.to_shulkers", Op.TO_SHULKERS)).build();
-            UiBridge.addButton(screen, "lumentidyup:to_shulkers", "lumentidyup.screen_button.to_shulkers", b, at.apply(0, 2));
+            spots.add(new Spot(b, "to_shulkers", 3, 0));
         }
-        addGear(screen, at.apply(0, 1));
+        int[] sizes = new int[ButtonLayout.GROUPS];
+        for (Spot s : spots) sizes[s.row()]++;
+        for (int i = 0; i < spots.size(); i++) {
+            Spot s = spots.get(i);
+            int index = i;
+            // the strip depends on its direction, which can change while the screen is open
+            java.util.function.Supplier<int[]> pos = grid ? cell(screen, s.row(), s.col()) : () -> {
+                int size = ClientConfig.get().buttonsHorizontal ? ButtonLayout.WIDTH : ButtonLayout.HEIGHT;
+                int[] strip = ButtonLayout.strip(sizes, size + ButtonLayout.GAP);
+                return slotPos(screen, strip[index], strip[strip.length - 1], ButtonLayout.WIDTH, ButtonLayout.HEIGHT).get();
+            };
+            if (s.button() == null) addGear(screen, pos);
+            else UiBridge.addButton(screen, "lumentidyup:" + s.name(), "lumentidyup.screen_button." + s.name(), s.button(), pos);
+        }
     }
 
     private static boolean hasShulkers(AbstractContainerMenu menu) {
@@ -369,15 +378,10 @@ public final class TidyUpClient {
      * following it every frame. Right/left corners stack vertically (or run horizontally below/above the
      * window when "horizontal buttons" is on); bottom corners grow upward so the first button is topmost.
      */
-    private static java.util.function.Supplier<int[]> slotPos(Screen screen, int index, int count) {
-        return slotPos(screen, index, count, BTN, BTN);
-    }
-
-    private static java.util.function.Supplier<int[]> slotPos(Screen screen, int index, int count, int bw, int bh) {
+    private static java.util.function.Supplier<int[]> slotPos(Screen screen, int offset, int length, int bw, int bh) {
         return () -> {
             AbstractContainerScreenAccessor win = (AbstractContainerScreenAccessor) screen;
             ClientConfig c = ClientConfig.get();
-            int step = (c.buttonsHorizontal ? bw : bh) + 2;
             int left = win.lumeninventory$leftPos(), top = win.lumeninventory$topPos();
             int right = left + win.lumeninventory$imageWidth(), bottom = top + win.lumeninventory$imageHeight();
             ClientConfig.ButtonCorner corner = c.buttonCorner == ClientConfig.ButtonCorner.GRID ? ClientConfig.ButtonCorner.BOTTOM_RIGHT : c.buttonCorner;
@@ -387,14 +391,14 @@ public final class TidyUpClient {
             int x, y;
             if (c.buttonsHorizontal) {
                 // row just outside the top/bottom edge, flush with the chosen side; the whole row stays on screen
-                int startX = isRight ? right - count * step + 2 : left;
-                startX = Math.max(0, Math.min(startX, sw - count * step));
-                x = startX + index * step;
+                int startX = isRight ? right - length : left;
+                startX = Math.max(0, Math.min(startX, sw - length));
+                x = startX + offset;
                 y = Math.max(0, Math.min(isBottom ? bottom + 2 : top - bh - 2, sh - bh));
             } else {
-                int startY = isBottom ? bottom - count * step + 2 : top;
-                startY = Math.max(0, Math.min(startY, sh - count * step));
-                y = startY + index * step;
+                int startY = isBottom ? bottom - length : top;
+                startY = Math.max(0, Math.min(startY, sh - length));
+                y = startY + offset;
                 x = Math.max(0, Math.min(isRight ? right + 2 : left - bw - 2, sw - bw));
             }
             return new int[]{x + offX(screen, c), y + offY(screen, c)};

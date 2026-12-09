@@ -65,7 +65,7 @@ class ConfigEditorTest {
     void getReadsValues() {
         StashConfig c = new StashConfig();
         assertEquals("32", ConfigEditor.get(c, "range"));
-        assertEquals("(empty)", ConfigEditor.get(c, "blacklist"));
+        assertEquals("[]", ConfigEditor.get(c, "blacklist"));
         assertNull(ConfigEditor.get(c, "nope"));
     }
 }

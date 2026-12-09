@@ -8,6 +8,7 @@ import dev.lumenmc.inventory.tidyup.logic.Op;
 import dev.lumenmc.inventory.tidyup.net.OpRequest;
 import dev.lumenmc.inventory.tidyup.server.ServerConfig;
 import java.util.List;
+import dev.lumenmc.inventory.core.Msg;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
@@ -28,7 +29,7 @@ public final class TidyCommands {
                 .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS));
         admin.then(Commands.literal("reload").executes(ctx -> {
             ServerConfig.load();
-            ctx.getSource().sendSuccess(() -> Component.literal("LumenInventory config reloaded."), true);
+            ctx.getSource().sendSuccess(() -> Msg.cmd(ctx.getSource(), "reloaded"), true);
             return 1;
         }));
         admin.then(Commands.literal("show").executes(ctx -> {
@@ -53,7 +54,7 @@ public final class TidyCommands {
         admin.then(Commands.literal("backpackrefill").then(Commands.argument("value", BoolArgumentType.bool()).executes(ctx -> {
             ServerConfig.get().backpackRefill = BoolArgumentType.getBool(ctx, "value");
             ServerConfig.save();
-            ctx.getSource().sendSuccess(() -> Component.translatableWithFallback("lumentidyup.admin.backpack_refill", "Backpack refill (LumenBackpacks): %s", ServerConfig.get().backpackRefill), true);
+            ctx.getSource().sendSuccess(() -> Msg.of(ctx.getSource(), "lumentidyup.admin.backpack_refill", Msg.yesNo(ctx.getSource(), ServerConfig.get().backpackRefill)), true);
             return 1;
         })));
         return root.then(admin);
@@ -65,7 +66,7 @@ public final class TidyCommands {
             // container side if a real container is open, otherwise the player's inventory
             int scope = p.containerMenu instanceof InventoryMenu ? 1 : 0;
             if (op != Op.SORT && scope == 1 && !(dev.lumenmc.inventory.core.backpack.BackpackBridge.loaded() && (op == Op.STACK_FILL || op == Op.RESTOCK))) {
-                ctx.getSource().sendFailure(Component.literal("Open a container first."));
+                ctx.getSource().sendFailure(Msg.cmd(ctx.getSource(), "open_container"));
                 return 0;
             }
             TidyUpModule.handle(p, request(p, op, scope));

@@ -223,6 +223,20 @@ public class RestockServerTest implements ModInitializer {
         look();
         check(inv.getItem(0).isEmpty() && inv.getItem(1).isEmpty(), "tools off and excluded items are left alone");
 
+        // totems are never restocked, whatever the settings say (the backpack's totem power handles the off hand)
+        s = start();
+        s.offhand = true;
+        inv.setItem(0, new ItemStack(Items.TOTEM_OF_UNDYING));
+        inv.setItem(Inventory.SLOT_OFFHAND, new ItemStack(Items.TOTEM_OF_UNDYING));
+        inv.setItem(10, new ItemStack(Items.TOTEM_OF_UNDYING));
+        inv.setItem(11, box(new ItemStack(Items.TOTEM_OF_UNDYING)));
+        look();
+        inv.setItem(0, ItemStack.EMPTY);
+        inv.setItem(Inventory.SLOT_OFFHAND, ItemStack.EMPTY);
+        look();
+        check(inv.getItem(0).isEmpty() && inv.getItem(Inventory.SLOT_OFFHAND).isEmpty(), "totems are not restocked: " + inv.getItem(0));
+        check(inv.getItem(10).is(Items.TOTEM_OF_UNDYING) && inBox(inv.getItem(11), Items.TOTEM_OF_UNDYING) == 1, "totems stay put");
+
         // off hand only when asked
         for (boolean offhand : new boolean[] {false, true}) {
             s = start();

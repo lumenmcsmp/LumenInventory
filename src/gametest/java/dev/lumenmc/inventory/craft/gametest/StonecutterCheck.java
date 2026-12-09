@@ -4,7 +4,11 @@ import dev.lumenmc.inventory.oneclick.stonecutter.StonecutterPort;
 import dev.lumenmc.inventory.oneclick.stonecutter.StonecutterSequence;
 import java.util.function.BiConsumer;
 import java.util.function.Predicate;
+import java.util.ArrayList;
+import java.util.List;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Inventory;
@@ -62,7 +66,8 @@ final class StonecutterCheck {
         drive(port, new StonecutterSequence(port, bricks, stone, false, false), ck);
         ck.accept(count(inv, Items.STONE_BRICKS) == 1, "click cut one, got " + count(inv, Items.STONE_BRICKS));
         ck.accept(total(player, menu) == 10, "click: not conserved " + total(player, menu));
-        ck.accept(menu.getSlot(0).getItem().getCount() == 1, "click left one in the input: " + menu.getSlot(0).getItem());
+        ck.accept(menu.getSlot(0).getItem().getCount() == 9, "click refilled the input with the whole stack: " + menu.getSlot(0).getItem());
+        ck.accept(menu.getSelectedRecipeIndex() == bricks && menu.getSlot(1).getItem().is(Items.STONE_BRICKS), "recipe selected again after the refill");
 
         // click again on the same recipe: one more
         menu.clickMenuButton(player, bricks);
@@ -81,6 +86,8 @@ final class StonecutterCheck {
         menu.clickMenuButton(player, bricks);
         menu.clicked(1, 0, ContainerInput.QUICK_MOVE, player);
         ck.accept(count(inv, Items.STONE_BRICKS) == 20 && menu.getSlot(0).getItem().isEmpty(), "shift click on the output: " + count(inv, Items.STONE_BRICKS));
+
+        lag(player, menu, port, bricks, stone, ck);
 
         // full inventory: a plain click cannot isolate one stone, so it cuts nothing and loses nothing
         inv.clearContent();
@@ -109,9 +116,51 @@ final class StonecutterCheck {
         System.out.println("[LumenInventory test] stonecutter sequences ok");
     }
 
+    /** The client sees the input empty only when the server's update arrives, some ticks after the take. */
+    private static void lag(ServerPlayer player, StonecutterMenu menu, Port port, int bricks, Predicate<ItemStack> stone,
+            BiConsumer<Boolean, String> ck) {
+        Inventory inv = player.getInventory();
+        inv.clearContent();
+        List<Runnable> inFlight = new ArrayList<>();
+        int locked = 9;
+        StonecutterPort late = new StonecutterPort() {
+            @Override public ItemStack slot(int i) { return port.slot(i); }
+            @Override public void click(int slot, int button, ContainerInput input) {
+                if (slot == 1) inFlight.add(() -> port.click(slot, button, input));
+                else port.click(slot, button, input);
+            }
+            @Override public void select(int recipe) { port.select(recipe); }
+            @Override public int find(Predicate<ItemStack> ingredient) {
+                for (var s : menu.slots) if (s.container == inv && s.getContainerSlot() != locked && ingredient.test(s.getItem())) return s.index;
+                return -1;
+            }
+        };
+        ItemStack named = new ItemStack(Items.STONE, 7);
+        named.set(DataComponents.CUSTOM_NAME, Component.literal("keep"));
+        menu.container.setItem(0, new ItemStack(Items.STONE, 64));
+        inv.setItem(locked, new ItemStack(Items.STONE, 33));
+        inv.setItem(10, named);
+        inv.setItem(11, new ItemStack(Items.STONE, 40));
+        inv.setItem(12, new ItemStack(Items.STONE, 40));
+        menu.clickMenuButton(player, bricks);
+        StonecutterSequence seq = new StonecutterSequence(late, bricks, stone, false, true);
+        ck.accept(!seq.onResult() && seq.awaitingRefill(), "waits while the input has not emptied");
+        ck.accept(!seq.onResult(), "still waiting");
+        inFlight.forEach(Runnable::run);
+        ck.accept(seq.onResult(), "done once the input is empty");
+        ck.accept(menu.getSlot(0).getItem().getCount() == 64, "a full stack back in: " + menu.getSlot(0).getItem());
+        ck.accept(menu.getSelectedRecipeIndex() == bricks && !menu.getSlot(1).getItem().isEmpty(), "recipe selected again");
+        ck.accept(inv.getItem(locked).getCount() == 33 && inv.getItem(10).getCount() == 7, "locked and renamed stacks untouched");
+        ck.accept(total(player, menu) == 64 + 33 + 7 + 80, "lag: not conserved " + total(player, menu));
+        ck.accept(menu.getCarried().isEmpty(), "nothing left on the cursor");
+        menu.container.setItem(0, ItemStack.EMPTY);
+        inv.clearContent();
+        System.out.println("[LumenInventory test] stonecutter lagged refill ok");
+    }
+
     private static void drive(Port port, StonecutterSequence seq, BiConsumer<Boolean, String> ck) {
         for (int step = 0; step < 4; step++) {
-            if (port.slot(1).isEmpty()) {
+            if (!seq.awaitingRefill() && port.slot(1).isEmpty()) {
                 ck.accept(false, "no result to take at step " + step);
                 return;
             }

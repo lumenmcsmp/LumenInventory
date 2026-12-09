@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.2
+- The organize, unload and assign buttons join LumenUI 0.4.0's button column, so they no longer sit on top of other buttons.
+- The icon and name of an assigned chest are at the top left (they covered the "Find" button) and long names are cut.
+- Container buttons are grouped: to the inventory, to the container, then "to shulkers" further apart. New option to hide the settings button.
+- Stonecutter: after cutting, the input is refilled with a full stack of the same item and the recipe selected again.
+- Chest search: the outline blinks slowly and lasts 15 s by default (a saved 120 is changed once).
+- AutoRestock never restocks totems.
+- Command replies are translated (English and Spanish), also for players without the mod.
+
 ## 0.3.1
 - Fixed **item loss** in Organize (chest to shulker): moving one of your shulker boxes while a run was going, and a box from a stack
   of empty ones landing in that slot, could erase what had just been stored in it.
