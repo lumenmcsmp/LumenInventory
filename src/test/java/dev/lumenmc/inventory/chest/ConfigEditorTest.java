@@ -29,6 +29,21 @@ class ConfigEditorTest {
     }
 
     @Test
+    void perTickBudgetsHaveAnUpperBound() {
+        ModConfig c = new ModConfig();
+        c.scanBlocksPerTick = 10_000_000;
+        c.maxStacksPerTick = Integer.MAX_VALUE;
+        c.maxMicrosPerTick = Integer.MAX_VALUE;
+        c.clamp();
+        assertEquals(32768, c.scanBlocksPerTick);
+        assertEquals(4096, c.maxStacksPerTick);
+        assertEquals(20_000, c.maxMicrosPerTick);
+        c.scanBlocksPerTick = -5;
+        c.clamp();
+        assertEquals(256, c.scanBlocksPerTick);
+    }
+
+    @Test
     void badInputIsRejectedUntouched() {
         ModConfig c = new ModConfig();
         assertFalse(ConfigEditor.set(c, "maxRadius", "big").ok());

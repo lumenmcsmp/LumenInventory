@@ -106,9 +106,9 @@ public final class ModConfig {
 
     public void clamp() {
         maxRadius = Math.max(1, Math.min(maxRadius, 48));
-        scanBlocksPerTick = Math.max(256, scanBlocksPerTick);
-        maxStacksPerTick = Math.max(1, maxStacksPerTick);
-        maxMicrosPerTick = Math.max(100, maxMicrosPerTick);
+        scanBlocksPerTick = Math.max(256, Math.min(scanBlocksPerTick, 32768)); // a typo (or 10 million) must not freeze a tick
+        maxStacksPerTick = Math.max(1, Math.min(maxStacksPerTick, 4096));
+        maxMicrosPerTick = Math.max(100, Math.min(maxMicrosPerTick, 20_000));
         cooldownTicks = Math.max(0, cooldownTicks);
         if (disabledDimensions == null) disabledDimensions = new ArrayList<>();
         if (blacklist == null) blacklist = new ArrayList<>();

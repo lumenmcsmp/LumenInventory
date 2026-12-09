@@ -68,6 +68,7 @@ public class ServerStressTest implements ModInitializer {
             else if (stage == 5 && ticks == 95) shulkers();
             else if (stage == 6 && ticks == 100) {
                 unloadTargets();
+                borderChest();
                 autoSwitchLoan();
                 if (!new StackStorageCheck(level, player).run()) failed = true;
                 if (!new AssignCheck(level, player).run()) failed = true;
@@ -78,6 +79,43 @@ public class ServerStressTest implements ModInitializer {
             fail("exception " + t);
             finish();
         }
+    }
+
+    /**
+     * A double chest whose other half lies in a chunk that is not loaded: finding containers must skip it and must not load that
+     * chunk (loading it from the server thread while it is still being generated deadlocks the tick).
+     */
+    private void borderChest() {
+        int cz = 1000 >> 4;
+        int edge = -1;
+        for (int cx = 1000 >> 4; cx < (1000 >> 4) + 40; cx++) {
+            if (level.getChunkSource().getChunkNow(cx, cz) != null && level.getChunkSource().getChunkNow(cx + 1, cz) == null) {
+                edge = cx;
+                break;
+            }
+        }
+        if (edge < 0) {
+            log("borderChest: no loaded chunk next to an unloaded one, skipped");
+            return;
+        }
+        int x = edge * 16 + 15;
+        BlockPos at = new BlockPos(x, center.getY() + 1, 1000);
+        var old = level.getBlockState(at); var oldUp = level.getBlockState(at.above());
+        // written straight into the chunk: level.setBlock itself looks at the neighbour and would load it
+        var chunk = level.getChunk(edge, cz);
+        chunk.setBlockState(at.above(), Blocks.AIR.defaultBlockState(), 0);
+        chunk.setBlockState(at, Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, Direction.NORTH).setValue(ChestBlock.TYPE, ChestType.LEFT), 0);
+        check(level.getChunkSource().getChunkNow(edge + 1, cz) == null, "placing the border chest loaded the neighbouring chunk (test setup)");
+        player.setPos(x + 0.5, center.getY(), 1000.5);
+        boolean seen = false;
+        for (var f : dev.lumenmc.inventory.core.source.NearbyContainers.find(player, 8, StashConfig.get().containerTypes)) {
+            if (f.pos().equals(at)) seen = true;
+        }
+        check(!seen, "a double chest with its other half in an unloaded chunk was used");
+        check(level.getChunkSource().getChunkNow(edge + 1, cz) == null, "finding containers loaded the neighbouring chunk");
+        chunk.setBlockState(at, old, 0);
+        chunk.setBlockState(at.above(), oldUp, 0);
+        player.setPos(center.getX() + 0.5, center.getY(), center.getZ() + 0.5);
     }
 
     private void setup(MinecraftServer server) {

@@ -63,6 +63,8 @@ public final class StashPrefs {
     public static void saveFromClient(UUID player, Choice choice) {
         CLIENT.remove(player);
         Saved s = SAVED.get().computeIfAbsent(player.toString(), k -> new Saved());
+        // a client may repeat this packet as often as it likes: only a real change touches the disk
+        if (Boolean.valueOf(choice.backpack()).equals(s.backpack) && Boolean.valueOf(choice.inventoryShulkers()).equals(s.shulkers)) return;
         s.backpack = choice.backpack();
         s.shulkers = choice.inventoryShulkers();
         SAVED.save();

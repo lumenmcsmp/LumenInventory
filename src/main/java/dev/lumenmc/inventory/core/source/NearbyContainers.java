@@ -36,6 +36,11 @@ public final class NearbyContainers {
         return player.mayInteract(level, be.getBlockPos());
     }
 
+    /** Whether the chunk holding {@code pos} is fully loaded now. Never loads or generates anything. */
+    public static boolean isLoaded(ServerLevel level, BlockPos pos) {
+        return level.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4) != null;
+    }
+
     /** Containers of the given block entity types within {@code range}, nearest first; double chests count once. */
     public static List<Found> find(ServerPlayer player, int range, List<String> types) {
         ServerLevel level = player.level();
@@ -64,6 +69,9 @@ public final class NearbyContainers {
                         if (ChestBlock.isChestBlockedAt(level, pos)) continue;
                         if (state.getValue(ChestBlock.TYPE) != ChestType.SINGLE) {
                             BlockPos other = pos.relative(ChestBlock.getConnectedDirection(state));
+                            // The other half may sit in a chunk that is not loaded yet: reading it would load the chunk right here, on the
+                            // server thread (a chunk that is still being generated can deadlock it). Such a chest is left alone.
+                            if (!isLoaded(level, other)) continue;
                             if (ChestBlock.isChestBlockedAt(level, other)) continue;
                             BlockEntity otherBe = level.getBlockEntity(other);
                             // Reading the combined container touches both halves, so both must pass every check.

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.6
+- Fixed (server hang risk): finding the chests around you (quick stack, restock, crafting from containers) read the other half of a double chest without checking its chunk. If that half sat in a chunk that was not loaded yet, the read loaded the chunk on the server thread, which can deadlock the tick while neighbouring chunks are generating. A double chest whose other half is not loaded is now skipped, and nothing is ever loaded.
+- Fixed: a modified client could make the server rewrite `stash-players.json` on every options packet; it is now written only when the choice really changes.
+- Safer: the organize settings `scanBlocksPerTick`, `maxStacksPerTick` and `maxMicrosPerTick` now have an upper bound (32768, 4096, 20000 us), so a typo in the file cannot freeze a tick.
+- Tests: a server test with a double chest at the edge of the loaded area (the neighbouring chunk must stay unloaded), and a config bound test.
+
 ## 0.3.5
 - Tests and build target LumenBackpacks 0.14.0 (powers are switches, the power gems are gone): the test fixtures that used a gem now use a plain item or the AutoSwitch switch. No change in the mod itself.
 
