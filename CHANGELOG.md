@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- Every command now starts with `/lumen` (see the README); the old short names and aliases were removed.
+
 ## 0.4.0
 - New: shulker pick for Litematica. When Easy Place or the schematic Pick Block key needs a block that has no loose copy in your inventory, the server brings one stack out of the shulker boxes in your inventory, your backpack and the shulker boxes in it into the hotbar slot Litematica picks. Only applied when Litematica is installed (a mixin plugin); no new dependency. Server file `shulkerpick-server.json`, client file `shulkerpick-client.json`. Messages in English and Spanish.
 - Tests: a new `shulkerpick` server suite (stack, top-up, displaced item, no room, locks, backpack, cooldown, switch).

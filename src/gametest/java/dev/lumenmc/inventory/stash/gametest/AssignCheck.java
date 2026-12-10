@@ -312,22 +312,22 @@ final class AssignCheck {
         player.xRotO = pitch;
         player.yHeadRotO = yaw;
         UUID me = player.getUUID();
-        command("stashrange assign personal contents");
+        command("lumenstashrange assign personal contents");
         List<ChestAssignment> mine = ChestAssignments.personal(server, me);
         check(mine.size() == 1 && mine.get(0).items().equals(List.of("minecraft:coal", "minecraft:copper_ingot")),
                 "assign contents: " + mine);
-        command("stashrange assign global minecraft:diamond");
-        command("stashrange icon global emerald");
-        command("stashrange name global Gems and more");
+        command("lumenstashrange assign global minecraft:diamond");
+        command("lumenstashrange icon global emerald");
+        command("lumenstashrange name global Gems and more");
         ChestAssignment g = ChestAssignments.global(server).get(0);
         check(g.items().equals(List.of("minecraft:diamond")) && g.icon().equals("minecraft:emerald") && g.name().equals("Gems and more"),
                 "global commands: " + g);
-        command("stashrange unassign personal coal");
+        command("lumenstashrange unassign personal coal");
         check(ChestAssignments.personal(server, me).get(0).items().equals(List.of("minecraft:copper_ingot")), "unassign");
-        command("stashrange unassign personal all");
+        command("lumenstashrange unassign personal all");
         check(ChestAssignments.personal(server, me).isEmpty(), "unassign all");
-        command("stashrange list");
-        var root = server.getCommands().getDispatcher().getRoot().getChild("stashrange");
+        command("lumenstashrange list");
+        var root = server.getCommands().getDispatcher().getRoot().getChild("lumenstashrange");
         var source = player.createCommandSourceStack();
         check(root.canUse(source) && root.getChild("assign").canUse(source) && !root.getChild("set").canUse(source),
                 "permissions of /stashrange");

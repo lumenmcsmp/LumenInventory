@@ -63,14 +63,14 @@ public final class StashModule {
 
         CommandRegistrationCallback.EVENT.register((dispatcher, buildContext, environment) -> {
             dispatcher.register(StashCommands.build());
-            // always registered; the `commands` option is checked live so /stashrange set commands false takes effect at once
-            dispatcher.register(Commands.literal("quickstack").requires(src -> StashConfig.get().commands).executes(ctx -> {
+            // always registered; the `commands` option is checked live so /lumenstashrange set commands false takes effect at once
+            dispatcher.register(Commands.literal("lumenquickstack").requires(src -> StashConfig.get().commands).executes(ctx -> {
                 handle(ctx.getSource().getPlayerOrException(), StashService.STACK, 0L, "");
                 return Command.SINGLE_SUCCESS;
             })
-                    .then(StashPrefs.command("backpack", (c, v) -> c.backpack = v))
+                    .then(StashPrefs.command("lumenbackpack", (c, v) -> c.backpack = v))
                     .then(StashPrefs.command("shulkers", (c, v) -> c.shulkers = v)));
-            dispatcher.register(Commands.literal("restock").requires(src -> StashConfig.get().commands).executes(ctx -> {
+            dispatcher.register(Commands.literal("lumenrestock").requires(src -> StashConfig.get().commands).executes(ctx -> {
                 handle(ctx.getSource().getPlayerOrException(), StashService.RESTOCK, 0L, "");
                 return Command.SINGLE_SUCCESS;
             }));
@@ -103,7 +103,7 @@ public final class StashModule {
     public static void broadcastInfo(net.minecraft.server.MinecraftServer server) {
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
             sendInfo(p);
-            server.getCommands().sendCommands(p); // /quickstack and /restock appear or vanish with the `commands` option
+            server.getCommands().sendCommands(p); // /lumenquickstack and /lumenrestock appear or vanish with the `commands` option
         }
     }
 

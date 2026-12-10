@@ -253,10 +253,10 @@ public class RestockServerTest implements ModInitializer {
         // a player without the mod: server defaults, changed with the command
         start();
         RestockModule.setClient(player.getUUID(), null);
-        server.getCommands().performPrefixedCommand(player.createCommandSourceStack(), "autorestock off");
+        server.getCommands().performPrefixedCommand(player.createCommandSourceStack(), "lumenautorestock off");
         check(!RestockModule.effective(player).enabled, "/autorestock off");
-        server.getCommands().performPrefixedCommand(player.createCommandSourceStack(), "autorestock on");
-        server.getCommands().performPrefixedCommand(player.createCommandSourceStack(), "autorestock threshold 3");
+        server.getCommands().performPrefixedCommand(player.createCommandSourceStack(), "lumenautorestock on");
+        server.getCommands().performPrefixedCommand(player.createCommandSourceStack(), "lumenautorestock threshold 3");
         check(RestockModule.effective(player).enabled && RestockModule.effective(player).threshold == 3, "/autorestock on and threshold");
         inv.setItem(0, new ItemStack(Items.COBBLESTONE, 1));
         inv.setItem(20, new ItemStack(Items.COBBLESTONE, 10));

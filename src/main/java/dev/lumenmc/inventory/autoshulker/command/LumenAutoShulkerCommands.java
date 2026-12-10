@@ -11,7 +11,7 @@ import net.minecraft.commands.Commands;
 import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.network.chat.Component;
 
-/** /autoshulker show | reload | set <enabled|autoPickup|shiftClick|useBackpackShulkers|backpackFirst|peelStacks> <bool> | dimension add|remove <id>, for operators. */
+/** /lumenautoshulker show | reload | set <enabled|autoPickup|shiftClick|useBackpackShulkers|backpackFirst|peelStacks> <bool> | dimension add|remove <id>, for operators. */
 public final class LumenAutoShulkerCommands {
     private static final List<String> OPTIONS = List.of("enabled", "autoPickup", "shiftClick", "useBackpackShulkers", "backpackFirst", "peelStacks");
 
@@ -32,7 +32,7 @@ public final class LumenAutoShulkerCommands {
     }
 
     public static LiteralArgumentBuilder<CommandSourceStack> build() {
-        return Commands.literal("autoshulker")
+        return Commands.literal("lumenautoshulker")
                 .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                 .then(Commands.literal("reload").executes(ctx -> {
                     if (!ServerConfig.load()) {

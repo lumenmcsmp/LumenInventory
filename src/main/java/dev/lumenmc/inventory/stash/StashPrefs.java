@@ -17,7 +17,7 @@ import net.minecraft.server.level.ServerPlayer;
 
 /**
  * Where each player's quick stack takes from: what the client mod sent, else what they chose with
- * {@code /quickstack backpack|shulkers true|false}, else the server's defaults. The server can always veto the backpack.
+ * {@code /lumenquickstack backpack|shulkers true|false}, else the server's defaults. The server can always veto the backpack.
  */
 public final class StashPrefs {
     public record Choice(boolean backpack, boolean inventoryShulkers) {}

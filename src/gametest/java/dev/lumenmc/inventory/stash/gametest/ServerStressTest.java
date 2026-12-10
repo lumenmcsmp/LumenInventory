@@ -278,13 +278,13 @@ public class ServerStressTest implements ModInitializer {
 
         // operator command: set an option, check it applied and was clamped, then put it back
         int oldRange = cfg.range;
-        server.getCommands().performPrefixedCommand(server.createCommandSourceStack(), "stashrange set range 20");
+        server.getCommands().performPrefixedCommand(server.createCommandSourceStack(), "lumenstashrange set range 20");
         check(cfg.range == 20, "/stashrange set range 20 did not apply (range=" + cfg.range + ")");
-        server.getCommands().performPrefixedCommand(server.createCommandSourceStack(), "stashrange set restockMode top_up");
+        server.getCommands().performPrefixedCommand(server.createCommandSourceStack(), "lumenstashrange set restockMode top_up");
         check(cfg.restockMode == StashConfig.RestockMode.TOP_UP, "/stashrange set restockMode did not apply");
-        server.getCommands().performPrefixedCommand(server.createCommandSourceStack(), "stashrange set range 9999");
+        server.getCommands().performPrefixedCommand(server.createCommandSourceStack(), "lumenstashrange set range 9999");
         check(cfg.range == cfg.maxRange, "/stashrange set range 9999 was not clamped to maxRange: " + cfg.range);
-        server.getCommands().performPrefixedCommand(server.createCommandSourceStack(), "stashrange set restockMode fill");
+        server.getCommands().performPrefixedCommand(server.createCommandSourceStack(), "lumenstashrange set restockMode fill");
         cfg.range = oldRange;
         StashConfig.save();
         lockedStaysEmpty();
@@ -320,9 +320,9 @@ public class ServerStressTest implements ModInitializer {
     }
 
     private void commandsSwitch() {
-        run("stashrange set commands false");
+        run("lumenstashrange set commands false");
         check(!usable("quickstack") && !usable("restock"), "commands=false left /quickstack or /restock usable");
-        run("stashrange set commands true");
+        run("lumenstashrange set commands true");
         check(usable("quickstack") && usable("restock"), "commands=true did not bring the commands back");
     }
 
@@ -331,11 +331,11 @@ public class ServerStressTest implements ModInitializer {
         try {
             String good = java.nio.file.Files.readString(file);
             java.nio.file.Files.writeString(file, "{ \"range\": ");
-            run("stashrange reload");
-            run("stashrange set range 20");
+            run("lumenstashrange reload");
+            run("lumenstashrange set range 20");
             check(java.nio.file.Files.readString(file).equals("{ \"range\": "), "a broken config was written over");
             java.nio.file.Files.writeString(file, good);
-            run("stashrange reload");
+            run("lumenstashrange reload");
             StashConfig.get().cooldownTicks = 0;
         } catch (java.io.IOException e) {
             fail("brokenConfigIsKept: " + e);

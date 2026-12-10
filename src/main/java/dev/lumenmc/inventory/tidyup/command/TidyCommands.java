@@ -16,14 +16,14 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.inventory.InventoryMenu;
 
 /**
- * /tidyup sort|fill|restock|transfer work for any player on the menu they have open (for players without the client
- * mod, no locks apply). /tidyup reload|show|enabled|cooldown are for operators (permission level 2).
+ * /lumentidyup sort|fill|restock|transfer work for any player on the menu they have open (for players without the client
+ * mod, no locks apply). /lumentidyup reload|show|enabled|cooldown are for operators (permission level 2).
  */
 public final class TidyCommands {
     private TidyCommands() {}
 
     public static LiteralArgumentBuilder<CommandSourceStack> build() {
-        LiteralArgumentBuilder<CommandSourceStack> root = Commands.literal("tidyup");
+        LiteralArgumentBuilder<CommandSourceStack> root = Commands.literal("lumentidyup");
         root.then(op("sort", Op.SORT)).then(op("fill", Op.STACK_FILL)).then(op("restock", Op.RESTOCK)).then(op("transfer", Op.TRANSFER));
         LiteralArgumentBuilder<CommandSourceStack> admin = Commands.literal("admin")
                 .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS));

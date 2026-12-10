@@ -26,7 +26,7 @@ import net.minecraft.server.level.ServerPlayer;
 
 /**
  * AutoRestock. restock-server.json holds the defaults for players without the client mod and the limits for everyone; a player
- * with the mod sends their own choices, and one without it can change the main ones with {@code /autorestock}.
+ * with the mod sends their own choices, and one without it can change the main ones with {@code /lumenautorestock}.
  */
 public final class RestockModule {
     public static final JsonFile<RestockSettings> SERVER = new JsonFile<>(() -> ConfigFiles.file("restock-server.json"),
@@ -93,7 +93,7 @@ public final class RestockModule {
     }
 
     private static LiteralArgumentBuilder<CommandSourceStack> command() {
-        return Commands.literal("autorestock")
+        return Commands.literal("lumenautorestock")
                 .executes(ctx -> status(ctx))
                 .then(Commands.literal("on").executes(ctx -> choose(ctx, c -> c.enabled = true)))
                 .then(Commands.literal("off").executes(ctx -> choose(ctx, c -> c.enabled = false)))

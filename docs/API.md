@@ -49,4 +49,4 @@ To keep LumenInventory optional, put these calls in one class that is only loade
 
 ## Storage
 `<world>/lumeninventory/assignments.json`, written atomically. A file that cannot be read is never written over: assignments and
-quick stack stop until an operator fixes it and runs `/stashrange reload`.
+quick stack stop until an operator fixes it and runs `/lumenstashrange reload`.

@@ -11,7 +11,7 @@ import net.minecraft.commands.Commands;
 import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.network.chat.Component;
 
-/** /stashrange reload | show | get <option> | set <option> <value> for operators; the assignment commands for everyone. */
+/** /lumenstashrange reload | show | get <option> | set <option> <value> for operators; the assignment commands for everyone. */
 public final class StashCommands {
     private StashCommands() {
     }
@@ -21,7 +21,7 @@ public final class StashCommands {
     }
 
     public static LiteralArgumentBuilder<CommandSourceStack> build() {
-        LiteralArgumentBuilder<CommandSourceStack> root = Commands.literal("stashrange");
+        LiteralArgumentBuilder<CommandSourceStack> root = Commands.literal("lumenstashrange");
         dev.lumenmc.inventory.stash.assign.AssignCommands.add(root); // for every player
         return root
                 .then(op("reload").executes(ctx -> {
@@ -64,7 +64,7 @@ public final class StashCommands {
                                 .then(Commands.argument("value", StringArgumentType.greedyString())
                                         .executes(ctx -> {
                                             if (StashConfig.fileBroken()) {
-                                                ctx.getSource().sendFailure(Msg.cmd(ctx.getSource(), "fix_first", "config/lumeninventory/stashrange.json", "/stashrange reload"));
+                                                ctx.getSource().sendFailure(Msg.cmd(ctx.getSource(), "fix_first", "config/lumeninventory/stashrange.json", "/lumenstashrange reload"));
                                                 return 0;
                                             }
                                             StashConfig cfg = StashConfig.get();

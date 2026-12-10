@@ -63,7 +63,7 @@ public final class ServerConfig {
             brokenOnDisk = true;
             if (!loadedOnce) current = new ServerConfig();
             loadedOnce = true;
-            AutoShulkerModule.LOGGER.error("Broken {}, using {} and leaving the file untouched (fix it, then /autoshulker reload)", f,
+            AutoShulkerModule.LOGGER.error("Broken {}, using {} and leaving the file untouched (fix it, then /lumenautoshulker reload)", f,
                     "the previous settings or defaults", e);
             return false;
         }
@@ -72,7 +72,7 @@ public final class ServerConfig {
     /** Writes the config. Refuses (returns false) while the file on disk is broken, so the user's text is never overwritten. */
     public static synchronized boolean save() {
         if (brokenOnDisk) {
-            AutoShulkerModule.LOGGER.error("Not saving: {} is broken. Fix it and run /autoshulker reload.", file());
+            AutoShulkerModule.LOGGER.error("Not saving: {} is broken. Fix it and run /lumenautoshulker reload.", file());
             return false;
         }
         try {
