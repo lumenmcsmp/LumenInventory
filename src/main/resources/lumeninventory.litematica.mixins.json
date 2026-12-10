@@ -1,0 +1,8 @@
+{
+  "required": false,
+  "package": "dev.lumenmc.inventory.mixin.litematica",
+  "compatibilityLevel": "JAVA_21",
+  "plugin": "dev.lumenmc.inventory.mixin.litematica.LitematicaMixinPlugin",
+  "client": ["InventoryUtilsMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

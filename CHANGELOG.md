@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.0
+- New: shulker pick for Litematica. When Easy Place or the schematic Pick Block key needs a block that has no loose copy in your inventory, the server brings one stack out of the shulker boxes in your inventory, your backpack and the shulker boxes in it into the hotbar slot Litematica picks. Only applied when Litematica is installed (a mixin plugin); no new dependency. Server file `shulkerpick-server.json`, client file `shulkerpick-client.json`. Messages in English and Spanish.
+- Tests: a new `shulkerpick` server suite (stack, top-up, displaced item, no room, locks, backpack, cooldown, switch).
+
 ## 0.3.6
 - Fixed (server hang risk): finding the chests around you (quick stack, restock, crafting from containers) read the other half of a double chest without checking its chunk. If that half sat in a chunk that was not loaded yet, the read loaded the chunk on the server thread, which can deadlock the tick while neighbouring chunks are generating. A double chest whose other half is not loaded is now skipped, and nothing is ever loaded.
 - Fixed: a modified client could make the server rewrite `stash-players.json` on every options packet; it is now written only when the choice really changes.

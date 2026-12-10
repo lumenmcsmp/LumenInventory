@@ -463,5 +463,8 @@
   "lumeninventory.cmd.dimension_on": "Enabled again in %s",
   "lumeninventory.cmd.yes": "yes",
   "lumeninventory.cmd.no": "no",
-  "lumentidyup.ui.show_settings_button": "Show the settings button"
+  "lumentidyup.ui.show_settings_button": "Show the settings button",
+  "lumeninventory.shulkerpick.none": "No shulker box or backpack holds %1$s",
+  "lumeninventory.shulkerpick.no_room": "No room to move what is in hotbar slot %1$s out of the way",
+  "lumeninventory.shulkerpick.locked": "That hotbar slot is locked"
 }

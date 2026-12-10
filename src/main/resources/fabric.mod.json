@@ -17,7 +17,10 @@
     "client": ["dev.lumenmc.inventory.client.LumenInventoryClient"],
     "modmenu": ["dev.lumenmc.inventory.client.ModMenuIntegration"]
   },
-  "mixins": ["lumeninventory.mixins.json"],
+  "mixins": [
+    "lumeninventory.mixins.json",
+    { "config": "lumeninventory.litematica.mixins.json", "environment": "client" }
+  ],
   "depends": {
     "fabricloader": ">=0.19.3",
     "minecraft": "~26.3-",
@@ -25,7 +28,7 @@
     "fabric-api": "*"
   },
   "recommends": { "lumenui": ">=0.3.0" },
-  "suggests": { "modmenu": "*", "lumenbackpacks": ">=0.6.0", "easyshulkerboxes": "*", "lumenstackableshulkers": "*" },
+  "suggests": { "litematica": "*", "modmenu": "*", "lumenbackpacks": ">=0.6.0", "easyshulkerboxes": "*", "lumenstackableshulkers": "*" },
   "breaks": {
     "lumentidyup": "*",
     "lumenstashrange": "*",

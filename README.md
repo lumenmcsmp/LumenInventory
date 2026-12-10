@@ -68,6 +68,16 @@ their older names). Remove those jars: the game refuses to start with both.
 
 Totems are never restocked (the backpack's totem power already fills the off hand).
 
+### Shulker pick for Litematica (Easy Place and Pick Block)
+- With **Litematica** on the client and LumenInventory on the server, Easy Place (and the schematic Pick Block key) brings the block it needs
+  out of your shulker boxes when no loose copy is left: one stack lands in a hotbar slot, the boxes keep the rest and are never emptied or
+  moved. Sources, in order: shulkers in the inventory, the backpack's loose items, shulkers in the backpack.
+- The hotbar slot is the one Litematica would pick (its "pick block slots" setting). Whatever was in it goes to the inventory; with no room
+  for it nothing moves and you get an action bar message. A locked slot, or a locked shulker box, is never used.
+- Replaces Litematica's `pickBlockShulkers` (which lifts the whole box into your hand); with this module on, that option is not needed.
+- Without Litematica the client part does not exist (the mixin is only applied when it is installed). Config: `shulkerpick-server.json`
+  (`enabled`, `sources`, `cooldownTicks`) and, per player, `shulkerpick-client.json` (`enabled`).
+
 ### Crafting from shulkers (`/lumencraft`)
 - Click a recipe in the recipe book (crafting table or the 2x2 grid) and missing ingredients come from the shulker boxes in your
   inventory, your backpack and its shulkers. At a crafting table, if you turn it on, also from containers within quick stack range

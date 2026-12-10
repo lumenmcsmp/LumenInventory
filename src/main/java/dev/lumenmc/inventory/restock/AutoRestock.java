@@ -232,7 +232,7 @@ public final class AutoRestock {
     }
 
     /** Moves the whole stack of {@code slot} to another unlocked slot (rows first). False, and nothing moved, if it does not fit. */
-    private static boolean moveAway(Inventory inv, int slot, long locks) {
+    public static boolean moveAway(Inventory inv, int slot, long locks) {
         ItemStack stack = inv.getItem(slot);
         for (boolean merge : new boolean[] {true, false}) {
             for (int n = 0; n < 36; n++) {
