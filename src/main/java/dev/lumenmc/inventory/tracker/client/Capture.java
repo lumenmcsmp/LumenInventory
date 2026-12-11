@@ -195,6 +195,14 @@ final class Capture {
 
     private static boolean missing(Level level, int x, int y, int z) {
         BlockPos p = new BlockPos(x, y, z);
-        return level.hasChunkAt(p) && kindOf(level.getBlockState(p)) == null;
+        if (!level.hasChunkAt(p) || kindOf(level.getBlockState(p)) != null) return false;
+        // air with nothing solid around it looks the same as a chunk whose blocks have not arrived: do not trust it
+        if (level.getBlockState(p).isAir()) {
+            for (BlockPos q : new BlockPos[] {p.below(), p.above(), p.north(), p.south(), p.east(), p.west()}) {
+                if (!level.getBlockState(q).isAir()) return true;
+            }
+            return false;
+        }
+        return true;
     }
 }

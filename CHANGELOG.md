@@ -1,7 +1,7 @@
 # Changelog
 
-## Unreleased
-- Fixed (chest search): remembered chests could vanish. The "forget broken chests" sweep now only looks at blocks within 64 blocks of you, waits 10 s after you enter a world or dimension, and needs the block to be missing on 3 sweeps in a row before forgetting anything; each forgotten chest is logged. A copy of the memory file (`.json.bak`) is kept every time you join.
+## 0.5.1
+- Fixed (chest search): remembered chests could vanish. The "forget broken chests" sweep now only looks at blocks within 64 blocks of you, waits 10 s after you enter a world or dimension, and needs the block to be missing on 3 sweeps in a row, with something solid next to it (empty air around it looks like a chunk that has not arrived), before forgetting anything; each forgotten chest is logged. A copy of the memory file (`.json.bak`) is kept every time you join.
 
 ## 0.5.0
 - Every command now starts with `/lumen` (see the README); the old short names and aliases were removed.
