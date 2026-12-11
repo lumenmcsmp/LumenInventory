@@ -1,5 +1,6 @@
 package dev.lumenmc.inventory.tracker.client;
 
+import dev.lumenmc.inventory.LumenInventory;
 import dev.lumenmc.inventory.tracker.logic.Aggregator;
 import dev.lumenmc.inventory.tracker.logic.ContainerRecord;
 import java.util.ArrayList;
@@ -41,6 +42,12 @@ final class Capture {
     private static int ticks;
     private static List<Aggregator.Stack> snapshot;
     private static int sweep;
+    private static final int GRACE_TICKS = 200;
+    private static final int MISSES_NEEDED = 3;
+    private static final double NEAR_BLOCKS = 64;
+    private static final java.util.Map<String, Integer> MISSES = new java.util.HashMap<>();
+    private static net.minecraft.client.multiplayer.ClientLevel sweptLevel;
+    private static int levelSince;
 
     private Capture() {}
 
@@ -56,6 +63,8 @@ final class Capture {
         ticks = 0;
         snapshot = null;
         sweep = 0;
+        sweptLevel = null;
+        MISSES.clear();
     }
 
     static void register() {
@@ -146,16 +155,41 @@ final class Capture {
         Tracker.record(r);
     }
 
-    /** A remembered container whose block is loaded and is no longer a container is forgotten (broken, or replaced). */
+    /**
+     * A remembered container whose block is loaded and is no longer a container is forgotten (broken, or replaced). Careful on purpose:
+     * only blocks near the player, only well after the level (dimension) appeared, and only when the block was missing on several sweeps
+     * in a row, so a half-loaded chunk or a dimension change never wipes the memory.
+     */
     private static void forgetBroken(Minecraft mc) {
+        if (mc.level != sweptLevel) {
+            sweptLevel = mc.level;
+            levelSince = 0;
+            MISSES.clear();
+        }
+        levelSince += 40;
+        if (levelSince < GRACE_TICKS) return;
         String dim = mc.level.dimension().identifier().toString();
+        double px = mc.player.getX();
+        double pz = mc.player.getZ();
         List<ContainerRecord> gone = new ArrayList<>();
+        java.util.Set<String> missingNow = new java.util.HashSet<>();
         for (ContainerRecord r : Tracker.data().all()) {
             if (!r.dim.equals(dim)) continue;
-            if (missing(mc.level, r.x, r.y, r.z) || r.dbl && missing(mc.level, r.x2, r.y2, r.z2)) gone.add(r);
+            double dx = r.x - px;
+            double dz = r.z - pz;
+            if (dx * dx + dz * dz > NEAR_BLOCKS * NEAR_BLOCKS) continue;
+            if (!(missing(mc.level, r.x, r.y, r.z) || r.dbl && missing(mc.level, r.x2, r.y2, r.z2))) continue;
+            missingNow.add(r.key());
+            if (MISSES.merge(r.key(), 1, Integer::sum) >= MISSES_NEEDED) gone.add(r);
         }
+        MISSES.keySet().retainAll(missingNow);
         if (gone.isEmpty()) return;
-        for (ContainerRecord r : gone) Tracker.data().remove(r);
+        for (ContainerRecord r : gone) {
+            LumenInventory.LOGGER.info("Forgetting {} at {} {},{},{}: the block there is now {}", r.kind, r.dim, r.x, r.y, r.z,
+                    BuiltInRegistries.BLOCK.getKey(mc.level.getBlockState(new BlockPos(r.x, r.y, r.z)).getBlock()));
+            Tracker.data().remove(r);
+            MISSES.remove(r.key());
+        }
         Tracker.save();
     }
 

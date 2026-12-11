@@ -35,8 +35,20 @@ public final class Tracker {
     static void join(Minecraft mc) {
         String key = worldKey(mc);
         file = dev.lumenmc.inventory.core.ConfigFiles.dir().resolve("chesttracker").resolve(key + ".json");
+        backup(file);
         data = TrackerData.load(file);
         LumenInventory.LOGGER.info("Loaded {} remembered containers from {}", data.size(), file);
+    }
+
+    /** A copy of the file as it was when the world was joined, so a bad session can never destroy what was remembered before it. */
+    private static void backup(Path f) {
+        try {
+            if (java.nio.file.Files.exists(f) && java.nio.file.Files.size(f) > 40) {
+                java.nio.file.Files.copy(f, f.resolveSibling(f.getFileName() + ".bak"), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            }
+        } catch (IOException e) {
+            LumenInventory.LOGGER.warn("Could not back up {}", f, e);
+        }
     }
 
     static void leave() {
