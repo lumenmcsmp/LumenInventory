@@ -85,10 +85,10 @@ public class ServerStressTest implements ModInitializer {
                     // operator command: set an option, check it applied and was clamped, then put it back
                     var cfg = dev.lumenmc.inventory.chest.data.ModConfig.get();
                     int oldRadius = cfg.maxRadius;
-                    server.getCommands().performPrefixedCommand(server.createCommandSourceStack(), "lumenchesttoshulker set maxRadius 20");
-                    if (cfg.maxRadius != 20) fail("/lumenchesttoshulker set maxRadius 20 did not apply: " + cfg.maxRadius);
-                    server.getCommands().performPrefixedCommand(server.createCommandSourceStack(), "lumenchesttoshulker set maxRadius 9999");
-                    if (cfg.maxRadius != 48) fail("/lumenchesttoshulker set maxRadius 9999 was not clamped to 48: " + cfg.maxRadius);
+                    server.getCommands().performPrefixedCommand(server.createCommandSourceStack(), "lumen chesttoshulker set maxRadius 20");
+                    if (cfg.maxRadius != 20) fail("/lumen chesttoshulker set maxRadius 20 did not apply: " + cfg.maxRadius);
+                    server.getCommands().performPrefixedCommand(server.createCommandSourceStack(), "lumen chesttoshulker set maxRadius 9999");
+                    if (cfg.maxRadius != 48) fail("/lumen chesttoshulker set maxRadius 9999 was not clamped to 48: " + cfg.maxRadius);
                     cfg.maxRadius = oldRadius;
                     dev.lumenmc.inventory.chest.data.ModConfig.save();
                     stage = Stage.RUN_1;

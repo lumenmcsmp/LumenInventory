@@ -10,7 +10,7 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Server-side settings at config/lumeninventory/stashrange.json. Clients can never exceed these. Edit in game with /lumenstashrange. */
+/** Server-side settings at config/lumeninventory/stashrange.json. Clients can never exceed these. Edit in game with /lumen stash. */
 public final class StashConfig {
     /** What the Restock action brings into your inventory. */
     public enum RestockMode {
@@ -64,7 +64,7 @@ public final class StashConfig {
             "minecraft:chest", "minecraft:trapped_chest", "minecraft:barrel", "minecraft:shulker_box"));
     /** Item ids (never stacked into chests nor restocked from them). */
     public List<String> blacklist = new ArrayList<>();
-    /** Enable /lumenquickstack and /lumenrestock for players without the client mod. */
+    /** Enable /lumen quickstack and /lumen restock for players without the client mod. */
     public boolean commands = true;
 
     public static StashConfig get() {

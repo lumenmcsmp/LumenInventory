@@ -66,7 +66,7 @@ public final class AssignScreen {
         b.extra(t("mailbox"), () -> {
             // LumenMC server mod: this chest becomes the warehouse mailbox (the server checks it is a chest or barrel in reach)
             var pos = state.pos();
-            if (mc.player != null) mc.player.connection.sendCommand("lumenmailbox set " + pos.getX() + " " + pos.getY() + " " + pos.getZ());
+            if (mc.player != null) mc.player.connection.sendCommand("lumen mailbox set " + pos.getX() + " " + pos.getY() + " " + pos.getZ());
         });
         b.extra(t("clear"), () -> AssignClient.edit(state.pos(), global, Op.CLEAR, ""));
         b.extrasPerRow(3);

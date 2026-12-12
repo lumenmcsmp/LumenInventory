@@ -57,7 +57,7 @@ public final class CraftModule {
             CLIENT.remove(handler.getPlayer().getUUID());
             PEEKED.remove(handler.getPlayer().getUUID());
         });
-        CommandRegistrationCallback.EVENT.register((dispatcher, buildContext, environment) -> dispatcher.register(command()));
+        CommandRegistrationCallback.EVENT.register((dispatcher, buildContext, environment) -> dispatcher.register(Commands.literal("lumen").then(command())));
     }
 
     public static void setClient(UUID id, CraftSettings settings) {
@@ -90,7 +90,7 @@ public final class CraftModule {
     }
 
     private static LiteralArgumentBuilder<CommandSourceStack> command() {
-        return Commands.literal("lumencraft")
+        return Commands.literal("craft")
                 .executes(CraftModule::status)
                 .then(Commands.literal("on").executes(ctx -> choose(ctx, s -> s.enabled = true)))
                 .then(Commands.literal("off").executes(ctx -> choose(ctx, s -> s.enabled = false)))

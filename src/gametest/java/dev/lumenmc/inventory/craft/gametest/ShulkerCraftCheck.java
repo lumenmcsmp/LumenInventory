@@ -298,10 +298,10 @@ final class ShulkerCraftCheck {
         start();
         CraftModule.setClient(player.getUUID(), null);
         var server = player.level().getServer();
-        server.getCommands().performPrefixedCommand(player.createCommandSourceStack(), "lumencraft containers true");
-        ck.accept(CraftModule.effective(player).containers && CraftModule.effective(player).enabled, "/lumencraft containers");
-        server.getCommands().performPrefixedCommand(player.createCommandSourceStack(), "lumencraft off");
-        ck.accept(!CraftModule.effective(player).enabled, "/lumencraft off");
-        server.getCommands().performPrefixedCommand(player.createCommandSourceStack(), "lumencraft on");
+        server.getCommands().performPrefixedCommand(player.createCommandSourceStack(), "lumen craft containers true");
+        ck.accept(CraftModule.effective(player).containers && CraftModule.effective(player).enabled, "/lumen craft containers");
+        server.getCommands().performPrefixedCommand(player.createCommandSourceStack(), "lumen craft off");
+        ck.accept(!CraftModule.effective(player).enabled, "/lumen craft off");
+        server.getCommands().performPrefixedCommand(player.createCommandSourceStack(), "lumen craft on");
     }
 }

@@ -45,7 +45,7 @@ public final class ChestModule {
 
 
         CommandRegistrationCallback.EVENT.register((dispatcher, buildContext, environment) ->
-                dispatcher.register(ChestCommands.build()));
+                dispatcher.register(net.minecraft.commands.Commands.literal("lumen").then(ChestCommands.build())));
 
         ServerTickEvents.END_SERVER_TICK.register(server -> {
             if (JOBS.isEmpty()) return;
@@ -61,13 +61,13 @@ public final class ChestModule {
         });
     }
 
-    /** Re-reads the config file and rebuilds the category rules (used by /lumenchesttoshulker reload). */
+    /** Re-reads the config file and rebuilds the category rules (used by /lumen chesttoshulker reload). */
     public static void reloadConfig() {
         ModConfig.load();
         Grouper.reload(ModConfig.get());
     }
 
-    /** Rebuilds the category and filter rules from the in-memory config (after /lumenchesttoshulker set). */
+    /** Rebuilds the category and filter rules from the in-memory config (after /lumen chesttoshulker set). */
     public static void reloadConfigRules() {
         Grouper.reload(ModConfig.get());
     }

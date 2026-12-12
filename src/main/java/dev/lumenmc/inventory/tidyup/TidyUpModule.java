@@ -38,7 +38,7 @@ public final class TidyUpModule {
             }
         });
         net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback.EVENT.register((dispatcher, buildContext, environment) ->
-                dispatcher.register(dev.lumenmc.inventory.tidyup.command.TidyCommands.build()));
+                dispatcher.register(net.minecraft.commands.Commands.literal("lumen").then(dev.lumenmc.inventory.tidyup.command.TidyCommands.build())));
         ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> {
             COOLDOWN.remove(handler.getPlayer().getUUID());
             dev.lumenmc.inventory.tidyup.server.LockMasks.remove(handler.getPlayer().getUUID());

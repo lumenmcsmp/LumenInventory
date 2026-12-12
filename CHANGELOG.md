@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.7.0
+- Commands: everything the mod offers now hangs from the single `/lumen` root (see the table in LumenMC `docs/COMANDOS.md`). The old `/lumen*` roots are gone, with no aliases.
+
 ## 0.6.1
 - Fixed (chest search): a shulker box with items is now listed by the items inside it (not as "Shulker Box"), and empty shulker boxes are listed as shulker boxes, so you can find them.
 

@@ -22,7 +22,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 
-/** {@code /lumenstashrange assign|unassign|icon|name|list|remove}: for every player, on the container they are looking at. */
+/** {@code /lumen stash assign|unassign|icon|name|list|remove}: for every player, on the container they are looking at. */
 public final class AssignCommands {
     private static final int LIST_MAX = 30;
 

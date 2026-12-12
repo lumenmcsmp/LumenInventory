@@ -6,7 +6,7 @@ import java.util.Locale;
 
 /**
  * Where crafting may take ingredients from besides the inventory. In craft-server.json it is what the server allows; in
- * craft-client.json (or set with {@code /lumencraft}) it is what a player wants. Only what both say yes to is used.
+ * craft-client.json (or set with {@code /lumen craft}) it is what a player wants. Only what both say yes to is used.
  */
 public final class CraftSettings {
     public static final int MAX_EXCLUDED = 100;

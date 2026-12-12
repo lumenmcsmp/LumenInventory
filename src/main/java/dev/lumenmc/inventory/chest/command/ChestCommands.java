@@ -11,13 +11,13 @@ import net.minecraft.commands.Commands;
 import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.network.chat.Component;
 
-/** /lumenchesttoshulker reload | show | get <option> | set <option> <value>, for operators (permission level 2). */
+/** /lumen chesttoshulker reload | show | get <option> | set <option> <value>, for operators (permission level 2). */
 public final class ChestCommands {
     private ChestCommands() {
     }
 
     public static LiteralArgumentBuilder<CommandSourceStack> build() {
-        return Commands.literal("lumenchesttoshulker")
+        return Commands.literal("chesttoshulker")
                 .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                 .then(Commands.literal("reload").executes(ctx -> {
                     ChestModule.reloadConfig();

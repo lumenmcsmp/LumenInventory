@@ -12,7 +12,7 @@ their older names). Remove those jars: the game refuses to start with both.
 
 ## What it does
 
-### Sorting and slot locks (`/lumentidyup`)
+### Sorting and slot locks (`/lumen tidy`)
 - Sort, fill stacks, restock and transfer on the open window, done by the server in one packet and rolled back if item totals do not
   add up. Without the mod on the server the client falls back to click packets.
 - Sort orders (creative, quantity, A-Z, id, custom `item:`/`tag:`/`mod:` rules), middle click, per-menu policies and ignored slots.
@@ -21,13 +21,13 @@ their older names). Remove those jars: the game refuses to start with both.
 - Slot locks (hold the lock key and click, or Alt+click in your inventory). Every module respects them.
 - LumenBackpacks: works on the whole backpack storage.
 - Traveler's Backpack: only its sortable storage slots.
-- `/lumentidyup sort|fill|restock|transfer` for players without the client mod; `/lumentidyup admin reload|show|enabled|cooldown|backpackrefill`.
+- `/lumen tidy sort|fill|restock|transfer` for players without the client mod; `/lumen tidy admin reload|show|enabled|cooldown|backpackrefill`.
 
-### Quick stack and restock (`/lumenquickstack`, `/lumenrestock`, `/lumenstashrange`)
+### Quick stack and restock (`/lumen quickstack`, `/lumen restock`, `/lumen stash`)
 - One key moves your items into the nearby containers that already hold them, or brings items back (`TOP_UP`, `FILL`, `TAKE_ALL`).
 - It also stores what your **backpack** holds: loose items and the contents of the shulker boxes in it (on by default, `ignoreBackpackByDefault` in `stashrange.json` flips the default; per player in the options
-  screen or `/lumenquickstack backpack true|false`). Backpack tool, upgrade and ability slots are never touched, nor a backpack in a
-  locked slot. The shulker boxes in your **inventory** are not emptied unless you ask (`/lumenquickstack shulkers true`).
+  screen or `/lumen quickstack backpack true|false`). Backpack tool, upgrade and ability slots are never touched, nor a backpack in a
+  locked slot. The shulker boxes in your **inventory** are not emptied unless you ask (`/lumen quickstack shulkers true`).
 - The inventory panel button can be hidden in the client options ("Show the panel button").
 - Items stay **in shulker boxes** when they can: first the boxes in the container that already hold the item, then the empty boxes
   already there (one is taken off a stack of empties only if a slot is free), then loose slots. Unstackable things never open a new
@@ -39,32 +39,32 @@ their older names). Remove those jars: the game refuses to start with both.
   and you are told. Items without an assignment behave as before; restock, AutoRestock and the chest search are not restricted.
   - With the mod on the client: a button on the chest window opens the editor (needs LumenUI) and the icon and name show above
     the window; the chest search shows the name.
-  - Without it, looking at the chest: `/lumenstashrange assign personal|global <item>|hand|contents`, `unassign ... <item>|all`,
-    `icon ... <item>|hand|clear`, `name ... <text>|clear`, `/lumenstashrange list`, and `/lumenstashrange remove personal|global <x y z>`.
+  - Without it, looking at the chest: `/lumen stash assign personal|global <item>|hand|contents`, `unassign ... <item>|all`,
+    `icon ... <item>|hand|clear`, `name ... <text>|clear`, `/lumen stash list`, and `/lumen stash remove personal|global <x y z>`.
   - Assignments go by item id (not enchantments or potion type). Stored in the world, `lumeninventory/assignments.json`. A chest
     that is destroyed keeps its rules, marked as gone, until removed. Server switch `assignments`. [API for other mods](docs/API.md).
 - **Unload button**: empties up to 2 full shulkers of your inventory into the open **placed** chest, double chest, barrel or shulker
   box (not ender chests, backpacks or minecarts). Hidden by default with LumenUI ("Screen buttons").
 
-### Auto shulker (`/lumenautoshulker`)
+### Auto shulker (`/lumen autoshulker`)
 - When your inventory is full, pickups and shift-click leftovers go into shulkers: those in your inventory and those inside your
   **worn or carried** backpack. "Always" mode and an allow/deny item filter.
 - With a **stack of empty shulkers** (LumenStackableShulkers) one box is taken off when a slot is free for it: in "always" mode any
   free main-inventory slot, otherwise when the items were about to take your last empty slot. Server option `peelStacks`.
 
-### Chests into shulkers (`/lumenchesttoshulker`)
+### Chests into shulkers (`/lumen chesttoshulker`)
 - Moves the contents of nearby chests into your shulkers (inventory and backpack), one item per box, by category or mixed, in
   time-limited batches, with include/exclude filters.
 
-### AutoRestock (`/lumenautorestock`)
+### AutoRestock (`/lumen autorestock`)
 - When the last item of a hotbar slot is used (block placed, food eaten, potion drunk or thrown, tool broken) it is refilled from your
   inventory, the shulker boxes in it, your backpack and the shulker boxes in the backpack, in the order you choose. **This is the one
   place where the mod takes things out of shulker boxes on its own.**
 - Optional: the off hand, and topping up when a stack drops to a threshold. Switches for tools (same item only), food, blocks, potions
   (stacked ones too) and everything else, plus items never restocked. The empty bottle or bowl is moved aside; with no room for it,
   nothing happens. Locked slots are neither refilled nor taken from. Moving or dropping an item is not using it.
-- Without the client mod: the server's settings, changed per player with `/lumenautorestock on|off`, `offhand true|false`,
-  `tools true|false`, `threshold <n>`. Operators: `/lumenautorestock reload`.
+- Without the client mod: the server's settings, changed per player with `/lumen autorestock on|off`, `offhand true|false`,
+  `tools true|false`, `threshold <n>`. Operators: `/lumen autorestock reload`.
 
 Totems are never restocked (the backpack's totem power already fills the off hand).
 
@@ -78,7 +78,7 @@ Totems are never restocked (the backpack's totem power already fills the off han
 - Without Litematica the client part does not exist (the mixin is only applied when it is installed). Config: `shulkerpick-server.json`
   (`enabled`, `sources`, `cooldownTicks`) and, per player, `shulkerpick-client.json` (`enabled`).
 
-### Crafting from shulkers (`/lumencraft`)
+### Crafting from shulkers (`/lumen craft`)
 - Click a recipe in the recipe book (crafting table or the 2x2 grid) and missing ingredients come from the shulker boxes in your
   inventory, your backpack and its shulkers. At a crafting table, if you turn it on, also from containers within quick stack range
   (same container types, blacklist and permissions; unopened loot chests are never touched). The server moves them straight into the
@@ -89,7 +89,7 @@ Totems are never restocked (the backpack's totem power already fills the off han
 - Without it the book cannot know about your shulkers: the recipe looks red but clicking it works. Vanilla ignores a second click on
   the same red recipe, so click another recipe in between, or Shift-click the first time to bring a whole stack. With "show only
   craftable" on, those recipes are hidden.
-- `/lumencraft on|off`, `containers true|false` (off by default). Operators: `/lumencraft reload`.
+- `/lumen craft on|off`, `containers true|false` (off by default). Operators: `/lumen craft reload`.
 
 ### One click crafting (client)
 - Click a recipe in the recipe book or the stonecutter and the result goes to your inventory. Shift for a stack, the drop key to throw

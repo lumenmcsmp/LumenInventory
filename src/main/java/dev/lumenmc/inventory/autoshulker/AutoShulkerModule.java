@@ -29,6 +29,6 @@ public final class AutoShulkerModule {
         });
         ServerTickEvents.END_SERVER_TICK.register(Notices::flush);
         CommandRegistrationCallback.EVENT.register((dispatcher, buildContext, environment) ->
-                dispatcher.register(LumenAutoShulkerCommands.build()));
+                dispatcher.register(net.minecraft.commands.Commands.literal("lumen").then(LumenAutoShulkerCommands.build())));
     }
 }
