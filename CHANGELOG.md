@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.6.1
+- Fixed (chest search): a shulker box with items is now listed by the items inside it (not as "Shulker Box"), and empty shulker boxes are listed as shulker boxes, so you can find them.
+
 ## 0.6.0
 - Chest editor: a **Set as warehouse mailbox** button makes that chest the warehouse mailbox of the LumenMC server mod (any player; it sends `/lumenmailbox set x y z`).
 

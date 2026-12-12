@@ -124,6 +124,13 @@ final class Capture {
             if (slot.container == mc.player.getInventory()) continue;
             ItemStack st = slot.getItem();
             if (st.isEmpty()) continue;
+            // a shulker box with things in it is listed by what it holds; an empty one is listed as the box itself
+            var held = st.getOrDefault(net.minecraft.core.component.DataComponents.CONTAINER, net.minecraft.world.item.component.ItemContainerContents.EMPTY)
+                    .nonEmptyItemCopyStream().toList();
+            if (!held.isEmpty()) {
+                for (ItemStack in : held) out.add(new Aggregator.Stack(BuiltInRegistries.ITEM.getKey(in.getItem()).toString(), in.getCount() * st.getCount()));
+                continue;
+            }
             out.add(new Aggregator.Stack(BuiltInRegistries.ITEM.getKey(st.getItem()).toString(), st.getCount()));
         }
         return out;
