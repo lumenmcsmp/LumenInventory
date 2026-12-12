@@ -445,6 +445,7 @@
   "lumenstashrange.assign_screen.icon_clear": "Quitar ícono (%s)",
   "lumenstashrange.assign_screen.name": "Nombre",
   "lumenstashrange.assign_screen.name_prompt": "Nombre del cofre",
+  "lumenstashrange.assign_screen.mailbox": "Usar como buzón del almacén",
   "lumenstashrange.assign_screen.clear": "Borrar este ámbito",
   "lumeninventory.cmd.reloaded": "Configuración de LumenInventory recargada.",
   "lumeninventory.cmd.file_reloaded": "%s recargado.",

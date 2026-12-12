@@ -445,6 +445,7 @@
   "lumenstashrange.assign_screen.icon_clear": "Remove icon (%s)",
   "lumenstashrange.assign_screen.name": "Name",
   "lumenstashrange.assign_screen.name_prompt": "Chest name",
+  "lumenstashrange.assign_screen.mailbox": "Set as warehouse mailbox",
   "lumenstashrange.assign_screen.clear": "Clear this scope",
   "lumeninventory.cmd.reloaded": "LumenInventory config reloaded.",
   "lumeninventory.cmd.file_reloaded": "%s reloaded.",
